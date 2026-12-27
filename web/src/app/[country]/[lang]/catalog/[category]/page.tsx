@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CATEGORIES, getCategory, productsInCategory } from "@/lib/mock/catalog";
+import { GOODS, plural } from "@/lib/plural";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CatalogView } from "@/components/catalog/CatalogView";
 
@@ -26,14 +27,14 @@ export default async function CategoryPage({ params }: { params: Params }) {
       <Breadcrumbs
         items={[
           { label: "Главная", href: base },
-          { label: "Каталог", href: `${base}/catalog/krovlya` },
+          { label: "Каталог", href: `${base}/catalog` },
           ...(parent ? [{ label: parent.title, href: `${base}/catalog/${parent.slug}` }] : []),
           { label: cat.title },
         ]}
       />
       <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 md:mt-5">
         <h1 className="h1">{cat.title}</h1>
-        <span className="text-muted">{cat.count.toLocaleString("ru-RU")} товаров</span>
+        <span className="text-muted">{products.length} {plural(products.length, GOODS)}</span>
       </div>
 
       {siblings.length > 0 && (
@@ -51,7 +52,7 @@ export default async function CategoryPage({ params }: { params: Params }) {
       )}
       {siblings.length === 0 && <div className="h-5" />}
 
-      <CatalogView products={products} />
+      <CatalogView key={cat.slug} products={products} />
     </div>
   );
 }

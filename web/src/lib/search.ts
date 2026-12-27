@@ -73,15 +73,16 @@ export function searchProducts(products: Product[], categories: Category[], quer
   const tokens = words(query).filter((w) => !STOP.has(w));
   if (!tokens.length) return [];
   const sku = query.replace(/\D/g, "");
+  const exact = /^[\d\s-]+$/.test(query.trim()) ? products.filter((p) => p.sku.replace(/\D/g, "") === sku) : [];
+  if (exact.length) return exact;
   const canon = tokens.map(canonical);
 
   return products
     .map((p) => {
-      if (sku.length === 6 && /^[\d\s-]+$/.test(query.trim())) return { p, score: p.sku.replace(/\D/g, "") === sku ? 100 : 0 };
       const cat = categories.find((c) => c.slug === p.category);
       const parent = categories.find((c) => c.slug === cat?.parent);
       const title = words(p.title).map(canonical);
-      const extra = words([p.brand, p.series, p.coating, cat?.title, parent?.title, p.sku].filter(Boolean).join(" ")).map(canonical);
+      const extra = words([p.brand, p.kind, p.size, p.option?.values.join(" "), p.series, p.coating, cat?.title, parent?.title, p.sku].filter(Boolean).join(" ")).map(canonical);
       let score = 0;
       for (const q of canon) {
         const best = Math.max(0, ...title.map((t) => wordScore(q, t) * 1.5), ...extra.map((t) => wordScore(q, t)));
@@ -91,6 +92,6 @@ export function searchProducts(products: Product[], categories: Category[], quer
       return { p, score };
     })
     .filter((r) => r.score > 0)
-    .sort((a, b) => b.score - a.score || b.p.reviews - a.p.reviews)
+    .sort((a, b) => b.score - a.score || (b.p.reviews ?? 0) - (a.p.reviews ?? 0))
     .map((r) => r.p);
 }

@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { getProduct } from "@/lib/mock/catalog";
-import { useCart } from "@/lib/cart-context";
+import { lineKey, useCart } from "@/lib/cart-context";
 import { useRegion } from "@/lib/region-context";
 import { buildOrderMessage, whatsappLink } from "@/lib/whatsapp";
 import { GOODS, plural } from "@/lib/plural";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { ButtonLink } from "@/components/ui/Button";
-import { ProductArt } from "@/components/product/ProductArt";
+import { ProductPicture } from "@/components/product/ProductPicture";
 
 const DELIVERY: { id: string; icon: IconName; title: string; note: string }[] = [
   { id: "pickup", icon: "warehouse", title: "Самовывоз", note: "Склад Ала-Арча, сегодня" },
@@ -31,18 +31,22 @@ export function CartView() {
   const [comment, setComment] = useState("");
   const [sent, setSent] = useState(false);
 
-  const items = useMemo(() => lines.map((l) => ({ ...l, product: getProduct(l.slug)! })).filter((l) => l.product), [lines]);
-  const total = items.reduce((s, l) => s + local(l.product.priceUsd) * l.qty, 0);
+  const items = useMemo(() => lines.flatMap((l) => {
+    const product = getProduct(l.slug);
+    return product ? [{ ...l, key: lineKey(l), product, price: product.priceUsd == null ? null : local(product.priceUsd) }] : [];
+  }), [lines, local]);
+  const unpriced = items.filter((l) => l.price == null).length;
+  const total = items.reduce((s, l) => s + (l.price ?? 0) * l.qty, 0);
   const deliveryOpt = DELIVERY.find((d) => d.id === delivery)!;
 
   const message = buildOrderMessage({
-    lines: items.map(({ product: p, qty }) => ({
-      title: p.title,
+    lines: items.map(({ product: p, qty, option, price }) => ({
+      title: option ? `${p.title}, ${option.toLowerCase()}` : p.title,
       sku: p.sku,
       qty,
       unit: p.unit,
-      price: money(local(p.priceUsd)),
-      sum: money(local(p.priceUsd) * qty),
+      price: price == null ? null : money(price),
+      sum: price == null ? null : money(price * qty),
     })),
     total: money(total),
     delivery: deliveryOpt.title,
@@ -85,10 +89,10 @@ export function CartView() {
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_400px] lg:gap-10">
         {/* items */}
         <ul className="divide-y divide-line">
-          {items.map(({ slug, qty, product: p }) => (
-            <li key={slug} className="flex gap-3 py-4 first:pt-0 md:items-center md:gap-5">
+          {items.map(({ slug, key, qty, option, price, product: p }) => (
+            <li key={key} className="flex gap-3 py-4 first:pt-0 md:items-center md:gap-5">
               <Link href={href(`/product/${slug}`)} className="grid size-[76px] shrink-0 place-items-center overflow-hidden rounded-2xl bg-surface md:size-24">
-                <ProductArt kind={p.art} color={p.artColor} className="w-[130%]" />
+                <ProductPicture product={p} />
               </Link>
               <div className="flex min-w-0 flex-1 flex-col gap-2.5 md:flex-row md:items-center md:gap-5">
                 <div className="min-w-0 flex-1">
@@ -96,23 +100,24 @@ export function CartView() {
                     {p.title}
                   </Link>
                   <div className="mt-0.5 text-xs text-muted">
-                    {money(local(p.priceUsd))} / {p.unit}
+                    {option && <span className="text-ink">{option} · </span>}
+                    {price == null ? `Арт. ${p.sku}` : `${money(price)} / ${p.unit}`}
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 items-center rounded-xl bg-surface">
-                    <button type="button" aria-label="Меньше" onClick={() => setQty(slug, qty - 1)} className="grid h-full w-9 place-items-center">
+                    <button type="button" aria-label="Меньше" onClick={() => setQty(key, qty - 1)} className="grid h-full w-9 place-items-center">
                       <Icon name="minus" size={16} strokeWidth={2} />
                     </button>
                     <span className="min-w-[60px] text-center text-sm font-medium tabular-nums">
                       {qty} {p.unit}
                     </span>
-                    <button type="button" aria-label="Больше" onClick={() => setQty(slug, qty + 1)} className="grid h-full w-9 place-items-center">
+                    <button type="button" aria-label="Больше" onClick={() => setQty(key, qty + 1)} className="grid h-full w-9 place-items-center">
                       <Icon name="plus" size={16} strokeWidth={2} />
                     </button>
                   </div>
-                  <span className="price ml-auto text-base tabular-nums md:w-32 md:text-right md:text-lg">{money(local(p.priceUsd) * qty)}</span>
-                  <button type="button" aria-label={`Удалить ${p.title}`} onClick={() => remove(slug)} className="grid size-9 place-items-center rounded-lg text-muted hover:bg-surface hover:text-danger">
+                  <span className="price ml-auto text-base tabular-nums md:w-32 md:text-right md:text-lg">{price == null ? <span className="text-[13px] font-medium text-muted">По запросу</span> : money(price * qty)}</span>
+                  <button type="button" aria-label={`Удалить ${p.title}`} onClick={() => remove(key)} className="grid size-9 place-items-center rounded-lg text-muted hover:bg-surface hover:text-danger">
                     <Icon name="trash" size={18} />
                   </button>
                 </div>
@@ -125,8 +130,9 @@ export function CartView() {
         <aside className="flex flex-col gap-5 rounded-3xl border border-line p-5 md:p-7 lg:sticky lg:top-6">
           <div className="flex items-baseline">
             <span className="flex-1 text-muted">Итого</span>
-            <span className="price text-[28px] leading-9 tabular-nums">{money(total)}</span>
+            <span className="price text-[28px] leading-9 tabular-nums">{unpriced === items.length ? "По запросу" : money(total)}</span>
           </div>
+          {unpriced > 0 && <p className="-mt-3 text-[13px] text-muted">{unpriced === items.length ? "Цены менеджер назовёт в WhatsApp." : `Без ${unpriced} ${plural(unpriced, ["товара", "товаров", "товаров"])}: их цену менеджер назовёт в WhatsApp.`}</p>}
 
           <div role="radiogroup" aria-label="Способ получения" className="grid grid-cols-2 gap-2">
             {DELIVERY.map((d) => {

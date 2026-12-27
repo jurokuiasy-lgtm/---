@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BRANDS, CATEGORIES, PRODUCTS, getProduct } from "@/lib/mock/catalog";
 import { formatPrice, getCountry } from "@/lib/regions";
 import { whatsappLink } from "@/lib/whatsapp";
-import { ProductArt } from "@/components/product/ProductArt";
+import { CategoryTile } from "@/components/catalog/CategoryTile";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { HitsTabs } from "@/components/home/HitsTabs";
 import { CountUp } from "@/components/home/CountUp";
@@ -37,7 +37,7 @@ const STEPS: [string, string, IconName][] = [
   ["Монтаж", "Бригада, гарантия 5 лет", "shield"],
 ];
 
-const HOME_CATEGORIES = ["metallocherepica", "profnastil", "myagkaya-krovlya", "vodostoki", "izolyaciya", "krepezh", "dobornye", "stenovye"];
+const HOME_CATEGORIES = ["metallocherepica", "profnastil", "myagkaya-krovlya", "vodostoki", "izolyaciya", "krepezh", "dobornye", "otvertki", "ruletki", "shpateli", "silovye-rozetki", "domashnyaya-elektrika"];
 
 const pick = (slugs: string[]) => slugs.map((s) => getProduct(s)!).filter(Boolean);
 
@@ -46,9 +46,10 @@ export default async function HomePage({ params }: { params: Promise<{ country: 
   const base = `/${country}/${lang}`;
   const cats = HOME_CATEGORIES.map((s) => CATEGORIES.find((c) => c.slug === s)!);
   const tiles = PRODUCTS.filter((p) => p.category === "metallocherepica");
-  const fromPrice = formatPrice(Math.min(...tiles.map((p) => p.priceUsd)), getCountry(country)!);
+  const fromPrice = formatPrice(Math.min(...tiles.map((p) => p.priceUsd ?? Infinity)), getCountry(country)!);
 
   const tabs = [
+    { id: "tools", label: "Инструмент и электрика", products: pick(["0035", "0051", "0017", "0058", "0024", "0304"]) },
     { id: "hits", label: "Хиты продаж", products: pick(["monterrey-05-ral3005", "profnastil-c21", "shinglas-jive", "vodostok-125-90-ral8017", "adamante-05-velur-6005", "izospan-am"]) },
     { id: "new", label: "Новинки", products: PRODUCTS.filter((p) => p.badge?.tone === "new").concat(pick(["monterrey-045-ral6005", "samorez-48x35-ral3005", "konek-r110-ral3005", "izospan-am"])) },
     { id: "sale", label: "Акции", products: PRODUCTS.filter((p) => p.oldPriceUsd).concat(pick(["monterrey-045-ral3005", "adamante-05-velur-6005", "vodostok-125-90-ral8017"])) },
@@ -89,21 +90,17 @@ export default async function HomePage({ params }: { params: Promise<{ country: 
 
       {/* CATEGORIES */}
       <Reveal as="section" className="container-page mt-14 md:mt-20">
-        <SectionTitle title="Категории" linkLabel="Весь каталог" href={`${base}/catalog/krovlya`} />
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:gap-4 3xl:grid-cols-8">
+        <SectionTitle title="Категории" linkLabel="Весь каталог" href={`${base}/catalog`} />
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:gap-4 3xl:grid-cols-6">
           {cats.map((c) => (
-            <Link key={c.slug} href={`${base}/catalog/${c.slug}`} className="group flex h-40 flex-col overflow-hidden rounded-[20px] bg-surface px-4 pt-4 transition hover:bg-primary-50 md:h-52">
-              <span className="font-medium md:text-base">{c.title}</span>
-              <span className="text-xs text-muted">{c.count.toLocaleString("ru-RU")} товаров</span>
-              <ProductArt kind={c.art} color={c.artColor} className="mt-auto -mr-6 -mb-2 ml-auto w-[88%] transition duration-500 group-hover:-translate-y-1.5 group-hover:-rotate-2" />
-            </Link>
+            <CategoryTile key={c.slug} category={c} base={base} />
           ))}
         </div>
       </Reveal>
 
       {/* HITS */}
       <Reveal as="section" className="container-page mt-14 md:mt-20">
-        <SectionTitle title="Популярное" linkLabel="Смотреть все" href={`${base}/catalog/krovlya`} />
+        <SectionTitle title="Популярное" linkLabel="Смотреть все" href={`${base}/catalog`} />
         <HitsTabs tabs={tabs} />
       </Reveal>
 

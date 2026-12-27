@@ -68,7 +68,7 @@ export function RoofCalculator() {
       if (extras.includes("membrane")) lines.push({ slug: "izospan-am", title: "Гидроветрозащита Изоспан AM", qty: Math.ceil((area * 1.15) / 70), unit: "рулон" });
       if (extras.includes("gutter")) lines.push({ slug: "vodostok-125-90-ral8017", title: "Водосточная система 125/90", qty: Math.ceil(num(a) * Math.min(r.slopes, 2) + 4), unit: "пог. м" });
     }
-    const priced = lines.map((l) => ({ ...l, sum: local(getProduct(l.slug)!.priceUsd) * l.qty }));
+    const priced = lines.map((l) => ({ ...l, sum: local(getProduct(l.slug)?.priceUsd ?? 0) * l.qty }));
     const total = priced.reduce((s, l) => s + l.sum, 0);
     return { area, sheets: mat.unit === "м²" ? Math.ceil((area * WASTE) / SHEET_USEFUL_M2) : 0, lines: priced, total };
   }, [a, b, r, material, extras, local]);

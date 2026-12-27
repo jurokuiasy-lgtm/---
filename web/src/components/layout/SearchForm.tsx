@@ -7,7 +7,7 @@ import { CATEGORIES, PRODUCTS } from "@/lib/mock/catalog";
 import { searchProducts } from "@/lib/search";
 import { useRegion } from "@/lib/region-context";
 import { Icon } from "@/components/ui/Icon";
-import { ProductArt } from "@/components/product/ProductArt";
+import { ProductPicture } from "@/components/product/ProductPicture";
 
 const MAX_SUGGESTIONS = 5;
 
@@ -83,10 +83,10 @@ export function SearchForm({ className = "" }: { className?: string }) {
                   <li key={p.slug}>
                     <Link href={href(`/product/${p.slug}`)} onClick={() => setOpen(false)} className="flex items-center gap-3 rounded-xl p-2 hover:bg-surface focus-visible:bg-surface">
                       <span className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-lg bg-surface">
-                        <ProductArt kind={p.art} color={p.artColor} className="w-[120%]" />
+                        <ProductPicture product={p} artClassName="w-[120%]" />
                       </span>
                       <span className="line-clamp-2 min-w-0 flex-1 text-[13px] leading-[18px] font-medium">{p.title}</span>
-                      <span className="price shrink-0 text-sm">{price(p.priceUsd)}</span>
+                      {p.priceUsd != null && <span className="price shrink-0 text-sm">{price(p.priceUsd)}</span>}
                     </Link>
                   </li>
                 ))}

@@ -11,8 +11,17 @@ import { GOODS, plural } from "@/lib/plural";
 type Sort = "popular" | "cheap" | "expensive" | "rating";
 const SORTS: Record<Sort, string> = { popular: "По популярности", cheap: "Сначала дешевле", expensive: "Сначала дороже", rating: "По рейтингу" };
 
-type Filters = { ral: string[]; thickness: number[]; coating: string[]; brand: string[]; inStock: boolean; max: number | null };
-const EMPTY: Filters = { ral: [], thickness: [], coating: [], brand: [], inStock: false, max: null };
+type Filters = { kind: string[]; size: string[]; ral: string[]; thickness: number[]; coating: string[]; brand: string[]; inStock: boolean; max: number | null };
+const EMPTY: Filters = { kind: [], size: [], ral: [], thickness: [], coating: [], brand: [], inStock: false, max: null };
+
+const leadingNumber = (v: string | number) => parseFloat(String(v).replace(",", "."));
+
+/** «Длина ленты», «Ток»… — or null when the goods measure different things. */
+function sizeLabel(products: Product[]): string | null {
+  if (new Set(products.map((p) => p.category)).size > 1) return null;
+  const p = products.find((x) => x.size);
+  return p?.specs.find(([, v]) => v === p.size)?.[0] ?? null;
+}
 
 const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
@@ -40,7 +49,8 @@ function FilterPanel({ products, f, setF, onApply, resultCount }: { products: Pr
     for (const p of products) if (p[key] != null) counts.set(p[key] as NonNullable<Product[K]>, (counts.get(p[key] as NonNullable<Product[K]>) ?? 0) + 1);
     return [...counts.entries()];
   };
-  const prices = products.map((p) => local(p.priceUsd));
+  const prices = products.flatMap((p) => (p.priceUsd == null ? [] : [local(p.priceUsd)]));
+  const sizeTitle = sizeLabel(products);
   const minP = Math.min(...prices);
   const maxP = Math.max(...prices);
   const current = f.max ?? maxP;
@@ -48,6 +58,7 @@ function FilterPanel({ products, f, setF, onApply, resultCount }: { products: Pr
 
   return (
     <div className="flex flex-col">
+      {prices.length > 1 && (
       <Section title={`Цена, до ${money(current)}`}>
         <input
           type="range"
@@ -63,6 +74,7 @@ function FilterPanel({ products, f, setF, onApply, resultCount }: { products: Pr
           <span>{money(maxP)}</span>
         </div>
       </Section>
+      )}
 
       {rals.size > 0 && (
         <Section title="Цвет RAL">
@@ -88,14 +100,14 @@ function FilterPanel({ products, f, setF, onApply, resultCount }: { products: Pr
         </Section>
       )}
 
-      {(["thickness", "coating", "brand"] as const).map((key) => {
+      {(["kind", "size", "thickness", "coating", "brand"] as const).map((key) => {
         const entries = facet(key);
-        if (entries.length < 2) return null;
-        const title = { thickness: "Толщина металла", coating: "Покрытие", brand: "Производитель" }[key];
+        if (entries.length < 2 || (key === "size" && !sizeTitle)) return null;
+        const title = { kind: "Вид", size: sizeTitle ?? "", thickness: "Толщина металла", coating: "Покрытие", brand: "Производитель" }[key];
         return (
           <Section key={key} title={title}>
             {entries
-              .sort((a, b) => String(a[0]).localeCompare(String(b[0])))
+              .sort((a, b) => (key === "size" ? leadingNumber(a[0]) - leadingNumber(b[0]) : 0) || String(a[0]).localeCompare(String(b[0]), "ru"))
               .map(([value, count]) => {
                 const list = f[key] as (string | number)[];
                 const on = list.includes(value as string | number);
@@ -111,6 +123,7 @@ function FilterPanel({ products, f, setF, onApply, resultCount }: { products: Pr
         );
       })}
 
+      {products.some((p) => p.stock.length > 0) && (
       <Section title="Наличие">
         <button type="button" role="switch" aria-checked={f.inStock} onClick={() => setF({ ...f, inStock: !f.inStock })} className="flex items-center gap-2.5">
           <span className="flex-1 text-left">Только в наличии</span>
@@ -119,6 +132,7 @@ function FilterPanel({ products, f, setF, onApply, resultCount }: { products: Pr
           </span>
         </button>
       </Section>
+      )}
 
       {onApply && (
         <div className="sticky bottom-0 border-t border-line bg-white p-4">
@@ -136,26 +150,32 @@ export function CatalogView({ products }: { products: Product[] }) {
   const [f, setF] = useState<Filters>(EMPTY);
   const [sort, setSort] = useState<Sort>("popular");
   const [sheet, setSheet] = useState(false);
+  const isRoofing = products.some((p) => p.unit === "м²");
+  const canSort = products.some((p) => p.priceUsd != null);
 
   const result = useMemo(() => {
     const list = products.filter(
       (p) =>
+        (!f.kind.length || (p.kind && f.kind.includes(p.kind))) &&
+        (!f.size.length || (p.size && f.size.includes(p.size))) &&
         (!f.ral.length || (p.ral && f.ral.includes(p.ral))) &&
         (!f.thickness.length || (p.thickness && f.thickness.includes(p.thickness))) &&
         (!f.coating.length || (p.coating && f.coating.includes(p.coating))) &&
-        (!f.brand.length || f.brand.includes(p.brand)) &&
+        (!f.brand.length || (p.brand && f.brand.includes(p.brand))) &&
         (!f.inStock || p.stock.some((s) => s.inStock)) &&
-        (f.max == null || local(p.priceUsd) <= f.max),
+        (f.max == null || (p.priceUsd != null && local(p.priceUsd) <= f.max)),
     );
     const sorted = [...list];
-    if (sort === "cheap") sorted.sort((a, b) => a.priceUsd - b.priceUsd);
-    if (sort === "expensive") sorted.sort((a, b) => b.priceUsd - a.priceUsd);
-    if (sort === "rating") sorted.sort((a, b) => b.rating - a.rating);
-    if (sort === "popular") sorted.sort((a, b) => b.reviews - a.reviews);
+    if (sort === "cheap") sorted.sort((a, b) => (a.priceUsd ?? Infinity) - (b.priceUsd ?? Infinity) || 0);
+    if (sort === "expensive") sorted.sort((a, b) => (b.priceUsd ?? -1) - (a.priceUsd ?? -1));
+    if (sort === "rating") sorted.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
+    if (sort === "popular") sorted.sort((a, b) => (b.reviews ?? 0) - (a.reviews ?? 0));
     return sorted;
   }, [products, f, sort, local]);
 
   const chips: { label: string; clear: () => void }[] = [
+    ...f.kind.map((v) => ({ label: v, clear: () => setF({ ...f, kind: f.kind.filter((x) => x !== v) }) })),
+    ...f.size.map((v) => ({ label: v, clear: () => setF({ ...f, size: f.size.filter((x) => x !== v) }) })),
     ...f.ral.map((v) => ({ label: `RAL ${v}`, clear: () => setF({ ...f, ral: f.ral.filter((x) => x !== v) }) })),
     ...f.thickness.map((v) => ({ label: `${String(v).replace(".", ",")} мм`, clear: () => setF({ ...f, thickness: f.thickness.filter((x) => x !== v) }) })),
     ...f.coating.map((v) => ({ label: v, clear: () => setF({ ...f, coating: f.coating.filter((x) => x !== v) }) })),
@@ -166,6 +186,7 @@ export function CatalogView({ products }: { products: Product[] }) {
 
   return (
     <>
+      {isRoofing && (
       <Link href={href("/calculator")} className="mb-5 flex items-center gap-3 rounded-2xl bg-gold-50 p-4 md:gap-4 md:px-5">
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gold-gradient text-navy">
           <Icon name="calc" strokeWidth={2} />
@@ -178,6 +199,7 @@ export function CatalogView({ products }: { products: Product[] }) {
           Рассчитать кровлю <Icon name="chevronRight" size={18} strokeWidth={2} />
         </span>
       </Link>
+      )}
 
       <div className="flex gap-6">
         <aside className="hidden w-[282px] shrink-0 self-start rounded-[20px] border border-line lg:block" aria-label="Фильтры">
@@ -204,6 +226,7 @@ export function CatalogView({ products }: { products: Product[] }) {
                 </button>
               ))}
             </div>
+            {canSort && (
             <label className="relative flex h-11 flex-1 items-center gap-2 rounded-xl border border-line px-3 font-medium sm:flex-none lg:ml-auto lg:border-0">
               <Icon name="sort" size={18} className="lg:hidden" />
               <span className="sr-only">Сортировка</span>
@@ -216,6 +239,7 @@ export function CatalogView({ products }: { products: Product[] }) {
               </select>
               <Icon name="chevronDown" size={16} strokeWidth={2} className="pointer-events-none absolute right-3" />
             </label>
+            )}
           </div>
 
           {result.length ? (

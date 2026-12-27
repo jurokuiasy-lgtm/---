@@ -6,7 +6,7 @@ import { getProduct } from "@/lib/mock/catalog";
 import { useCart } from "@/lib/cart-context";
 import { useRegion } from "@/lib/region-context";
 import { Icon } from "@/components/ui/Icon";
-import { ProductArt } from "@/components/product/ProductArt";
+import { ProductPicture } from "@/components/product/ProductPicture";
 
 /** Small confirmation that slides in after "В корзину". */
 export function CartToast() {
@@ -33,7 +33,7 @@ export function CartToast() {
       }`}
     >
       <span className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl bg-white">
-        <ProductArt kind={p.art} color={p.artColor} className="w-[130%]" />
+        <ProductPicture product={p} />
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1.5 text-xs font-medium text-gold-light">

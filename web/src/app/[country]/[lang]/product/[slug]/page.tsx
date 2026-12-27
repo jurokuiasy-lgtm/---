@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { PRODUCTS, getCategory, getProduct, relatedProducts } from "@/lib/mock/catalog";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ProductDetail } from "@/components/product/ProductDetail";
+import { PhotoProductDetail } from "@/components/product/PhotoProductDetail";
 import { ProductTabs } from "@/components/product/ProductTabs";
 import { ProductCard } from "@/components/product/ProductCard";
 import { SectionTitle } from "@/components/home/SectionTitle";
@@ -16,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const p = getProduct(slug);
-  return { title: p?.title ?? "Товар", description: p?.description };
+  return { title: p?.title ?? "Товар", description: p?.description, openGraph: p?.image ? { images: [p.image] } : undefined };
 }
 
 export default async function ProductPage({ params }: { params: Params }) {
@@ -38,11 +39,11 @@ export default async function ProductPage({ params }: { params: Params }) {
         ]}
       />
       <div className="mt-5 md:mt-7">
-        <ProductDetail product={product} />
+        {product.image ? <PhotoProductDetail key={slug} product={product} /> : <ProductDetail product={product} />}
       </div>
-      <ProductTabs product={product} />
+      {!product.image && <ProductTabs product={product} />}
       <section className="mt-12 md:mt-14">
-        <SectionTitle title="С этим покупают" />
+        <SectionTitle title={product.image ? "Похожие товары" : "С этим покупают"} />
         <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4 lg:gap-6">
           {relatedProducts(product).map((p) => (
             <ProductCard key={p.slug} product={p} />

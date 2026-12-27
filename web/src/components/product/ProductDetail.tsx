@@ -19,7 +19,7 @@ const TIERS = [
 ];
 const PRO_K = 0.88;
 
-function Stepper({ value, onChange, unit, hint, size = "lg" }: { value: number; onChange: (v: number) => void; unit: string; hint?: string; size?: "md" | "lg" }) {
+export function Stepper({ value, onChange, unit, hint, size = "lg" }: { value: number; onChange: (v: number) => void; unit: string; hint?: string; size?: "md" | "lg" }) {
   const h = size === "lg" ? "h-[52px]" : "h-12";
   return (
     <div className={`flex ${h} shrink-0 items-center rounded-xl border border-line bg-white`}>
@@ -59,11 +59,12 @@ export function ProductDetail({ product }: { product: Product }) {
   const { has, toggle } = useFavorites();
   const fav = has(product.slug);
 
-  const unitLocal = local(product.priceUsd);
+  const priceUsd = product.priceUsd ?? 0;
+  const unitLocal = local(priceUsd);
   const tier = [...TIERS].reverse().find((t) => qty >= t.from) ?? TIERS[0];
   const unitPrice = Math.round(unitLocal * tier.k);
   const total = unitPrice * qty;
-  const discount = product.oldPriceUsd ? Math.round((1 - product.priceUsd / product.oldPriceUsd) * 100) : 0;
+  const discount = product.oldPriceUsd ? Math.round((1 - priceUsd / product.oldPriceUsd) * 100) : 0;
   const ralInfo = RAL_COLORS.find((c) => c.code === ral);
 
   const shots: { kind: ArtKind; color?: string }[] = [
@@ -111,7 +112,7 @@ export function ProductDetail({ product }: { product: Product }) {
       <div className="flex flex-col gap-5">
         <div className="flex items-center gap-3 text-sm">
           <span className="flex items-center gap-1 font-medium">
-            <span className="text-gold-light">★</span> {product.rating.toString().replace(".", ",")}
+            <span className="text-gold-light">★</span> {String(product.rating ?? "").replace(".", ",")}
           </span>
           <a href="#reviews" className="text-primary">
             {product.reviews} отзывов
@@ -248,7 +249,7 @@ export function ProductDetail({ product }: { product: Product }) {
   );
 }
 
-function OptionRow({ label, value, options }: { label: string; value: string; options: { key: string; label: string; on: boolean; pick: () => void }[] }) {
+export function OptionRow({ label, value, options }: { label: string; value: string; options: { key: string; label: string; on: boolean; pick: () => void }[] }) {
   return (
     <div>
       <div className="mb-2.5 text-sm">

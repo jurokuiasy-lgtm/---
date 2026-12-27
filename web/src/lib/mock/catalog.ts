@@ -3,15 +3,17 @@
  * the shapes below are what the UI expects.
  */
 import type { ArtKind } from "@/components/product/ProductArt";
+import { TOOLS } from "../catalog/tools";
 
 export type BadgeTone = "gold" | "sale" | "new" | "pro";
 
 export type Category = {
   slug: string;
   title: string;
-  count: number;
   art: ArtKind;
   artColor?: string;
+  /** photo card used on the category tile */
+  image?: string;
   parent?: string;
   children?: string[];
 };
@@ -24,14 +26,21 @@ export type Product = {
   title: string;
   category: string;
   series?: string;
-  brand: string;
-  /** price per unit in USD (base currency) */
-  priceUsd: number;
+  brand?: string;
+  /** what it is and its main size — used by the filters */
+  kind?: string;
+  size?: string;
+  /** price per unit in USD (base currency); null — «Цена по запросу» */
+  priceUsd: number | null;
   oldPriceUsd?: number;
   unit: string;
   badge?: { label: string; tone: BadgeTone };
-  rating: number;
-  reviews: number;
+  rating?: number;
+  reviews?: number;
+  /** 3:4 photo card; goods without one get a drawn placeholder */
+  image?: string;
+  /** a choice the customer has to make: colour, tip… */
+  option?: { label: string; values: string[] };
   art: ArtKind;
   artColor?: string;
   ral?: string;
@@ -39,7 +48,7 @@ export type Product = {
   coating?: string;
   stock: StockRow[];
   specs: [string, string][];
-  description: string;
+  description?: string;
 };
 
 /** Mock prices are written in KGS for readability and converted to USD here. */
@@ -71,21 +80,26 @@ const TILE_TEXT =
   "Металлочерепица с классическим профилем, имитирующим натуральную черепицу. Подходит для крыш с уклоном от 14°. Полимерное покрытие защищает металл от коррозии и выгорания, лист нарезается по длине ската.";
 
 export const CATEGORIES: Category[] = [
-  { slug: "krovlya", title: "Кровля", count: 3480, art: "tile", children: ["metallocherepica", "profnastil", "myagkaya-krovlya", "dobornye"] },
-  { slug: "metallocherepica", title: "Металлочерепица", count: 1240, art: "tile", parent: "krovlya" },
-  { slug: "profnastil", title: "Профнастил", count: 860, art: "prof", parent: "krovlya" },
-  { slug: "myagkaya-krovlya", title: "Мягкая кровля", count: 530, art: "soft", parent: "krovlya" },
-  { slug: "dobornye", title: "Доборные элементы", count: 640, art: "prof", artColor: "#7A2630", parent: "krovlya" },
-  { slug: "vodostoki", title: "Водостоки", count: 410, art: "gutter" },
-  { slug: "izolyaciya", title: "Утеплители и изоляция", count: 390, art: "roll" },
-  { slug: "krepezh", title: "Крепёж", count: 2100, art: "screw" },
-  { slug: "stenovye", title: "Стеновые материалы", count: 720, art: "prof", artColor: "#8A8F99" },
-  { slug: "sukhie-smesi", title: "Сухие смеси", count: 610, art: "roll", artColor: "#B8C0CC" },
+  { slug: "krovlya", title: "Кровля", art: "tile", children: ["metallocherepica", "profnastil", "myagkaya-krovlya", "dobornye"] },
+  { slug: "metallocherepica", title: "Металлочерепица", art: "tile", parent: "krovlya" },
+  { slug: "profnastil", title: "Профнастил", art: "prof", parent: "krovlya" },
+  { slug: "myagkaya-krovlya", title: "Мягкая кровля", art: "soft", parent: "krovlya" },
+  { slug: "dobornye", title: "Доборные элементы", art: "prof", artColor: "#7A2630", parent: "krovlya" },
+  { slug: "vodostoki", title: "Водостоки", art: "gutter" },
+  { slug: "izolyaciya", title: "Утеплители и изоляция", art: "roll" },
+  { slug: "krepezh", title: "Крепёж", art: "screw" },
+  { slug: "instrument", title: "Инструмент", art: "screw", image: "/products/0001.webp", children: ["otvertki", "ruletki", "shpateli"] },
+  { slug: "otvertki", title: "Отвёртки", art: "screw", image: "/products/0001.webp", parent: "instrument" },
+  { slug: "ruletki", title: "Рулетки", art: "screw", image: "/products/0018.webp", parent: "instrument" },
+  { slug: "shpateli", title: "Шпатели и кельмы", art: "screw", image: "/products/0041.webp", parent: "instrument" },
+  { slug: "elektrika", title: "Электрика", art: "screw", image: "/products/0058.webp", children: ["silovye-rozetki", "domashnyaya-elektrika"] },
+  { slug: "silovye-rozetki", title: "Силовые розетки и вилки", art: "screw", image: "/products/0058.webp", parent: "elektrika" },
+  { slug: "domashnyaya-elektrika", title: "Домашняя электрика", art: "screw", image: "/products/0302.webp", parent: "elektrika" },
 ];
 
-export const NAV_CATEGORIES = ["krovlya", "vodostoki", "stenovye", "sukhie-smesi", "izolyaciya", "krepezh"];
+export const NAV_CATEGORIES = ["krovlya", "vodostoki", "izolyaciya", "krepezh", "instrument", "elektrika"];
 
-export const MEGA_MENU: Record<string, { title: string; links: string[] }[]> = {
+export const MEGA_MENU: Record<string, { title: string; slug?: string; links: string[] }[]> = {
   krovlya: [
     { title: "Металлочерепица", links: ["Монтеррей", "Супермонтеррей", "Каскад", "Адаманте", "Модульная"] },
     { title: "Профнастил", links: ["Кровельный Н-60, НС-35", "Стеновой С-8, С-21", "Для заборов", "Оцинкованный"] },
@@ -105,11 +119,19 @@ export const MEGA_MENU: Record<string, { title: string; links: string[] }[]> = {
     { title: "Саморезы", links: ["Кровельные", "По металлу", "По дереву"] },
     { title: "Анкеры и дюбели", links: ["Анкерные болты", "Дюбель-гвозди"] },
   ],
-  stenovye: [{ title: "Блоки и кирпич", links: ["Газоблок", "Кирпич облицовочный", "Пеноблок"] }],
-  "sukhie-smesi": [{ title: "Смеси", links: ["Штукатурки", "Шпаклёвки", "Клей для плитки", "Наливные полы"] }],
+  instrument: [
+    { title: "Отвёртки", slug: "otvertki", links: ["Двусторонние", "Крестовые", "Шлицевые", "Т-образные"] },
+    { title: "Рулетки", slug: "ruletki", links: ["Строительные 3–10 м", "Геодезические 30–100 м"] },
+    { title: "Шпатели и кельмы", slug: "shpateli", links: ["Шпатели", "Кельмы и мастерки", "Гладилки", "Тёрки", "Ковши"] },
+  ],
+  elektrika: [
+    { title: "Силовые розетки и вилки", slug: "silovye-rozetki", links: ["Розетки 16, 32 и 63 А", "Вилки 32 и 63 А"] },
+    { title: "Домашняя электрика", slug: "domashnyaya-elektrika", links: ["Выключатели"] },
+  ],
 };
 
-export const PRODUCTS: Product[] = [
+/** Still mock data: gets replaced category by category, metal tile last. */
+const ROOFING: Product[] = [
   {
     slug: "monterrey-05-ral3005", sku: "104-552", title: "Металлочерепица Монтеррей 0,5 мм, RAL 3005 винно-красный",
     category: "metallocherepica", series: "Монтеррей", brand: "Grand Line", priceUsd: kgs(689), oldPriceUsd: kgs(790), unit: "м²",
@@ -190,6 +212,8 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
+export const PRODUCTS: Product[] = [...ROOFING, ...TOOLS];
+
 export const RAL_COLORS: { code: string; hex: string; name: string }[] = [
   { code: "3005", hex: "#5E2129", name: "винно-красный" },
   { code: "8017", hex: "#45322E", name: "шоколад" },
@@ -218,7 +242,17 @@ export function productsInCategory(slug: string): Product[] {
   return PRODUCTS.filter((p) => slugs.has(p.category));
 }
 
+export function productCount(slug: string): number {
+  return productsInCategory(slug).length;
+}
+
 export function relatedProducts(product: Product, limit = 4): Product[] {
+  if (product.image) {
+    // same kind first, then the neighbours from the category
+    const near = PRODUCTS.filter((p) => p.category === product.category && p.slug !== product.slug);
+    const other = PRODUCTS.filter((p) => p.image && p.category !== product.category);
+    return [...near.filter((p) => p.kind === product.kind), ...near.filter((p) => p.kind !== product.kind), ...other].slice(0, limit);
+  }
   const wanted = ["samorez-48x35-ral3005", "konek-r110-ral3005", "izospan-am", "vodostok-125-90-ral8017"];
   return wanted.filter((s) => s !== product.slug).map((s) => getProduct(s)!).slice(0, limit);
 }

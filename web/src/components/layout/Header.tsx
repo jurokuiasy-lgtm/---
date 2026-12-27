@@ -112,7 +112,7 @@ export function Header() {
 
         {/* second row on phones & tablets */}
         <div className="container-page flex gap-3 pb-4 lg:hidden">
-          <Link href={href("/catalog/krovlya")} className="hidden h-12 items-center gap-2.5 rounded-xl bg-gold-gradient px-5 font-semibold text-navy md:inline-flex">
+          <Link href={href("/catalog")} className="hidden h-12 items-center gap-2.5 rounded-xl bg-gold-gradient px-5 font-semibold text-navy md:inline-flex">
             <Icon name="grid" strokeWidth={2} />
             Каталог
           </Link>

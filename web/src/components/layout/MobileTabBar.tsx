@@ -8,7 +8,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 
 const TABS: { icon: IconName; label: string; path: string }[] = [
   { icon: "home", label: "Главная", path: "/" },
-  { icon: "grid", label: "Каталог", path: "/catalog/krovlya" },
+  { icon: "grid", label: "Каталог", path: "/catalog" },
   { icon: "cart", label: "Корзина", path: "/cart" },
   { icon: "calc", label: "Расчёт", path: "/calculator" },
   { icon: "user", label: "Профиль", path: "/account" },

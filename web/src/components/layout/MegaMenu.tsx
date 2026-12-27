@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CATEGORIES, MEGA_MENU, NAV_CATEGORIES, getCategory } from "@/lib/mock/catalog";
+import { CATEGORIES, MEGA_MENU, NAV_CATEGORIES, getCategory, productCount } from "@/lib/mock/catalog";
 import { useRegion } from "@/lib/region-context";
 import { Icon, type IconName } from "@/components/ui/Icon";
 
 const CAT_ICONS: Record<string, IconName> = {
   krovlya: "home",
   vodostoki: "chevronDown",
-  stenovye: "grid",
-  "sukhie-smesi": "box",
+  instrument: "tool",
+  elektrika: "bolt",
   izolyaciya: "shield",
   krepezh: "ruler",
 };
@@ -51,11 +51,11 @@ export function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
         <div className="grid flex-1 grid-cols-3 gap-x-8 gap-y-7 p-8">
           {groups.map((g) => (
             <div key={g.title}>
-              <Link href={href(`/catalog/${active}`)} onClick={onNavigate} className="h4 mb-2 block hover:text-primary">
+              <Link href={href(`/catalog/${g.slug ?? active}`)} onClick={onNavigate} className="h4 mb-2 block hover:text-primary">
                 {g.title}
               </Link>
               {g.links.map((l) => (
-                <Link key={l} href={href(`/catalog/${active}`)} onClick={onNavigate} className="block leading-7 text-muted hover:text-primary">
+                <Link key={l} href={href(`/catalog/${g.slug ?? active}`)} onClick={onNavigate} className="block leading-7 text-muted hover:text-primary">
                   {l}
                 </Link>
               ))}
@@ -71,7 +71,7 @@ export function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
           </Link>
           {activeCat && (
             <Link href={href(`/catalog/${active}`)} onClick={onNavigate} className="col-span-3 font-medium text-primary">
-              Все товары раздела «{activeCat.title}» · {activeCat.count.toLocaleString("ru-RU")} →
+              Все товары раздела «{activeCat.title}» · {productCount(active)} →
             </Link>
           )}
         </div>

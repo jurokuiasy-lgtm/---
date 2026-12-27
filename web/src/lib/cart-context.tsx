@@ -2,7 +2,10 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
-export type CartLine = { slug: string; qty: number };
+/** `option` is the chosen colour, tip… The same product with another option is another line. */
+export type CartLine = { slug: string; qty: number; option?: string };
+
+export const lineKey = (l: { slug: string; option?: string }) => (l.option ? `${l.slug}|${l.option}` : l.slug);
 
 type CartValue = {
   lines: CartLine[];
@@ -10,9 +13,9 @@ type CartValue = {
   ready: boolean;
   /** last add event — drives the "added to cart" toast and badge bump */
   lastAdded: { slug: string; qty: number; at: number } | null;
-  add: (slug: string, qty?: number) => void;
-  setQty: (slug: string, qty: number) => void;
-  remove: (slug: string) => void;
+  add: (slug: string, qty?: number, option?: string) => void;
+  setQty: (key: string, qty: number) => void;
+  remove: (key: string) => void;
   clear: () => void;
 };
 
@@ -47,20 +50,20 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [lines, ready]);
 
-  const add = useCallback((slug: string, qty = 1) => {
+  const add = useCallback((slug: string, qty = 1, option?: string) => {
     setLastAdded({ slug, qty, at: Date.now() });
     setLines((prev) => {
-      const found = prev.find((l) => l.slug === slug);
-      if (found) return prev.map((l) => (l.slug === slug ? { ...l, qty: l.qty + qty } : l));
-      return [...prev, { slug, qty }];
+      const key = lineKey({ slug, option });
+      if (prev.some((l) => lineKey(l) === key)) return prev.map((l) => (lineKey(l) === key ? { ...l, qty: l.qty + qty } : l));
+      return [...prev, option ? { slug, qty, option } : { slug, qty }];
     });
   }, []);
 
-  const setQty = useCallback((slug: string, qty: number) => {
-    setLines((prev) => (qty <= 0 ? prev.filter((l) => l.slug !== slug) : prev.map((l) => (l.slug === slug ? { ...l, qty } : l))));
+  const setQty = useCallback((key: string, qty: number) => {
+    setLines((prev) => (qty <= 0 ? prev.filter((l) => lineKey(l) !== key) : prev.map((l) => (lineKey(l) === key ? { ...l, qty } : l))));
   }, []);
 
-  const remove = useCallback((slug: string) => setLines((prev) => prev.filter((l) => l.slug !== slug)), []);
+  const remove = useCallback((key: string) => setLines((prev) => prev.filter((l) => lineKey(l) !== key)), []);
   const clear = useCallback(() => setLines([]), []);
 
   const value = useMemo(
