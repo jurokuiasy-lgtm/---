@@ -3,7 +3,7 @@
  * the manager confirms stock and total, the customer pays by transfer and sends
  * a screenshot of the receipt in the same chat.
  */
-export const WHATSAPP_NUMBER = "996507444477"; // +996 507 444 477 from the business card
+import { WHATSAPP_NUMBER } from "./contacts";
 
 export function whatsappLink(text: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;

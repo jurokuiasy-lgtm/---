@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { Product } from "@/lib/mock/catalog";
 import { useRegion } from "@/lib/region-context";
 import { useCart } from "@/lib/cart-context";
+import { useFavorites } from "@/lib/favorites-context";
 import { Icon } from "@/components/ui/Icon";
 import { Badge } from "@/components/ui/Badge";
 import { ProductArt } from "./ProductArt";
@@ -13,7 +14,8 @@ export function ProductCard({ product }: { product: Product }) {
   const { href, price } = useRegion();
   const { add } = useCart();
   const [added, setAdded] = useState(false);
-  const [fav, setFav] = useState(false);
+  const { has, toggle } = useFavorites();
+  const fav = has(product.slug);
   const inStock = product.stock.some((s) => s.inStock);
   const stockCount = product.stock.filter((s) => s.inStock).length;
   const url = href(`/product/${product.slug}`);
@@ -31,7 +33,7 @@ export function ProductCard({ product }: { product: Product }) {
         )}
         <button
           type="button"
-          onClick={() => setFav((v) => !v)}
+          onClick={() => toggle(product.slug)}
           aria-pressed={fav}
           aria-label={fav ? "Убрать из избранного" : "В избранное"}
           className={`absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-white md:right-3 md:top-3 md:size-9 ${fav ? "text-danger" : "text-ink"}`}

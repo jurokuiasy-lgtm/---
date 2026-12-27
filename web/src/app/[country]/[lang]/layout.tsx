@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { COUNTRIES, getCountry } from "@/lib/regions";
 import { RegionProvider } from "@/lib/region-context";
 import { CartProvider } from "@/lib/cart-context";
+import { FavoritesProvider } from "@/lib/favorites-context";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileTabBar } from "@/components/layout/MobileTabBar";
@@ -20,12 +21,14 @@ export default async function RegionLayout({ children, params }: { children: Rea
   return (
     <RegionProvider countryCode={country.code} lang={lang}>
       <CartProvider>
-        <Header />
-        <main className="min-h-[50vh] pb-8">{children}</main>
-        <Footer base={`/${country.code}/${lang}`} />
-        <MobileTabBar />
-        <WhatsAppFab />
-        <CartToast />
+        <FavoritesProvider>
+          <Header />
+          <main className="min-h-[50vh] pb-8">{children}</main>
+          <Footer base={`/${country.code}/${lang}`} />
+          <MobileTabBar />
+          <WhatsAppFab />
+          <CartToast />
+        </FavoritesProvider>
       </CartProvider>
     </RegionProvider>
   );

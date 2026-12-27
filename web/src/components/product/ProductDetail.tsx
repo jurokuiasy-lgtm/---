@@ -5,6 +5,7 @@ import { useState } from "react";
 import { RAL_COLORS, type Product } from "@/lib/mock/catalog";
 import { useRegion } from "@/lib/region-context";
 import { useCart } from "@/lib/cart-context";
+import { useFavorites } from "@/lib/favorites-context";
 import { Icon } from "@/components/ui/Icon";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -55,7 +56,8 @@ export function ProductDetail({ product }: { product: Product }) {
   const [length, setLength] = useState("3,65 м");
   const [shot, setShot] = useState(0);
   const [added, setAdded] = useState(false);
-  const [fav, setFav] = useState(false);
+  const { has, toggle } = useFavorites();
+  const fav = has(product.slug);
 
   const unitLocal = local(product.priceUsd);
   const tier = [...TIERS].reverse().find((t) => qty >= t.from) ?? TIERS[0];
@@ -116,7 +118,7 @@ export function ProductDetail({ product }: { product: Product }) {
           </a>
           <span className="text-muted">Арт. {product.sku}</span>
           <span className="ml-auto flex gap-2">
-            <button type="button" aria-pressed={fav} aria-label="В избранное" onClick={() => setFav((v) => !v)} className={`grid size-10 place-items-center rounded-xl border border-line ${fav ? "text-danger" : ""}`}>
+            <button type="button" aria-pressed={fav} aria-label={fav ? "Убрать из избранного" : "В избранное"} onClick={() => toggle(product.slug)} className={`grid size-10 place-items-center rounded-xl border border-line ${fav ? "text-danger" : ""}`}>
               <Icon name="heart" size={18} />
             </button>
           </span>

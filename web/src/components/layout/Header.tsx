@@ -3,36 +3,18 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { PHONE, PHONE_HREF } from "@/lib/contacts";
 import { useRegion } from "@/lib/region-context";
 import { useCart } from "@/lib/cart-context";
+import { useFavorites } from "@/lib/favorites-context";
 import { NAV_CATEGORIES, getCategory } from "@/lib/mock/catalog";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import { MegaMenu } from "./MegaMenu";
 import { RegionModal } from "./RegionModal";
+import { SearchForm } from "./SearchForm";
 
-const PHONE = "+996 507 444 477";
 
-function SearchForm({ className = "" }: { className?: string }) {
-  const { href } = useRegion();
-  return (
-    <form action={href("/catalog/krovlya")} role="search" className={`flex h-12 items-center gap-2.5 rounded-xl bg-white pr-1 pl-4 text-ink ${className}`}>
-      <Icon name="search" className="text-muted" />
-      <label htmlFor="q" className="sr-only">
-        Поиск
-      </label>
-      <input
-        id="q"
-        name="q"
-        placeholder="Поиск по товарам и артикулу"
-        className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted"
-      />
-      <button type="submit" className="hidden h-10 rounded-[10px] bg-navy px-5 font-semibold text-white md:block">
-        Найти
-      </button>
-    </form>
-  );
-}
 
 function HeaderIcon({ icon, label, href, count, showLabel = true }: { icon: IconName; label: string; href: string; count?: number; showLabel?: boolean }) {
   return (
@@ -51,6 +33,7 @@ function HeaderIcon({ icon, label, href, count, showLabel = true }: { icon: Icon
 export function Header() {
   const { href, country, lang } = useRegion();
   const { count } = useCart();
+  const { slugs: favorites } = useFavorites();
   const pathname = usePathname();
   const [megaOpen, setMegaOpen] = useState(false);
   const [regionOpen, setRegionOpen] = useState(false);
@@ -72,7 +55,7 @@ export function Header() {
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Информация">
             {[
               ["Как заказать", "#how"],
-              ["Доставка", "/"],
+              ["Доставка", "/contacts#delivery"],
               ["Для прорабов", "/account"],
               ["Монтаж кровли", "/calculator"],
             ].map(([l, p]) => (
@@ -81,7 +64,7 @@ export function Header() {
               </Link>
             ))}
           </nav>
-          <a href="tel:+996507444477" className="ml-auto flex items-center gap-1.5 text-white">
+          <a href={PHONE_HREF} className="ml-auto flex items-center gap-1.5 text-white">
             <Icon name="phone" size={14} strokeWidth={2} className="text-gold-light" />
             {PHONE}
           </a>
@@ -108,20 +91,20 @@ export function Header() {
             <Icon name={megaOpen ? "close" : "grid"} strokeWidth={2} />
             Каталог
           </button>
-          <SearchForm className="hidden min-w-0 flex-1 lg:flex" />
+          <SearchForm className="hidden min-w-0 flex-1 lg:block" />
           <div className="ml-auto flex items-center gap-2 md:gap-5 lg:ml-0 xl:gap-7">
-            <a href="tel:+996507444477" aria-label="Позвонить" className="grid size-10 place-items-center rounded-xl bg-navy-700 md:hidden">
+            <a href={PHONE_HREF} aria-label="Позвонить" className="grid size-10 place-items-center rounded-xl bg-navy-700 md:hidden">
               <Icon name="phone" />
             </a>
-            <Link href={href("/")} aria-label="Избранное" className="grid size-10 place-items-center rounded-xl bg-navy-700 md:hidden">
+            <Link href={href("/favorites")} aria-label="Избранное" className="grid size-10 place-items-center rounded-xl bg-navy-700 md:hidden">
               <Icon name="heart" />
             </Link>
             <div className="hidden items-center gap-5 md:flex xl:gap-7">
               <span className="hidden lg:block">
                 <HeaderIcon icon="calc" label="Калькулятор" href={href("/calculator")} />
               </span>
-              <HeaderIcon icon="heart" label="Избранное" href={href("/")} />
-              <HeaderIcon icon="user" label="Войти" href={href("/")} />
+              <HeaderIcon icon="heart" label="Избранное" href={href("/favorites")} count={favorites.length} />
+              <HeaderIcon icon="user" label="Кабинет" href={href("/account")} />
               <HeaderIcon icon="cart" label="Корзина" href={href("/cart")} count={count} />
             </div>
           </div>
@@ -133,7 +116,7 @@ export function Header() {
             <Icon name="grid" strokeWidth={2} />
             Каталог
           </Link>
-          <SearchForm className="flex-1" />
+          <SearchForm className="min-w-0 flex-1" />
         </div>
         <button type="button" onClick={() => setRegionOpen(true)} className="container-page -mt-1 flex items-center gap-1.5 pb-4 text-xs font-medium md:hidden">
           <Icon name="pin" size={14} strokeWidth={2} className="text-gold-light" />

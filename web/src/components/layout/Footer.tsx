@@ -1,19 +1,19 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { PHONE, PHONE_HREF } from "@/lib/contacts";
 import { whatsappLink } from "@/lib/whatsapp";
 
 const COLUMNS: { title: string; links: [string, string][] }[] = [
-  { title: "Покупателям", links: [["Как заказать", "#how"], ["Доставка", "/"], ["Самовывоз", "/"], ["Гарантия", "/"]] },
+  { title: "Покупателям", links: [["Как заказать", "#how"], ["Доставка", "/contacts#delivery"], ["Самовывоз", "/contacts#pickup"], ["Избранное", "/favorites"]] },
   { title: "Каталог", links: [["Кровля", "/catalog/krovlya"], ["Водостоки", "/catalog/vodostoki"], ["Изоляция", "/catalog/izolyaciya"], ["Крепёж", "/catalog/krepezh"]] },
-  { title: "Компания", links: [["О компании", "/"], ["Калькулятор кровли", "/calculator"], ["Для прорабов", "/account"], ["Контакты", "/"]] },
+  { title: "Компания", links: [["Калькулятор кровли", "/calculator"], ["Для прорабов", "/account"], ["Контакты", "/contacts"]] },
 ];
 
 const SOCIAL: { icon: IconName; label: string; href: string }[] = [
   { icon: "whatsapp", label: "WhatsApp", href: whatsappLink("Здравствуйте!") },
   { icon: "instagram", label: "Instagram @korkom_chatyr", href: "https://instagram.com/korkom_chatyr" },
-  { icon: "send", label: "Telegram", href: "#" },
-  { icon: "phone", label: "Позвонить", href: "tel:+996507444477" },
+  { icon: "phone", label: "Позвонить", href: PHONE_HREF },
 ];
 
 export function Footer({ base }: { base: string }) {
@@ -25,8 +25,8 @@ export function Footer({ base }: { base: string }) {
             <Logo />
           </Link>
           <p className="text-on-dark-muted">«Көркөм чатыр — көркөм келечек»</p>
-          <a href="tel:+996507444477" className="font-display text-2xl font-bold">
-            +996 507 444 477
+          <a href={PHONE_HREF} className="font-display text-2xl font-bold">
+            {PHONE}
           </a>
           <div className="flex gap-2.5">
             {SOCIAL.map((s) => (

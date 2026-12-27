@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import type { Product } from "@/lib/mock/catalog";
+import { whatsappLink } from "@/lib/whatsapp";
 import { Icon } from "@/components/ui/Icon";
 
 const DOCS = [
-  ["Сертификат соответствия", "PDF · 1,2 МБ"],
-  ["Инструкция по монтажу", "PDF · 4,8 МБ"],
-  ["Каталог цветов RAL", "PDF · 2,1 МБ"],
+  "Сертификат соответствия",
+  "Инструкция по монтажу",
+  "Каталог цветов RAL",
 ];
 
 const REVIEWS = [
@@ -48,13 +49,13 @@ export function ProductTabs({ product }: { product: Product }) {
                 </div>
               ))}
             </dl>
-            <DocList />
+            <DocList product={product} />
           </div>
         )}
         {tab === 1 && <p className="max-w-3xl text-base leading-7">{product.description}</p>}
         {tab === 2 && (
           <div className="max-w-xl">
-            <DocList />
+            <DocList product={product} />
           </div>
         )}
         {tab === 3 && (
@@ -81,18 +82,18 @@ export function ProductTabs({ product }: { product: Product }) {
   );
 }
 
-function DocList() {
+function DocList({ product }: { product: Product }) {
   return (
     <div className="flex flex-col gap-3">
       <h3 className="h4">Документы</h3>
-      {DOCS.map(([n, s]) => (
-        <a key={n} href="#" className="flex items-center gap-3 rounded-[14px] border border-line p-4 hover:border-primary/40">
+      {DOCS.map((n) => (
+        <a key={n} href={whatsappLink(`Здравствуйте! Пришлите, пожалуйста, документ «${n}» на товар: ${product.title} (арт. ${product.sku}).`)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-[14px] border border-line p-4 hover:border-primary/40">
           <span className="grid size-10 place-items-center rounded-[10px] bg-primary-50 text-primary">
             <Icon name="file" />
           </span>
           <span>
             <span className="block font-medium">{n}</span>
-            <span className="text-xs text-muted">{s}</span>
+            <span className="text-xs text-muted">Пришлём в WhatsApp по запросу</span>
           </span>
         </a>
       ))}
