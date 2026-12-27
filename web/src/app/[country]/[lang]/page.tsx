@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BRANDS, CATEGORIES, PRODUCTS, getProduct } from "@/lib/mock/catalog";
+import { BRANDS, CATEGORIES, PRODUCTS, getProduct, productCount } from "@/lib/mock/catalog";
 import { formatPrice, getCountry } from "@/lib/regions";
 import { whatsappLink } from "@/lib/whatsapp";
 import { CategoryTile } from "@/components/catalog/CategoryTile";
@@ -12,9 +12,9 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
 
 const QUICK: [IconName, string, string, string][] = [
-  ["calc", "Калькулятор кровли", "Расчёт за 2 минуты", "/calculator"],
+  ["tool", "Инструмент", "Отвёртки, рулетки, шпатели", "/catalog/instrument"],
+  ["bolt", "Электрика", "Розетки, вилки, выключатели", "/catalog/elektrika"],
   ["ruler", "Кровля под ключ", "Замер, доставка, монтаж", "#turnkey"],
-  ["file", "Цены «Профи»", "До −12% для прорабов", "/account"],
 ];
 
 const BENEFITS: [IconName, string][] = [
@@ -25,7 +25,7 @@ const BENEFITS: [IconName, string][] = [
 ];
 
 const HOW: [IconName, string, string][] = [
-  ["cart", "Соберите корзину", "Выберите товары в каталоге или посчитайте кровлю в калькуляторе"],
+  ["cart", "Соберите корзину", "Выберите товары в каталоге и укажите количество"],
   ["whatsapp", "Отправьте в WhatsApp", "Список товаров уйдёт одним сообщением — менеджер подтвердит наличие и сумму"],
   ["card", "Оплатите и получите", "Переведите оплату, пришлите скриншот чека в чат — и мы привезём заказ"],
 ];
@@ -37,7 +37,7 @@ const STEPS: [string, string, IconName][] = [
   ["Монтаж", "Бригада, гарантия 5 лет", "shield"],
 ];
 
-const HOME_CATEGORIES = ["metallocherepica", "profnastil", "myagkaya-krovlya", "vodostoki", "izolyaciya", "krepezh", "dobornye", "otvertki", "ruletki", "shpateli", "silovye-rozetki", "domashnyaya-elektrika"];
+const HOME_CATEGORIES = ["otvertki", "ruletki", "shpateli", "silovye-rozetki", "domashnyaya-elektrika", "krepezh", "izolyaciya", "vodostoki", "profnastil", "myagkaya-krovlya", "dobornye", "metallocherepica"];
 
 const pick = (slugs: string[]) => slugs.map((s) => getProduct(s)!).filter(Boolean);
 
@@ -49,18 +49,17 @@ export default async function HomePage({ params }: { params: Promise<{ country: 
   const fromPrice = formatPrice(Math.min(...tiles.map((p) => p.priceUsd ?? Infinity)), getCountry(country)!);
 
   const tabs = [
-    { id: "tools", label: "Инструмент и электрика", products: pick(["0035", "0051", "0017", "0058", "0024", "0304"]) },
-    { id: "hits", label: "Хиты продаж", products: pick(["monterrey-05-ral3005", "profnastil-c21", "shinglas-jive", "vodostok-125-90-ral8017", "adamante-05-velur-6005", "izospan-am"]) },
-    { id: "new", label: "Новинки", products: PRODUCTS.filter((p) => p.badge?.tone === "new").concat(pick(["monterrey-045-ral6005", "samorez-48x35-ral3005", "konek-r110-ral3005", "izospan-am"])) },
-    { id: "sale", label: "Акции", products: PRODUCTS.filter((p) => p.oldPriceUsd).concat(pick(["monterrey-045-ral3005", "adamante-05-velur-6005", "vodostok-125-90-ral8017"])) },
+    { id: "tools", label: "Инструмент", products: pick(["0024", "0051", "0017", "0041", "0035", "0304"]) },
+    { id: "electric", label: "Электрика", products: pick(["0058", "0291", "0302", "0055", "0295", "0293"]) },
+    { id: "roof", label: "Кровля", products: pick(["monterrey-05-ral3005", "profnastil-c21", "shinglas-jive", "vodostok-125-90-ral8017", "adamante-05-velur-6005", "izospan-am"]) },
   ];
 
   return (
     <>
       {/* HERO */}
       <div className="container-page pt-4 md:pt-6">
-        <h1 className="sr-only">Көркөм Чатыр — кровля и стройматериалы с доставкой</h1>
-        <HeroSlider fromPrice={fromPrice} />
+        <h1 className="sr-only">Көркөм Чатыр — стройматериалы и кровля с доставкой</h1>
+        <HeroSlider fromPrice={fromPrice} toolCount={productCount("instrument")} />
 
         <div className="mt-3 grid gap-3 md:mt-4 md:grid-cols-3 md:gap-4">
           {QUICK.map(([icon, title, text, to], i) => (

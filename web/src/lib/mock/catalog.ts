@@ -97,7 +97,8 @@ export const CATEGORIES: Category[] = [
   { slug: "domashnyaya-elektrika", title: "Домашняя электрика", art: "screw", image: "/products/0302.webp", parent: "elektrika" },
 ];
 
-export const NAV_CATEGORIES = ["krovlya", "vodostoki", "izolyaciya", "krepezh", "instrument", "elektrika"];
+/** Order of the shop everywhere: building goods first, roofing last. */
+export const NAV_CATEGORIES = ["instrument", "elektrika", "krepezh", "izolyaciya", "vodostoki", "krovlya"];
 
 export const MEGA_MENU: Record<string, { title: string; slug?: string; links: string[] }[]> = {
   krovlya: [
@@ -212,7 +213,7 @@ const ROOFING: Product[] = [
   },
 ];
 
-export const PRODUCTS: Product[] = [...ROOFING, ...TOOLS];
+export const PRODUCTS: Product[] = [...TOOLS, ...ROOFING];
 
 export const RAL_COLORS: { code: string; hex: string; name: string }[] = [
   { code: "3005", hex: "#5E2129", name: "винно-красный" },
@@ -225,7 +226,7 @@ export const RAL_COLORS: { code: string; hex: string; name: string }[] = [
   { code: "1015", hex: "#E6D2B5", name: "слоновая кость" },
 ];
 
-export const BRANDS = ["Grand Line", "Металл Профиль", "ТехноНИКОЛЬ", "Döcke", "Ruukki", "Knauf", "Изоспан", "Shinglas"];
+export const BRANDS = ["TOTAL", "KEMASI", "KAIDA", "Ракета", "Wynn's", "XITELI", "ЭЛИТА", "TOYO SEIKO", "matrix", "SCRAPER"];
 
 export function getCategory(slug: string) {
   return CATEGORIES.find((c) => c.slug === slug) ?? null;

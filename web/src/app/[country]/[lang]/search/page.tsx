@@ -32,7 +32,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
           <h1 className="h2 mt-5 break-words">{query ? `По запросу «${query}» ничего нет` : "Что будем искать?"}</h1>
           <p className="mt-2 text-muted">{query ? "Попробуйте другое слово или артикул. Или напишите нам — подскажем, есть ли товар." : "Введите название, цвет RAL или артикул в строке поиска."}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <ButtonLink href={`${base}/catalog/krovlya`}>В каталог</ButtonLink>
+            <ButtonLink href={`${base}/catalog`}>В каталог</ButtonLink>
             {query && (
               <ButtonLink href={whatsappLink(`Здравствуйте! Ищу товар: ${query}. Есть ли он у вас?`)} target="_blank" rel="noopener noreferrer" variant="outline">
                 <Icon name="whatsapp" /> Спросить в WhatsApp

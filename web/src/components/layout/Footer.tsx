@@ -6,7 +6,7 @@ import { whatsappLink } from "@/lib/whatsapp";
 
 const COLUMNS: { title: string; links: [string, string][] }[] = [
   { title: "Покупателям", links: [["Как заказать", "#how"], ["Доставка", "/contacts#delivery"], ["Самовывоз", "/contacts#pickup"], ["Избранное", "/favorites"]] },
-  { title: "Каталог", links: [["Кровля", "/catalog/krovlya"], ["Водостоки", "/catalog/vodostoki"], ["Инструмент", "/catalog/instrument"], ["Электрика", "/catalog/elektrika"]] },
+  { title: "Каталог", links: [["Инструмент", "/catalog/instrument"], ["Электрика", "/catalog/elektrika"], ["Крепёж", "/catalog/krepezh"], ["Кровля", "/catalog/krovlya"]] },
   { title: "Компания", links: [["Калькулятор кровли", "/calculator"], ["Для прорабов", "/account"], ["Контакты", "/contacts"]] },
 ];
 

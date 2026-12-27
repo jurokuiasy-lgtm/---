@@ -21,7 +21,7 @@ export function FavoritesView() {
         </span>
         <h1 className="h2 mt-5">В избранном пусто</h1>
         <p className="mt-2 text-muted">Нажмите на сердечко у товара, и он появится здесь. Список хранится в этом браузере.</p>
-        <ButtonLink href={href("/catalog/krovlya")} className="mt-6">
+        <ButtonLink href={href("/catalog")} className="mt-6">
           В каталог
         </ButtonLink>
       </div>

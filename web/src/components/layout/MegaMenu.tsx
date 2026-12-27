@@ -17,7 +17,7 @@ const CAT_ICONS: Record<string, IconName> = {
 
 export function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
   const { href } = useRegion();
-  const [active, setActive] = useState("krovlya");
+  const [active, setActive] = useState(NAV_CATEGORIES[0]);
   const groups = MEGA_MENU[active] ?? [];
   const activeCat = getCategory(active);
 

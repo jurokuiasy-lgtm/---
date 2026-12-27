@@ -12,7 +12,7 @@ export function WhatsAppFab() {
   const hideOnPhone = pathname.includes("/product/") || pathname.endsWith("/calculator");
   return (
     <a
-      href={whatsappLink("Здравствуйте! У меня вопрос по кровле и стройматериалам.")}
+      href={whatsappLink("Здравствуйте! У меня вопрос по стройматериалам.")}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Написать в WhatsApp"

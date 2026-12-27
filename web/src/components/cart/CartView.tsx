@@ -65,7 +65,7 @@ export function CartView() {
         <h1 className="h2 mt-5">Корзина пуста</h1>
         <p className="mt-2 text-muted">Добавьте товары из каталога или посчитайте кровлю — калькулятор добавит всё нужное сам.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <ButtonLink href={href("/catalog/krovlya")}>В каталог</ButtonLink>
+          <ButtonLink href={href("/catalog")}>В каталог</ButtonLink>
           <ButtonLink href={href("/calculator")} variant="outline">
             Калькулятор кровли
           </ButtonLink>

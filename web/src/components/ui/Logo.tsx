@@ -31,7 +31,7 @@ export function Logo({ tone = "dark", compact = false }: { tone?: "dark" | "ligh
           КӨРКӨМ ЧАТЫР
         </span>
         <span className={`mt-1 block text-[11px] font-medium md:text-xs ${onDark ? "text-on-dark-muted" : "text-muted"}`}>
-          кровля и стройматериалы
+          стройматериалы и кровля
         </span>
       </span>
     </span>

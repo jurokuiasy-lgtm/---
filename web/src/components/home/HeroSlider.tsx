@@ -1,12 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRegion } from "@/lib/region-context";
 import { buttonClass } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { ProductArt } from "@/components/product/ProductArt";
 import { HeroHouse } from "./HeroHouse";
+import { GOODS, plural } from "@/lib/plural";
 
 const INTERVAL = 6000;
 
@@ -16,16 +17,18 @@ type Slide = {
   text: string;
   cta: string;
   to: string;
-  art: "house" | "calc" | "soft";
+  /** product codes for a fan of photo cards, or a drawing */
+  art: "house" | "calc" | string[];
   bg: string;
 };
 
-export function HeroSlider({ fromPrice }: { fromPrice: string }) {
+export function HeroSlider({ fromPrice, toolCount }: { fromPrice: string; toolCount: number }) {
   const { href } = useRegion();
   const slides: Slide[] = [
+    { pill: `${toolCount} ${plural(toolCount, GOODS)}`, title: "Инструмент для стройки и ремонта", text: "Отвёртки, рулетки, шпатели, кельмы и гладилки", cta: "Смотреть инструмент", to: "/catalog/instrument", art: ["0051", "0024", "0017"], bg: "from-navy to-primary" },
+    { pill: "16, 32 и 63 А", title: "Силовые розетки и вилки", text: "Для стройплощадки, цеха и склада", cta: "Смотреть электрику", to: "/catalog/elektrika", art: ["0055", "0058", "0291"], bg: "from-[#1A2238] to-navy" },
     { pill: "Сезон кровли · −20%", title: `Металлочерепица от ${fromPrice} за м²`, text: "Доставка длинномером по городу от 1 дня", cta: "Выбрать кровлю", to: "/catalog/metallocherepica", art: "house", bg: "from-navy to-primary" },
     { pill: "Калькулятор", title: "Посчитайте кровлю за 2 минуты", text: "Листы, доборы и крепёж — сразу в корзину", cta: "Открыть калькулятор", to: "/calculator", art: "calc", bg: "from-navy-700 to-[#24408F]" },
-    { pill: "Мягкая кровля · −15%", title: "Гибкая черепица на любой дом", text: "Бесшумная, не боится града, гарантия 30 лет", cta: "Смотреть", to: "/catalog/myagkaya-krovlya", art: "soft", bg: "from-[#1A2238] to-navy" },
   ];
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -55,8 +58,8 @@ export function HeroSlider({ fromPrice }: { fromPrice: string }) {
             <div className={`absolute right-0 bottom-0 w-[58%] transition-transform duration-[1200ms] ease-out md:w-[50%] ${on ? "translate-x-0" : "translate-x-8"}`}>
               {s.art === "house" && <HeroHouse className="w-full" />}
               {s.art === "calc" && <CalcArt />}
-              {s.art === "soft" && <ProductArt kind="soft" className="mb-6 w-[92%] animate-float" />}
             </div>
+            {Array.isArray(s.art) && <PhotoFan codes={s.art} on={on} eager={i === 0} />}
             <div className={`relative flex h-full max-w-[66%] flex-col items-start justify-center gap-3 p-6 md:max-w-[52%] md:gap-5 md:p-12 3xl:p-16 ${on ? "animate-fade-up" : ""}`}>
               <span className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-medium whitespace-nowrap text-gold-light ring-1 ring-gold-light/40 backdrop-blur md:text-xs">{s.pill}</span>
               <h2 className="font-display text-[24px] leading-[30px] font-extrabold tracking-tight md:text-[40px] md:leading-[48px] 3xl:text-[52px] 3xl:leading-[60px]">{s.title}</h2>
@@ -91,6 +94,20 @@ export function HeroSlider({ fromPrice }: { fromPrice: string }) {
       </div>
       <style>{`@keyframes progress{from{width:0}to{width:100%}}`}</style>
     </section>
+  );
+}
+
+/** One card on phones, three on wider screens. */
+function PhotoFan({ codes, on, eager }: { codes: string[]; on: boolean; eager: boolean }) {
+  const place = ["right-4 z-10 w-[86%] md:right-[27%] md:w-[42%]", "hidden md:block md:right-[2%] md:w-[36%] md:rotate-6", "hidden md:block md:right-[60%] md:w-[36%] md:-rotate-6"];
+  return (
+    <div aria-hidden="true" className={`absolute inset-y-0 right-0 w-[36%] transition-transform duration-[1200ms] ease-out md:w-[50%] ${on ? "translate-x-0" : "translate-x-8"}`}>
+      {codes.map((code, i) => (
+        <div key={code} className={`absolute top-1/2 -translate-y-1/2 ${place[i]}`}>
+          <Image src={`/products/small/${code}.webp`} alt="" width={640} height={853} unoptimized priority={eager && i === 0} className="w-full rounded-2xl shadow-pop ring-1 ring-white/20 md:rounded-3xl" />
+        </div>
+      ))}
+    </div>
   );
 }
 
