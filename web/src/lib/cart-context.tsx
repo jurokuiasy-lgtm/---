@@ -17,14 +17,9 @@ type CartValue = {
 };
 
 const CartContext = createContext<CartValue | null>(null);
-const STORAGE_KEY = "korkom-cart-v1";
+const STORAGE_KEY = "korkom-cart-v2";
 
 // Mock persistence in the browser. Server cart (Redis) replaces this once the API exists.
-const DEMO_CART: CartLine[] = [
-  { slug: "monterrey-05-ral3005", qty: 129 },
-  { slug: "konek-r110-ral3005", qty: 6 },
-  { slug: "samorez-48x35-ral3005", qty: 3 },
-];
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>([]);
@@ -32,12 +27,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [lastAdded, setLastAdded] = useState<CartValue["lastAdded"]>(null);
 
   useEffect(() => {
-    let initial = DEMO_CART;
+    let initial: CartLine[] = [];
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) initial = JSON.parse(raw) as CartLine[];
     } catch {
-      /* storage unavailable — keep demo cart */
+      /* storage unavailable — start with an empty cart */
     }
     setLines(initial);
     setReady(true);

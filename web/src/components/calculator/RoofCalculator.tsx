@@ -31,7 +31,7 @@ const WASTE = 1.08;
 
 function NumberField({ label, value, onChange, unit, active }: { label: string; value: string; onChange: (v: string) => void; unit: string; active?: boolean }) {
   return (
-    <label className="flex flex-1 flex-col gap-1.5">
+    <label className="flex min-w-0 flex-1 flex-col gap-1.5">
       <span className="text-xs font-medium text-muted">{label}</span>
       <span className={`flex h-12 items-center gap-2 rounded-xl border bg-white px-3.5 focus-within:border-2 focus-within:border-primary ${active ? "border-2 border-primary" : "border-line"}`}>
         <input value={value} inputMode="decimal" onChange={(e) => onChange(e.target.value.replace(/[^\d.,]/g, ""))} className="min-w-0 flex-1 bg-transparent text-base outline-none" />
@@ -79,8 +79,8 @@ export function RoofCalculator() {
   };
 
   return (
-    <div className="grid items-start gap-4 pb-32 md:gap-6 lg:grid-cols-[1fr_400px] lg:pb-0">
-      <div className="flex flex-col gap-4 md:gap-5">
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 pb-32 md:gap-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:pb-0">
+      <div className="flex min-w-0 flex-col gap-4 md:gap-5">
         <Step n={1} title="Тип крыши" done>
           <div role="radiogroup" aria-label="Тип крыши" className="grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-3">
             {ROOFS.map((x) => {
@@ -105,7 +105,7 @@ export function RoofCalculator() {
         </Step>
 
         <Step n={2} title="Размеры ската">
-          <div className="grid items-center gap-5 md:grid-cols-[340px_1fr]">
+          <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-5 md:grid-cols-[300px_minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)] xl:grid-cols-[320px_minmax(0,1fr)]">
             <SlopeDiagram a={a} b={b} angle={angle} />
             <div className="flex flex-col gap-3.5">
               <div className="flex gap-3">
@@ -114,7 +114,7 @@ export function RoofCalculator() {
               </div>
               <div className="flex gap-3">
                 <NumberField label="α — угол наклона" value={angle} onChange={setAngle} unit="°" />
-                <label className="flex flex-1 flex-col gap-1.5">
+                <label className="flex min-w-0 flex-1 flex-col gap-1.5">
                   <span className="text-xs font-medium text-muted">Скатов</span>
                   <span className="flex h-12 items-center rounded-xl border border-line bg-surface px-3.5 text-base">{r.slopes}</span>
                 </label>

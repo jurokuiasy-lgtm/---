@@ -76,7 +76,7 @@ export default async function AccountPage({ params }: { params: Promise<{ countr
             <h2 className="h3 mb-4">Текущие заказы</h2>
             <ul className="flex flex-col">
               {ORDERS.map((o, i) => (
-                <li key={o.id} className={`grid grid-cols-2 items-center gap-3 py-4 md:grid-cols-[120px_1fr_180px_140px_110px] ${i ? "border-t border-line" : ""}`}>
+                <li key={o.id} className={`grid grid-cols-2 items-center gap-3 py-4 md:grid-cols-[120px_1fr_180px_140px_110px] lg:grid-cols-2 xl:grid-cols-[120px_1fr_180px_140px_110px] ${i ? "border-t border-line" : ""}`}>
                   <span>
                     <span className="block font-medium">№ {o.id}</span>
                     <span className="text-xs text-muted">{o.date}</span>

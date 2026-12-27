@@ -95,7 +95,7 @@ export function Header() {
 
       {/* main bar */}
       <div className="bg-navy text-white">
-        <div className="container-page flex items-center gap-3 py-3 md:gap-6 lg:h-[84px] lg:py-0">
+        <div className="container-page flex items-center gap-3 py-3 md:gap-6 lg:h-[84px] lg:gap-4 lg:py-0 xl:gap-6">
           <Link href={href("/")} aria-label="Көркөм Чатыр — на главную">
             <Logo />
           </Link>
@@ -108,7 +108,7 @@ export function Header() {
             <Icon name={megaOpen ? "close" : "grid"} strokeWidth={2} />
             Каталог
           </button>
-          <SearchForm className="hidden flex-1 lg:flex" />
+          <SearchForm className="hidden min-w-0 flex-1 lg:flex" />
           <div className="ml-auto flex items-center gap-2 md:gap-5 lg:ml-0 xl:gap-7">
             <a href="tel:+996507444477" aria-label="Позвонить" className="grid size-10 place-items-center rounded-xl bg-navy-700 md:hidden">
               <Icon name="phone" />
@@ -120,7 +120,7 @@ export function Header() {
               <span className="hidden lg:block">
                 <HeaderIcon icon="calc" label="Калькулятор" href={href("/calculator")} />
               </span>
-              <HeaderIcon icon="heart" label="Избранное" href={href("/")} count={4} />
+              <HeaderIcon icon="heart" label="Избранное" href={href("/")} />
               <HeaderIcon icon="user" label="Войти" href={href("/")} />
               <HeaderIcon icon="cart" label="Корзина" href={href("/cart")} count={count} />
             </div>
@@ -144,7 +144,7 @@ export function Header() {
 
       {/* category nav */}
       <nav className="hidden border-b border-line bg-white lg:block" aria-label="Каталог">
-        <div className="container-page flex h-[52px] items-center gap-7 overflow-hidden font-medium whitespace-nowrap">
+        <div className="container-page flex h-[52px] items-center gap-5 overflow-hidden xl:gap-7 font-medium whitespace-nowrap">
           {NAV_CATEGORIES.map((slug) => (
             <Link key={slug} href={href(`/catalog/${slug}`)} className="hover:text-primary">
               {getCategory(slug)!.title}
@@ -154,7 +154,7 @@ export function Header() {
           <Link href={href("/catalog/krovlya")} className="flex items-center gap-1.5 text-danger">
             <Icon name="tag" size={16} strokeWidth={2} /> Акции
           </Link>
-          <Link href={href("/calculator")} className="flex items-center gap-1.5 text-primary">
+          <Link href={href("/calculator")} className="hidden items-center gap-1.5 text-primary xl:flex">
             <Icon name="ruler" size={16} strokeWidth={2} /> Кровля под ключ
           </Link>
         </div>

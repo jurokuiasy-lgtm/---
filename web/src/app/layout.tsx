@@ -30,8 +30,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ru">
-      <body className={`${inter.variable} ${manrope.variable} antialiased`}>{children}</body>
+    <html lang="ru" className={`${inter.variable} ${manrope.variable}`}>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }
