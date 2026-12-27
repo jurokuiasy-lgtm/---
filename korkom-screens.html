@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Көркөм Чатыр — экраны</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F1F4B; --navy7:#16295E; --blue:#1E3A8A; --blue50:#EEF2FB;
+  --gold:#B8913F; --goldL:#D9B866; --gold50:#FBF6E6; --goldG:linear-gradient(135deg,#B8913F 0%,#D9B866 40%,#EED79C 55%,#C9A250 100%);
+  --white:#fff; --gray:#F3F5F9; --line:#E3E7EF; --text:#111827; --muted:#6B7280; --onDarkMuted:#AEB8D3;
+  --ok:#16A34A; --err:#DC2626;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:#E9EDF5;font-size:14px;line-height:22px}
+h1,h2,h3,h4,.price{font-family:Manrope,sans-serif}
+.board{display:flex;flex-wrap:wrap;gap:48px;padding:48px;align-items:flex-start}
+.label{font:600 12px/16px Inter;letter-spacing:.08em;color:var(--blue);text-transform:uppercase;margin-bottom:12px}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.row{display:flex;align-items:center}
+.grow{flex:1}
+.gold{background:var(--goldG);color:var(--navy)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;font:600 15px/20px Inter;height:48px;padding:0 20px;cursor:pointer}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.out{background:#fff;border:1.5px solid var(--navy);color:var(--navy)}
+.muted{color:var(--muted)}
+.cap{font:500 12px/16px Inter}
+/* ===== phone */
+.phone{width:360px;background:#fff;border-radius:28px;overflow:hidden;position:relative;box-shadow:0 24px 60px rgba(15,31,75,.18)}
+.status{height:36px;display:flex;align-items:center;padding:0 20px;font-weight:500}
+.status span:last-child{margin-left:auto;font-size:12px}
+.m-head{background:var(--navy);color:#fff;padding-bottom:16px}
+.m-head .status{color:#fff}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:38px;height:38px}
+.logo b{font:800 15px/18px Manrope;letter-spacing:.06em;display:block}
+.logo small{font:500 11px/14px Inter;color:var(--onDarkMuted)}
+.ib{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--navy7);color:#fff}
+.ib.light{background:var(--gray);color:var(--text)}
+.search{margin:12px 16px 0;height:46px;background:#fff;border-radius:12px;display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--muted)}
+.loc{display:flex;align-items:center;gap:6px;padding:12px 16px 0;font:500 12px/16px Inter}
+.pad{padding:16px}
+.stack>*+*{margin-top:24px}
+.hero{border-radius:20px;background:linear-gradient(135deg,#0F1F4B,#1E3A8A);color:#fff;height:220px;position:relative;overflow:hidden;padding:20px}
+.pill{display:inline-block;padding:4px 8px;border-radius:12px;font:600 12px/16px Inter}
+.hero h3{font:700 22px/28px Manrope;width:190px;margin-top:8px}
+.hero .btn{position:absolute;left:20px;bottom:20px;height:40px;padding:0 16px;font-size:14px}
+.hero svg.house{position:absolute;right:-6px;bottom:-4px;width:200px}
+.sec-h{display:flex;align-items:center;margin-bottom:12px}
+.sec-h h4{font:700 18px/26px Manrope}
+.sec-h a{margin-left:auto;color:var(--blue);font-size:13px;text-decoration:none}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.cat .t{width:74px;height:74px;border-radius:18px;background:var(--gray);margin:0 auto 6px;display:grid;place-items:center;overflow:hidden}
+.cat .t svg{width:88px}
+.cat span{font:500 12px/15px Inter;display:block}
+.banner{display:flex;align-items:center;gap:12px;padding:16px;border-radius:16px;background:var(--gold50)}
+.sq{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{border:1px solid var(--line);border-radius:16px;padding:8px}
+.mini .img{height:112px;border-radius:12px;background:var(--gray);position:relative;display:grid;place-items:center;overflow:hidden}
+.mini .img svg{width:140px}
+.badge{position:absolute;left:8px;top:8px;padding:3px 7px;border-radius:6px;font:500 12px/16px Inter}
+.mini p{font-size:13px;line-height:18px;margin:8px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:36px}
+.mini .price{font:800 17px/24px Manrope}
+.mini .btn{height:36px;font:500 12px/16px Inter;margin-top:6px;width:100%;border-radius:10px}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:64px;background:#fff;border-top:1px solid var(--line);display:flex;padding:8px 0 10px}
+.tabbar div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font:500 11px/14px Inter;color:var(--muted)}
+.tabbar .on{color:var(--blue)}
+.tabbar .ico{width:22px;height:22px}
+.top{display:flex;gap:8px;padding:4px 16px}
+.gal{margin:8px 16px;height:280px;border-radius:20px;background:var(--gray);display:grid;place-items:center;position:relative}
+.gal svg{width:300px}
+.dots{position:absolute;bottom:14px;display:flex;gap:5px}
+.dots i{width:6px;height:6px;border-radius:3px;background:rgba(107,114,128,.35)}
+.dots i:first-child{width:18px;background:var(--navy)}
+.tiers{display:flex;gap:8px}
+.tiers div{flex:1;padding:8px 10px;border-radius:10px;background:var(--gray)}
+.tiers .on{background:var(--blue50);outline:1.5px solid var(--blue)}
+.sw{display:flex;gap:8px}
+.sw i{width:36px;height:36px;border-radius:10px}
+.sw i.on{outline:3px solid var(--gold);outline-offset:2px}
+.seg{display:flex;gap:8px}
+.seg div{flex:1;height:40px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;font-weight:500}
+.seg .on{background:var(--blue50);border:1.5px solid var(--blue);color:var(--blue)}
+.info{background:var(--gray);border-radius:14px;padding:14px;display:grid;gap:10px;font-size:12px;line-height:16px}
+.info div{display:flex;gap:10px;align-items:center}
+.buybar{position:absolute;left:0;right:0;bottom:64px;background:#fff;border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:10px}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;height:48px}
+.qty span{width:34px;display:grid;place-items:center}
+.qty b{width:48px;text-align:center;font-weight:500}
+.cart-item{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.cart-item:first-child{border-top:0;padding-top:0}
+.cart-item .img{width:72px;height:72px;border-radius:12px;background:var(--gray);display:grid;place-items:center;overflow:hidden;flex:none}
+.cart-item .img svg{width:90px}
+.opt{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.opt.on{background:var(--blue50);border:2px solid var(--blue)}
+.radio{width:20px;height:20px;border-radius:10px;border:1.5px solid rgba(107,114,128,.5);margin-left:auto;flex:none}
+.opt.on .radio{border:6px solid var(--blue)}
+/* ===== desktop cabinet */
+.desk{width:1280px;background:var(--gray);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(15,31,75,.18)}
+.dh{background:var(--navy);color:#fff;height:84px;display:flex;align-items:center;gap:24px;padding:0 40px}
+.dh .search{margin:0;flex:1;height:48px}
+.cab{display:flex;gap:24px;padding:32px 40px 56px}
+.side{width:282px;background:#fff;border-radius:24px;padding:24px;flex:none;align-self:flex-start}
+.ava{width:56px;height:56px;border-radius:16px;background:var(--goldG);display:grid;place-items:center;font:800 20px Manrope;color:var(--navy)}
+.menu a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;color:var(--text);text-decoration:none;font-weight:500}
+.menu a.on{background:var(--blue50);color:var(--blue)}
+.menu a em{margin-left:auto;font-style:normal;font-size:12px;background:var(--gray);border-radius:10px;padding:0 8px;color:var(--muted)}
+.card{background:#fff;border-radius:24px;padding:28px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{background:#fff;border-radius:20px;padding:20px}
+.kpi .price{font:800 26px/34px Manrope}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font:500 12px/16px Inter;color:var(--muted);padding:0 12px 12px}
+td{padding:14px 12px;border-top:1px solid var(--line);vertical-align:middle}
+.st{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;font:500 12px/16px Inter}
+.st i{width:6px;height:6px;border-radius:3px;background:currentColor}
+.prog{display:flex;gap:6px;margin-top:6px}
+.prog i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.prog i.on{background:var(--blue)}
+.link{color:var(--blue);font-weight:500}
+/* ===== batch 2 */
+.navbar{background:#fff;height:52px;display:flex;align-items:center;gap:28px;padding:0 40px;border-bottom:1px solid var(--line);font-weight:500}
+.navbar .on{color:var(--blue)}
+.dim{position:relative;background:#fff}
+.dim::after{content:"";position:absolute;inset:0;background:rgba(15,31,75,.45)}
+.mega{display:flex;background:#fff;border-radius:0 0 24px 24px;box-shadow:0 24px 40px rgba(15,31,75,.16);position:relative;z-index:2}
+.mega .cats-l{width:282px;padding:16px;border-right:1px solid var(--line)}
+.mega .cats-l a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;font-weight:500}
+.mega .cats-l a.on{background:var(--blue50);color:var(--blue)}
+.mega .cats-l a svg:last-child{margin-left:auto;width:16px;color:var(--muted)}
+.mega .cols{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px;padding:28px 32px}
+.mega h5{font:700 16px/24px Manrope;margin-bottom:8px}
+.mega .cols span{display:block;color:var(--muted);line-height:28px}
+.modal{background:#fff;border-radius:28px;padding:36px;width:680px;box-shadow:0 40px 80px rgba(15,31,75,.3)}
+.cty{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cty div{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px}
+.cty div.on{border:2px solid var(--blue);background:var(--blue50)}
+.code{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 14px Manrope;color:#fff}
+.chips{display:flex;gap:8px;overflow:hidden}
+.chips span{flex:none;height:36px;padding:0 14px;border-radius:18px;background:var(--gray);display:flex;align-items:center;font-weight:500;font-size:13px}
+.chips span.on{background:var(--navy);color:#fff}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:12px 16px 16px;z-index:3}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+.chk{width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(107,114,128,.5);flex:none;display:grid;place-items:center}
+.chk.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.inp{height:52px;border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;padding:0 16px;gap:10px;font-size:16px}
+.inp.on{border:2px solid var(--blue)}
+.otp{display:flex;gap:12px}
+.otp div{flex:1;height:60px;border-radius:14px;border:1px solid var(--line);display:grid;place-items:center;font:800 24px Manrope}
+.otp div.on{border:2px solid var(--blue)}
+.admin{display:flex;width:1280px;background:var(--gray);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(15,31,75,.18)}
+.aside{width:248px;background:var(--navy);color:#fff;padding:24px 16px;flex:none}
+.aside a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:#AEB8D3;font-weight:500}
+.aside a.on{background:var(--navy7);color:#fff}
+.aside a.on svg{color:#D9B866}
+.aside a em{margin-left:auto;font-style:normal;font-size:11px;background:var(--err);color:#fff;border-radius:10px;padding:0 7px}
+/* ===== adaptive */
+.page{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(15,31,75,.18)}
+.topbar{background:var(--navy7);height:36px;display:flex;align-items:center;gap:24px;color:#AEB8D3;font:500 12px/16px Inter}
+.topbar b{color:#fff;font-weight:500}
+.hdr{background:var(--navy);color:#fff;height:84px;display:flex;align-items:center;gap:24px}
+.hdr .search{margin:0;flex:1;height:48px}
+.hi{display:grid;justify-items:center;gap:4px;color:#fff;font:500 12px/16px Inter;position:relative}
+.hi span{color:#AEB8D3}
+.hi .ico{width:24px;height:24px}
+.hi i{position:absolute;top:-7px;left:calc(50% + 4px);font:600 11px/18px Inter;font-style:normal;height:18px;min-width:18px;padding:0 5px;border-radius:9px;background:var(--goldG);color:var(--navy)}
+.navl{height:52px;display:flex;align-items:center;gap:28px;border-bottom:1px solid var(--line);font-weight:500;white-space:nowrap;overflow:hidden}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(15,31,75,.06);min-width:0}
+.pcard .img{aspect-ratio:258/200;border-radius:12px;background:var(--gray);display:grid;place-items:center;position:relative;overflow:hidden}
+.pcard .img svg{width:92%}
+.pcard .fav{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:17px;background:#fff;display:grid;place-items:center}
+.pcard .t{font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:44px;padding:0 4px}
+.pcard .price{font:800 20px/28px Manrope}
+.ctile{background:var(--gray);border-radius:20px;padding:20px 12px 0;text-align:center;overflow:hidden;display:flex;flex-direction:column}
+.ctile b{font:700 16px/22px Manrope}
+.ctile svg{width:90%;margin:auto auto -6px}
+.ben{display:flex;gap:14px;align-items:center;padding:20px;border-radius:16px;background:var(--gray)}
+.ben .sq{background:#fff;color:var(--blue)}
+.sh2{display:flex;align-items:center;margin-bottom:24px}
+.sh2 h2{font:700 32px/40px Manrope}
+.sh2 a{margin-left:auto;color:var(--blue);font-weight:500}
+.ftr{background:var(--navy);color:#fff}
+.ftr .cols{display:grid;gap:32px}
+.ftr h5{font:700 18px/26px Manrope;margin-bottom:12px}
+.ftr span{display:block;color:#AEB8D3;line-height:30px}
+.sel{height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;font-weight:500}
+</style>
+</head>
+<body>
+<div class="board">
+
+<!-- ================= MOBILE HOME ================= -->
+<section>
+<div class="label">Главная — Mobile 360</div>
+<div class="phone" style="height:1340px">
+  <div class="m-head">
+    <div class="status"><span>9:41</span><span>5G 100%</span></div>
+    <div class="row" style="padding:0 16px;gap:12px">
+      <div class="logo" data-logo="#16295E"></div>
+      <div class="grow"></div>
+      <div class="ib"><svg class="ico" data-i="phone"></svg></div>
+      <div class="ib"><svg class="ico" data-i="heart"></svg></div>
+    </div>
+    <div class="search"><svg class="ico" data-i="search"></svg>Поиск товаров и артикулов</div>
+    <div class="loc"><svg class="ico" data-i="pin" style="width:14px;color:#D9B866"></svg>Бишкек · RU · KGS<svg class="ico" data-i="chevD" style="width:12px;color:#AEB8D3"></svg></div>
+  </div>
+  <div class="pad stack">
+    <div class="hero">
+      <span class="pill gold">−20% на кровлю</span>
+      <h3>Металлочерепица от 589 сом/м²</h3>
+      <svg class="house" data-house></svg>
+      <button class="btn gold">Выбрать</button>
+    </div>
+    <div>
+      <div class="sec-h"><h4>Категории</h4><a>Все</a></div>
+      <div class="cats">
+        <div class="cat"><div class="t" data-img="tile"></div><span>Металло&shy;черепица</span></div>
+        <div class="cat"><div class="t" data-img="prof"></div><span>Профнастил</span></div>
+        <div class="cat"><div class="t" data-img="soft"></div><span>Мягкая кровля</span></div>
+        <div class="cat"><div class="t" data-img="gutter"></div><span>Водостоки</span></div>
+      </div>
+    </div>
+    <div class="banner">
+      <div class="sq gold"><svg class="ico" data-i="calc" style="stroke-width:2"></svg></div>
+      <div class="grow"><b style="font-weight:500">Калькулятор кровли</b><div class="cap muted">Расчёт за 2 минуты</div></div>
+      <svg class="ico" data-i="chevR"></svg>
+    </div>
+    <div>
+      <div class="sec-h"><h4>Хиты продаж</h4><a>Все</a></div>
+      <div class="grid2" data-minis='[["tile","Металлочерепица Монтеррей 0,5 мм RAL 3005","689 сом","/м²","Хит"],["prof","Профнастил С-21 оцинкованный 0,45 мм","455 сом","/м²"],["soft","Гибкая черепица «Джайв», коричневая","820 сом","/м²","−15%"],["gutter","Водосточная система 125/90 RAL 8017","1 150 сом","/пог.м"]]'></div>
+    </div>
+  </div>
+  <div class="tabbar" data-tab="0"></div>
+</div>
+</section>
+
+<!-- ================= MOBILE PRODUCT ================= -->
+<section>
+<div class="label">Карточка товара — Mobile 360</div>
+<div class="phone" style="height:1180px">
+  <div class="status"><span>9:41</span><span>5G 100%</span></div>
+  <div class="top"><div class="ib light"><svg class="ico" data-i="chevL"></svg></div><div class="grow"></div><div class="ib light"><svg class="ico" data-i="share"></svg></div><div class="ib light"><svg class="ico" data-i="heart"></svg></div></div>
+  <div class="gal" data-img="tile"><div class="dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="pad" style="display:grid;gap:16px">
+    <div class="row cap" style="gap:6px"><span style="color:#D9B866">★</span>4,8 · 126 отзывов<span class="grow"></span><span class="muted">Арт. 104-552</span></div>
+    <h3 style="font:700 22px/30px Manrope">Металлочерепица Монтеррей 0,5 мм, RAL 3005 винно-красный</h3>
+    <div class="row" style="gap:8px;align-items:baseline"><span class="price" style="font:800 30px/38px Manrope">689 сом</span><span class="muted">/ м²</span><s class="muted">790</s><span class="pill" style="background:#DC2626;color:#fff">−13%</span></div>
+    <div class="tiers cap"><div class="on"><span class="muted">от 1 м²</span><br><b>689 сом</b></div><div><span class="muted">от 100 м²</span><br><b>655 сом</b></div><div><span class="muted">от 300 м²</span><br><b>620 сом</b></div></div>
+    <div><div class="muted" style="font-size:13px;margin-bottom:8px">Цвет: RAL 3005</div><div class="sw"><i class="on" style="background:#5E2129"></i><i style="background:#45322E"></i><i style="background:#0F4336"></i><i style="background:#474A50"></i><i style="background:#1F3A93"></i><i style="background:#781F19"></i></div></div>
+    <div><div class="muted" style="font-size:13px;margin-bottom:8px">Толщина: 0,5 мм</div><div class="seg"><div>0,45 мм</div><div class="on">0,5 мм</div><div>0,55 мм</div></div></div>
+    <div class="info"><div><svg class="ico" data-i="warehouse" style="color:#16A34A;width:18px"></svg>В наличии на 2 складах Бишкека · самовывоз сегодня</div><div><svg class="ico" data-i="truck" style="color:#16A34A;width:18px"></svg>Доставка длинномером завтра — от 1 500 сом</div></div>
+    <div class="row link" style="gap:8px"><svg class="ico" data-i="calc" style="width:18px"></svg>Рассчитать количество</div>
+  </div>
+  <div class="buybar"><div class="qty"><span><svg class="ico" data-i="minus" style="width:16px"></svg></span><b>48</b><span><svg class="ico" data-i="plus" style="width:16px"></svg></span></div><button class="btn gold grow"><svg class="ico" data-i="cart" style="width:18px;stroke-width:2"></svg>33 072 сом</button></div>
+  <div class="tabbar" data-tab="1"></div>
+</div>
+</section>
+
+<!-- ================= MOBILE CART ================= -->
+<section>
+<div class="label">Корзина — Mobile 360</div>
+<div class="phone" style="height:1270px">
+  <div class="status"><span>9:41</span><span>5G 100%</span></div>
+  <div class="row" style="padding:4px 16px 0;gap:10px"><h3 style="font:700 24px/32px Manrope">Корзина</h3><span class="muted">4 товара</span><span class="grow"></span><span class="link" style="font-size:13px">Очистить</span></div>
+  <div class="pad" style="display:grid;gap:16px">
+    <div data-cart='[["tile","Металлочерепица Монтеррей 0,5 мм, RAL 3005","129 м²","88 881"],["prof","Конёк круглый R110, RAL 3005","6 шт","3 240"],["screw","Саморез кровельный 4,8×35, 250 шт","3 уп","3 270"],["roll","Гидроветрозащита «Изоспан AM»","2 рулона","4 900"]]'></div>
+    <h4 style="font:700 18px/26px Manrope">Получение</h4>
+    <div class="opt"><svg class="ico" data-i="warehouse"></svg><div><b style="font-weight:500">Самовывоз</b><div class="cap muted">Склад Ала-Арча, сегодня · бесплатно</div></div><span class="radio"></span></div>
+    <div class="opt on"><svg class="ico" data-i="truck" style="color:#1E3A8A"></svg><div><b style="font-weight:500">Длинномер с манипулятором</b><div class="cap muted">Завтра, 12:00–15:00 · 1 500 сом</div></div><span class="radio"></span></div>
+    <h4 style="font:700 18px/26px Manrope">Оплата</h4>
+    <div class="opt on"><svg class="ico" data-i="card" style="color:#1E3A8A"></svg><div><b style="font-weight:500">Элкарт / Visa / Mastercard</b><div class="cap muted">Онлайн, сразу</div></div><span class="radio"></span></div>
+    <div class="opt"><svg class="ico" data-i="card"></svg><div><b style="font-weight:500">MBank · О!Деньги</b><div class="cap muted">Перевод по QR</div></div><span class="radio"></span></div>
+    <div style="background:var(--gray);border-radius:16px;padding:16px;display:grid;gap:8px">
+      <div class="row"><span class="muted grow">Товары</span>100 291 сом</div>
+      <div class="row"><span class="muted grow">Скидка</span><span style="color:#16A34A">−13 029 сом</span></div>
+      <div class="row"><span class="muted grow">Доставка</span>1 500 сом</div>
+      <div class="row"><span class="muted grow">Вес / объём</span><span class="muted">1 120 кг · 2,4 м³</span></div>
+    </div>
+  </div>
+  <div class="buybar" style="flex-direction:column;gap:8px"><div class="row"><span class="grow" style="font:700 16px Manrope">Итого</span><span style="font:800 24px/30px Manrope">88 762 сом</span></div><button class="btn gold">Оформить заказ</button></div>
+  <div class="tabbar" data-tab="2"></div>
+</div>
+</section>
+
+<!-- ================= DESKTOP CABINET ================= -->
+<section>
+<div class="label">Личный кабинет (Профи) — Desktop 1280</div>
+<div class="desk">
+  <div class="dh">
+    <div class="logo" data-logo="#16295E"></div>
+    <button class="btn gold"><svg class="ico" data-i="grid" style="stroke-width:2"></svg>Каталог</button>
+    <div class="search"><svg class="ico" data-i="search"></svg>Поиск по товарам и артикулу</div>
+    <div class="row" style="gap:28px;color:#fff;font-size:12px">
+      <span style="display:grid;justify-items:center;gap:4px"><svg class="ico" data-i="heart" style="width:24px;height:24px"></svg><span style="color:#AEB8D3">Избранное</span></span>
+      <span style="display:grid;justify-items:center;gap:4px"><svg class="ico" data-i="user" style="width:24px;height:24px;color:#D9B866"></svg><span style="color:#D9B866">Азамат</span></span>
+      <span style="display:grid;justify-items:center;gap:4px"><svg class="ico" data-i="cart" style="width:24px;height:24px"></svg><span style="color:#AEB8D3">Корзина</span></span>
+    </div>
+  </div>
+  <div class="cab">
+    <aside class="side">
+      <div class="row" style="gap:14px"><div class="ava">АТ</div><div><b style="font:700 16px Manrope">Азамат Токтогулов</b><div><span class="pill" style="background:#0F1F4B;color:#D9B866;margin-top:4px">Профи · −12%</span></div></div></div>
+      <div style="margin:20px 0;padding:14px;border-radius:14px;background:var(--gold50)">
+        <div class="cap muted">До уровня «Профи+» (−15%)</div>
+        <div style="font:700 15px Manrope;margin-top:2px">осталось 212 400 сом</div>
+        <div style="height:6px;border-radius:3px;background:#EBDDC0;margin-top:10px"><div style="width:68%;height:6px;border-radius:3px;background:var(--goldG)"></div></div>
+      </div>
+      <nav class="menu">
+        <a class="on"><svg class="ico" data-i="home"></svg>Обзор</a>
+        <a><svg class="ico" data-i="box"></svg>Заказы<em>14</em></a>
+        <a><svg class="ico" data-i="file"></svg>Сметы и объекты<em>3</em></a>
+        <a><svg class="ico" data-i="calc"></svg>Сохранённые расчёты</a>
+        <a><svg class="ico" data-i="doc"></svg>Документы и счета</a>
+        <a><svg class="ico" data-i="star"></svg>Бонусы</a>
+        <a><svg class="ico" data-i="pin"></svg>Адреса объектов</a>
+        <a><svg class="ico" data-i="user"></svg>Профиль</a>
+      </nav>
+    </aside>
+    <main class="grow" style="display:grid;gap:24px">
+      <div class="row"><h2 style="font:700 32px/40px Manrope">Добрый день, Азамат</h2><span class="grow"></span><button class="btn navy"><svg class="ico" data-i="plus" style="width:18px"></svg>Новая смета</button></div>
+      <div class="kpis">
+        <div class="kpi"><div class="cap muted">Покупки за 2026</div><div class="price">787 600 сом</div><div class="cap" style="color:#16A34A">+24% к 2025</div></div>
+        <div class="kpi"><div class="cap muted">Сэкономлено с «Профи»</div><div class="price">94 512 сом</div><div class="cap muted">скидка 12%</div></div>
+        <div class="kpi"><div class="cap muted">Бонусы</div><div class="price" style="color:#B8913F">7 876</div><div class="cap muted">1 бонус = 1 сом</div></div>
+        <div class="kpi"><div class="cap muted">Активные объекты</div><div class="price">3</div><div class="cap muted">2 сметы ждут заказчика</div></div>
+      </div>
+      <div class="card">
+        <div class="row" style="margin-bottom:16px"><h3 style="font:700 22px/30px Manrope">Текущие заказы</h3><span class="grow"></span><span class="link">Все заказы</span></div>
+        <table>
+          <tr><th>Заказ</th><th>Объект</th><th>Статус</th><th>Доставка</th><th style="text-align:right">Сумма</th><th></th></tr>
+          <tr><td><b style="font-weight:500">№ 10482</b><div class="cap muted">13 ноября</div></td><td>Дом, мкр. Кок-Жар<div class="cap muted">Металлочерепица, доборы</div></td><td><span class="st" style="background:#EEF2FB;color:#1E3A8A"><i></i>В доставке</span><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></td><td>Сегодня, 12–15<div class="cap muted">Длинномер</div></td><td style="text-align:right;font:800 16px Manrope">88 762 сом</td><td><span class="link">Отследить</span></td></tr>
+          <tr><td><b style="font-weight:500">№ 10455</b><div class="cap muted">10 ноября</div></td><td>Коттедж, Ала-Арча<div class="cap muted">Водосток 125/90</div></td><td><span class="st" style="background:#FBF6E6;color:#7A5C22"><i></i>Собирается</span><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></td><td>16 ноября<div class="cap muted">Самовывоз</div></td><td style="text-align:right;font:800 16px Manrope">25 300 сом</td><td><span class="link">Детали</span></td></tr>
+          <tr><td><b style="font-weight:500">№ 10391</b><div class="cap muted">2 ноября</div></td><td>Склад, Аламедин<div class="cap muted">Профнастил С-21</div></td><td><span class="st" style="background:rgba(22,163,74,.1);color:#16A34A"><i></i>Выполнен</span><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></td><td>Доставлен 4 ноября</td><td style="text-align:right;font:800 16px Manrope">142 650 сом</td><td><span class="link">Повторить</span></td></tr>
+        </table>
+      </div>
+      <div class="row" style="gap:24px;align-items:stretch">
+        <div class="card grow">
+          <div class="row" style="margin-bottom:16px"><h3 style="font:700 22px/30px Manrope">Сметы на объекты</h3><span class="grow"></span><span class="link">Все сметы</span></div>
+          <div style="display:grid;gap:12px">
+            <div class="opt"><div class="sq" style="background:var(--blue50);color:#1E3A8A"><svg class="ico" data-i="file"></svg></div><div class="grow"><b style="font-weight:500">Кровля 129 м², двускатная — Кок-Жар</b><div class="cap muted">Отправлена заказчику по ссылке · просмотрена</div></div><b style="font:800 16px Manrope">131 051 сом</b></div>
+            <div class="opt"><div class="sq" style="background:var(--blue50);color:#1E3A8A"><svg class="ico" data-i="file"></svg></div><div class="grow"><b style="font-weight:500">Вальмовая крыша 210 м² — Ала-Арча</b><div class="cap muted">Черновик · обновлено вчера</div></div><b style="font:800 16px Manrope">248 300 сом</b></div>
+          </div>
+        </div>
+        <div class="card" style="width:360px;background:var(--navy);color:#fff">
+          <div class="sq gold" style="margin-bottom:16px"><svg class="ico" data-i="send" style="stroke-width:2"></svg></div>
+          <h3 style="font:700 20px/28px Manrope">Ваш менеджер — Айгерим</h3>
+          <p style="color:#AEB8D3;margin:8px 0 20px">Поможет со счётом, отсрочкой и доставкой на объект</p>
+          <button class="btn gold" style="width:100%">Написать в WhatsApp</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</section>
+
+<!-- ================= MEGA MENU ================= -->
+<section>
+<div class="label">Мега-меню каталога — Desktop 1280</div>
+<div class="desk" style="background:#fff">
+  <div class="dh">
+    <div class="logo" data-logo="#16295E"></div>
+    <button class="btn gold"><svg class="ico" data-i="x" style="stroke-width:2"></svg>Каталог</button>
+    <div class="search"><svg class="ico" data-i="search"></svg>Поиск по товарам и артикулу</div>
+  </div>
+  <div class="mega">
+    <div class="cats-l">
+      <a class="on"><svg class="ico" data-i="home"></svg>Кровля<svg class="ico" data-i="chevR"></svg></a>
+      <a><svg class="ico" data-i="drop"></svg>Водостоки<svg class="ico" data-i="chevR"></svg></a>
+      <a><svg class="ico" data-i="brick"></svg>Стеновые материалы<svg class="ico" data-i="chevR"></svg></a>
+      <a><svg class="ico" data-i="box"></svg>Сухие смеси<svg class="ico" data-i="chevR"></svg></a>
+      <a><svg class="ico" data-i="layers"></svg>Изоляция<svg class="ico" data-i="chevR"></svg></a>
+      <a><svg class="ico" data-i="ruler"></svg>Пиломатериалы<svg class="ico" data-i="chevR"></svg></a>
+      <a><svg class="ico" data-i="screw"></svg>Крепёж<svg class="ico" data-i="chevR"></svg></a>
+      <a><svg class="ico" data-i="tool"></svg>Инструмент<svg class="ico" data-i="chevR"></svg></a>
+      <a style="color:#DC2626"><svg class="ico" data-i="tag"></svg>Акции и распродажа</a>
+    </div>
+    <div class="cols">
+      <div><h5>Металлочерепица</h5><span>Монтеррей</span><span>Супермонтеррей</span><span>Каскад</span><span>Адаманте</span><span>Модульная</span><span class="link">Все 1 240 →</span></div>
+      <div><h5>Профнастил</h5><span>Кровельный Н-60, НС-35</span><span>Стеновой С-8, С-21</span><span>Для заборов</span><span>Оцинкованный</span><span class="link">Все 860 →</span></div>
+      <div><h5>Мягкая кровля</h5><span>Гибкая черепица</span><span>Рулонная кровля</span><span>Подкладочный ковёр</span><span>Мастики</span><span class="link">Все 530 →</span></div>
+      <div><h5>Ондулин и шифер</h5><span>Ондулин</span><span>Шифер волновой</span><span>Поликарбонат</span></div>
+      <div><h5>Доборные элементы</h5><span>Коньки</span><span>Планки карнизные и торцевые</span><span>Ендовы</span><span>Снегозадержатели</span></div>
+      <div style="background:var(--navy);border-radius:20px;padding:24px;color:#fff;grid-row:span 1">
+        <div class="sq gold" style="margin-bottom:14px"><svg class="ico" data-i="calc" style="stroke-width:2"></svg></div>
+        <h5 style="color:#fff;font-size:18px">Посчитать кровлю</h5>
+        <p style="color:#AEB8D3;font-size:13px;line-height:20px;margin:6px 0 14px">Листы, доборы и крепёж под размеры вашей крыши</p>
+        <span class="link" style="color:#D9B866">Открыть калькулятор →</span>
+      </div>
+    </div>
+  </div>
+  <div class="dim" style="height:180px;padding:24px 40px"><div class="kpis"><div class="kpi" style="height:130px;background:var(--gray)"></div><div class="kpi" style="height:130px;background:var(--gray)"></div><div class="kpi" style="height:130px;background:var(--gray)"></div><div class="kpi" style="height:130px;background:var(--gray)"></div></div></div>
+</div>
+</section>
+
+<!-- ================= COUNTRY MODAL ================= -->
+<section>
+<div class="label">Выбор страны, языка и валюты — первый вход</div>
+<div class="desk" style="height:760px;position:relative;background:linear-gradient(135deg,#0F1F4B,#1E3A8A)">
+  <div style="position:absolute;inset:0;background:rgba(15,31,75,.55)"></div>
+  <div class="modal" style="position:absolute;left:300px;top:40px">
+    <div class="row"><div class="logo" data-logo="#0F1F4B" style="color:var(--text)"></div><span class="grow"></span><div class="ib light"><svg class="ico" data-i="x"></svg></div></div>
+    <h2 style="font:800 30px/38px Manrope;margin:24px 0 6px">Выберите страну</h2>
+    <p class="muted" style="margin-bottom:20px">Мы определили: <b style="color:var(--text);font-weight:500">Кыргызстан, Бишкек</b>. От страны зависят цены, склады и способы оплаты</p>
+    <div class="cty">
+      <div class="on"><span class="code" style="background:#0F1F4B">KG</span><div class="grow"><b style="font-weight:500">Кыргызстан</b><div class="cap muted">сом · KGS</div></div><span class="chk on"><svg class="ico" data-i="check" style="width:14px;stroke-width:2.6"></svg></span></div>
+      <div><span class="code" style="background:#1E3A8A">KZ</span><div class="grow"><b style="font-weight:500">Казахстан</b><div class="cap muted">тенге · KZT</div></div></div>
+      <div><span class="code" style="background:#16295E">UZ</span><div class="grow"><b style="font-weight:500">Узбекистан</b><div class="cap muted">сум · UZS</div></div></div>
+      <div><span class="code" style="background:#2A4A9F">TJ</span><div class="grow"><b style="font-weight:500">Таджикистан</b><div class="cap muted">сомони · TJS</div></div></div>
+      <div><span class="code" style="background:#16295E">MN</span><div class="grow"><b style="font-weight:500">Монголия</b><div class="cap muted">тугрик · MNT</div></div></div>
+      <div><span class="code" style="background:#1E3A8A">CN</span><div class="grow"><b style="font-weight:500">Китай</b><div class="cap muted">юань · CNY</div></div></div>
+      <div><span class="code" style="background:#0F1F4B">RU</span><div class="grow"><b style="font-weight:500">Россия</b><div class="cap muted">рубль · RUB</div></div></div>
+    </div>
+    <div class="row" style="gap:16px;margin-top:24px">
+      <div><div class="cap muted" style="margin-bottom:6px">Язык</div><div class="row" style="background:var(--gray);border-radius:12px;padding:4px;gap:4px"><span class="btn navy" style="height:36px;padding:0 16px;font-size:14px">Русский</span><span class="btn" style="height:36px;padding:0 16px;font-size:14px;background:none">Кыргызча</span></div></div>
+      <div><div class="cap muted" style="margin-bottom:6px">Город</div><div class="sel" style="height:44px;width:180px">Бишкек<span class="grow"></span><svg class="ico" data-i="chevD" style="width:16px"></svg></div></div>
+      <span class="grow"></span>
+      <button class="btn gold" style="margin-top:22px">Продолжить</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ================= MOBILE CATALOG ================= -->
+<section>
+<div class="label">Каталог — Mobile 360</div>
+<div class="phone" style="height:1100px">
+  <div class="status"><span>9:41</span><span>5G 100%</span></div>
+  <div class="row" style="padding:4px 16px;gap:10px"><div class="ib light"><svg class="ico" data-i="chevL"></svg></div><div><h3 style="font:700 20px/26px Manrope">Металлочерепица</h3><div class="cap muted">1 240 товаров</div></div></div>
+  <div class="search" style="background:var(--gray);margin:8px 16px 0"><svg class="ico" data-i="search"></svg>Поиск в категории</div>
+  <div class="chips" style="padding:12px 16px 0"><span class="on">Монтеррей</span><span>Каскад</span><span>Супермонтеррей</span><span>Адаманте</span></div>
+  <div class="row" style="padding:12px 16px;gap:8px">
+    <div class="sel grow"><svg class="ico" data-i="filter" style="width:18px"></svg>Фильтры<span class="pill" style="background:var(--blue);color:#fff;margin-left:auto;padding:0 7px">5</span></div>
+    <div class="sel grow"><svg class="ico" data-i="sort" style="width:18px"></svg>Популярные</div>
+  </div>
+  <div class="grid2" style="padding:0 16px" data-minis='[["tile","Металлочерепица Монтеррей 0,5 мм RAL 3005","689 сом","/м²","Хит"],["tile2","Металлочерепица Монтеррей 0,45 мм RAL 6005","612 сом","/м²"],["tile","Металлочерепица Каскад 0,5 мм матовая","745 сом","/м²"],["tile","Супермонтеррей 0,5 мм RAL 3011","702 сом","/м²","−10%"],["tile2","Адаманте 0,5 мм Velur RAL 6005","890 сом","/м²"],["prof","Конёк круглый R110 RAL 3005","540 сом","/шт"]]'></div>
+  <div class="tabbar" data-tab="1"></div>
+</div>
+</section>
+
+<section>
+<div class="label">Фильтры — Mobile 360 (bottom sheet)</div>
+<div class="phone" style="height:1100px;background:#F3F5F9">
+  <div style="position:absolute;inset:0;background:rgba(15,31,75,.5);z-index:2"></div>
+  <div class="sheet" style="top:120px">
+    <div class="grab"></div>
+    <div class="row" style="margin-bottom:16px"><h3 style="font:700 20px/26px Manrope">Фильтры</h3><span class="grow"></span><span class="link" style="font-size:13px">Сбросить</span></div>
+    <div style="display:grid;gap:20px">
+      <div><b style="font-weight:500">Цена, сом за м²</b><div class="row" style="gap:8px;margin-top:10px"><div class="inp grow" style="height:44px;font-size:14px">от 420</div><div class="inp grow" style="height:44px;font-size:14px">до 1 350</div></div>
+        <div style="position:relative;height:20px;margin-top:12px"><div style="position:absolute;top:8px;left:0;right:0;height:4px;border-radius:2px;background:var(--line)"></div><div style="position:absolute;top:8px;left:30px;right:90px;height:4px;background:var(--blue)"></div><i style="position:absolute;left:22px;top:1px;width:18px;height:18px;border-radius:9px;background:#fff;border:3px solid var(--blue)"></i><i style="position:absolute;right:82px;top:1px;width:18px;height:18px;border-radius:9px;background:#fff;border:3px solid var(--blue)"></i></div></div>
+      <div><b style="font-weight:500">Цвет RAL</b><div class="sw" style="flex-wrap:wrap;margin-top:10px"><i class="on" style="background:#5E2129"></i><i class="on" style="background:#45322E"></i><i style="background:#0F4336"></i><i style="background:#474A50"></i><i style="background:#1F3A93"></i><i style="background:#781F19"></i><i style="background:#F4F4F4;outline:1px solid var(--line)"></i></div></div>
+      <div><b style="font-weight:500">Толщина металла</b><div class="chips" style="flex-wrap:wrap;margin-top:10px"><span>0,40 мм</span><span class="on">0,45 мм</span><span class="on">0,50 мм</span><span>0,55 мм</span></div></div>
+      <div><b style="font-weight:500">Покрытие</b><div style="display:grid;gap:12px;margin-top:10px">
+        <div class="row" style="gap:10px"><span class="chk on"><svg class="ico" data-i="check" style="width:14px;stroke-width:2.6"></svg></span><span class="grow">Полиэстер</span><span class="cap muted">620</span></div>
+        <div class="row" style="gap:10px"><span class="chk"></span><span class="grow">Матовый полиэстер</span><span class="cap muted">310</span></div>
+        <div class="row" style="gap:10px"><span class="chk"></span><span class="grow">Пурал</span><span class="cap muted">128</span></div></div></div>
+      <div class="row"><b style="font-weight:500" class="grow">Только в наличии</b><span style="width:44px;height:24px;border-radius:12px;background:var(--blue);display:flex;justify-content:flex-end;padding:3px"><i style="width:18px;height:18px;border-radius:9px;background:#fff"></i></span></div>
+    </div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 16px 20px;background:#fff;border-top:1px solid var(--line);z-index:4"><button class="btn navy" style="width:100%">Показать 486 товаров</button></div>
+</div>
+</section>
+
+<!-- ================= MOBILE CALCULATOR ================= -->
+<section>
+<div class="label">Калькулятор кровли — Mobile 360</div>
+<div class="phone" style="height:1100px;background:var(--gray)">
+  <div class="status"><span>9:41</span><span>5G 100%</span></div>
+  <div class="row" style="padding:4px 16px;gap:10px"><div class="ib light" style="background:#fff"><svg class="ico" data-i="chevL"></svg></div><h3 style="font:700 20px/26px Manrope">Калькулятор кровли</h3></div>
+  <div class="row" style="padding:12px 16px;gap:6px"><i style="flex:1;height:4px;border-radius:2px;background:var(--ok)"></i><i style="flex:1;height:4px;border-radius:2px;background:var(--blue)"></i><i style="flex:1;height:4px;border-radius:2px;background:var(--line)"></i></div>
+  <div style="padding:0 16px;display:grid;gap:12px">
+    <div style="background:#fff;border-radius:20px;padding:16px">
+      <div class="cap muted">Шаг 1 · Тип крыши</div>
+      <div class="grid2" style="margin-top:10px;gap:8px" data-roofs></div>
+    </div>
+    <div style="background:#fff;border-radius:20px;padding:16px;display:grid;gap:12px">
+      <div class="cap muted">Шаг 2 · Размеры ската</div>
+      <div data-img="tile" style="height:120px;border-radius:14px;background:var(--gray);display:grid;place-items:center;overflow:hidden"></div>
+      <div class="row" style="gap:8px"><div class="grow"><div class="cap muted" style="margin-bottom:4px">A — длина, м</div><div class="inp on" style="height:48px">10,4</div></div><div class="grow"><div class="cap muted" style="margin-bottom:4px">B — ширина, м</div><div class="inp" style="height:48px">6,2</div></div></div>
+      <div class="row" style="gap:8px"><div class="grow"><div class="cap muted" style="margin-bottom:4px">Угол, °</div><div class="inp" style="height:48px">35</div></div><div class="grow"><div class="cap muted" style="margin-bottom:4px">Скатов</div><div class="inp" style="height:48px">2</div></div></div>
+    </div>
+  </div>
+  <div class="sheet" style="background:var(--navy);color:#fff;padding:20px 16px 20px">
+    <div class="row"><span style="color:#AEB8D3">129 м² · 36 листов · 6 позиций</span><span class="grow"></span><span class="link" style="color:#D9B866;font-size:13px">Состав</span></div>
+    <div class="row" style="margin:6px 0 14px;align-items:baseline;gap:8px"><span style="font:800 30px/38px Manrope">131 051 сом</span><span class="cap" style="color:#D9B866">Профи: 115 325</span></div>
+    <div class="row" style="gap:8px"><button class="btn gold grow"><svg class="ico" data-i="cart" style="width:18px;stroke-width:2"></svg>Всё в корзину</button><div class="ib" style="width:48px;height:48px"><svg class="ico" data-i="file"></svg></div></div>
+  </div>
+</div>
+</section>
+
+<!-- ================= MOBILE LOGIN ================= -->
+<section>
+<div class="label">Вход по телефону (OTP) — Mobile 360</div>
+<div class="phone" style="height:1100px">
+  <div class="status"><span>9:41</span><span>5G 100%</span></div>
+  <div class="row" style="padding:4px 16px"><div class="ib light"><svg class="ico" data-i="chevL"></svg></div></div>
+  <div style="padding:24px 20px;display:grid;gap:20px">
+    <div style="width:64px;height:64px" data-mark></div>
+    <div><h2 style="font:800 28px/36px Manrope">Вход или регистрация</h2><p class="muted" style="margin-top:6px">Отправим код подтверждения — пароль не нужен</p></div>
+    <div><div class="cap muted" style="margin-bottom:6px">Телефон</div><div class="inp"><b style="font-weight:500">+996</b><span style="width:1px;height:24px;background:var(--line)"></span>507 444 477</div></div>
+    <div class="row" style="background:var(--gray);border-radius:12px;padding:4px;gap:4px"><span class="btn grow" style="height:40px;background:#fff;font-size:14px"><svg class="ico" data-i="chat" style="width:18px;color:#16A34A"></svg>WhatsApp</span><span class="btn grow" style="height:40px;background:none;font-size:14px;color:var(--muted)">SMS</span></div>
+    <div><div class="row"><span class="cap muted grow">Код из WhatsApp</span><span class="cap" style="color:var(--blue)">Повторить через 0:42</span></div><div class="otp" style="margin-top:8px"><div>4</div><div>8</div><div class="on">|</div><div></div></div></div>
+    <button class="btn gold" style="height:52px">Войти</button>
+    <div class="row" style="gap:12px"><span style="flex:1;height:1px;background:var(--line)"></span><span class="cap muted">или</span><span style="flex:1;height:1px;background:var(--line)"></span></div>
+    <button class="btn out" style="border-color:var(--line);font-weight:500"><b style="font:700 16px Manrope;color:#1E3A8A">G</b>Продолжить с Google</button>
+    <button class="btn navy" style="background:#111827;font-weight:500"><svg class="ico" data-i="apple" style="fill:#fff;stroke:none"></svg>Продолжить с Apple</button>
+    <div style="padding:16px;border-radius:16px;background:var(--blue50);display:flex;gap:12px;align-items:center"><svg class="ico" data-i="file" style="color:#1E3A8A"></svg><div class="cap">Вы строительная компания? <span class="link">Подайте заявку на B2B-аккаунт</span> — договорные цены и оплата по счёту</div></div>
+  </div>
+</div>
+</section>
+
+<!-- ================= ADMIN ================= -->
+<section>
+<div class="label">Админ-панель: дашборд — Desktop 1280</div>
+<div class="admin">
+  <aside class="aside">
+    <div class="logo" data-logo="#16295E" style="margin-bottom:8px"></div>
+    <div class="cap" style="color:#AEB8D3;margin:0 0 20px 48px">Админ-панель</div>
+    <nav style="display:grid;gap:2px">
+      <a class="on"><svg class="ico" data-i="chart"></svg>Дашборд</a>
+      <a><svg class="ico" data-i="box"></svg>Заказы<em>12</em></a>
+      <a><svg class="ico" data-i="grid"></svg>Товары</a>
+      <a><svg class="ico" data-i="tag"></svg>Цены и курсы</a>
+      <a><svg class="ico" data-i="warehouse"></svg>Склады</a>
+      <a><svg class="ico" data-i="user"></svg>Клиенты и B2B<em>3</em></a>
+      <a><svg class="ico" data-i="star"></svg>Маркетинг</a>
+      <a><svg class="ico" data-i="doc"></svg>Контент и блог</a>
+      <a><svg class="ico" data-i="ruler"></svg>Заявки на замер<em>5</em></a>
+      <a><svg class="ico" data-i="file"></svg>Отчёты</a>
+      <a><svg class="ico" data-i="gear"></svg>Настройки</a>
+    </nav>
+    <div style="margin-top:28px;padding:14px;border-radius:14px;background:var(--navy7)"><div class="row" style="gap:10px"><div class="ava" style="width:36px;height:36px;font-size:13px;border-radius:10px">МА</div><div><div style="font-weight:500;font-size:13px">Мира А.</div><div class="cap" style="color:#AEB8D3">Супер-админ</div></div></div></div>
+  </aside>
+  <main class="grow" style="padding:28px 32px;display:grid;gap:20px;align-content:start">
+    <div class="row" style="gap:10px">
+      <h2 style="font:700 28px/36px Manrope">Дашборд</h2><span class="grow"></span>
+      <div class="sel"><svg class="ico" data-i="globe" style="width:16px"></svg>Все страны<svg class="ico" data-i="chevD" style="width:14px"></svg></div>
+      <div class="sel">1–15 ноября 2026<svg class="ico" data-i="chevD" style="width:14px"></svg></div>
+      <div class="sel">в USD<svg class="ico" data-i="chevD" style="width:14px"></svg></div>
+      <button class="btn navy" style="height:40px;font-size:14px"><svg class="ico" data-i="file" style="width:16px"></svg>Excel</button>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="cap muted">Выручка</div><div class="price">$ 412 380</div><div class="cap" style="color:#16A34A">▲ 18,4% к октябрю</div></div>
+      <div class="kpi"><div class="cap muted">Заказы</div><div class="price">1 284</div><div class="cap" style="color:#16A34A">▲ 9,1%</div></div>
+      <div class="kpi"><div class="cap muted">Средний чек</div><div class="price">$ 321</div><div class="cap" style="color:#16A34A">▲ 8,5%</div></div>
+      <div class="kpi"><div class="cap muted">Конверсия</div><div class="price">2,7%</div><div class="cap" style="color:#DC2626">▼ 0,2 п.п.</div></div>
+    </div>
+    <div class="row" style="gap:20px;align-items:stretch">
+      <div class="card grow" style="padding:24px">
+        <div class="row"><h4 style="font:700 18px/26px Manrope">Продажи по дням</h4><span class="grow"></span><span class="row cap" style="gap:14px"><span class="row" style="gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:#1E3A8A"></i>2026</span><span class="row" style="gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:#C9D3EA"></i>2025</span></span></div>
+        <svg data-chart viewBox="0 0 620 230" style="width:100%;margin-top:12px"></svg>
+      </div>
+      <div class="card" style="width:340px;padding:24px">
+        <h4 style="font:700 18px/26px Manrope;margin-bottom:14px">Выручка по странам</h4>
+        <div data-bars style="display:grid;gap:12px"></div>
+      </div>
+    </div>
+    <div class="row" style="gap:20px;align-items:stretch">
+      <div class="card grow" style="padding:24px">
+        <div class="row" style="margin-bottom:10px"><h4 style="font:700 18px/26px Manrope">Новые заказы</h4><span class="grow"></span><span class="link">Все заказы</span></div>
+        <table>
+          <tr><th>Заказ</th><th>Клиент</th><th>Страна</th><th>Статус</th><th style="text-align:right">Сумма</th></tr>
+          <tr><td><b style="font-weight:500">№ 10498</b><div class="cap muted">5 мин назад</div></td><td>ОсОО «СтройЛюкс»<div class="cap muted">B2B · по счёту</div></td><td>KG</td><td><span class="st" style="background:#EEF2FB;color:#1E3A8A"><i></i>Новый</span></td><td style="text-align:right;font:800 15px Manrope">412 300 сом</td></tr>
+          <tr><td><b style="font-weight:500">№ 10497</b><div class="cap muted">18 мин назад</div></td><td>Азамат Т.<div class="cap muted">Профи · Элкарт</div></td><td>KG</td><td><span class="st" style="background:rgba(22,163,74,.1);color:#16A34A"><i></i>Оплачен</span></td><td style="text-align:right;font:800 15px Manrope">88 762 сом</td></tr>
+          <tr><td><b style="font-weight:500">№ 10496</b><div class="cap muted">32 мин назад</div></td><td>Ерлан С.<div class="cap muted">B2C · Kaspi Pay</div></td><td>KZ</td><td><span class="st" style="background:#FBF6E6;color:#7A5C22"><i></i>Собирается</span></td><td style="text-align:right;font:800 15px Manrope">1 240 000 ₸</td></tr>
+          <tr><td><b style="font-weight:500">№ 10495</b><div class="cap muted">1 ч назад</div></td><td>Дилшод Р.<div class="cap muted">B2C · Payme</div></td><td>UZ</td><td><span class="st" style="background:#F3F5F9;color:#6B7280"><i></i>Подтверждён</span></td><td style="text-align:right;font:800 15px Manrope">18 450 000 сум</td></tr>
+        </table>
+      </div>
+      <div class="card" style="width:340px;padding:24px;display:grid;gap:12px;align-content:start">
+        <div class="row"><h4 style="font:700 18px/26px Manrope">Требуют внимания</h4></div>
+        <div class="opt"><span class="sq" style="background:rgba(220,38,38,.1);color:#DC2626;width:40px;height:40px"><svg class="ico" data-i="box"></svg></span><div><b style="font-weight:500">3 товара заканчиваются</b><div class="cap muted">Склад Бишкек, Ала-Арча</div></div></div>
+        <div class="opt"><span class="sq" style="background:var(--blue50);color:#1E3A8A;width:40px;height:40px"><svg class="ico" data-i="user"></svg></span><div><b style="font-weight:500">3 заявки на B2B</b><div class="cap muted">Проверить ИНН/БИН</div></div></div>
+        <div class="opt"><span class="sq" style="background:var(--gold50);color:#7A5C22;width:40px;height:40px"><svg class="ico" data-i="ruler"></svg></span><div><b style="font-weight:500">5 заявок на замер</b><div class="cap muted">2 с чертежами</div></div></div>
+        <div class="opt"><span class="sq" style="background:var(--gray);color:#6B7280;width:40px;height:40px"><svg class="ico" data-i="globe"></svg></span><div><b style="font-weight:500">Курс USD/KZT обновлён</b><div class="cap muted">Нацбанк РК, 09:00 · 1$ = 512,4 ₸</div></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+</section>
+
+<!-- ================= HOME 1920 ================= -->
+<section style="flex-basis:100%">
+<div class="label">Главная — Desktop 1920</div>
+<div class="page" style="width:1920px">
+  <div data-hdr="wide" data-pad="160"></div>
+  <div style="padding:28px 160px 0;display:grid;grid-template-columns:1fr 520px;gap:24px">
+    <div data-hero="540" data-title="44"></div>
+    <div style="display:grid;gap:24px" data-promos></div>
+  </div>
+  <div style="padding:24px 160px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px" data-bens></div>
+  <div style="padding:72px 160px 0"><div class="sh2"><h2>Популярные категории</h2><a>Весь каталог →</a></div><div data-cats="8" style="display:grid;grid-template-columns:repeat(8,1fr);gap:16px"></div></div>
+  <div style="padding:72px 160px 0"><div data-roof="wide"></div></div>
+  <div style="padding:72px 160px 0"><div class="sh2"><h2>Хиты продаж</h2><a>Смотреть все →</a></div><div data-cards="5" style="display:grid;grid-template-columns:repeat(5,1fr);gap:24px"></div></div>
+  <div style="padding:72px 160px 72px"><div class="sh2"><h2>Бренды-партнёры</h2></div><div data-brands style="display:grid;grid-template-columns:repeat(8,1fr);gap:16px"></div></div>
+  <div data-ftr="wide" data-pad="160"></div>
+</div>
+</section>
+
+<!-- ================= HOME 768 ================= -->
+<section>
+<div class="label">Главная — Tablet 768</div>
+<div class="page" style="width:768px">
+  <div data-hdr="tab" data-pad="32"></div>
+  <div style="padding:24px 32px 0;display:grid;gap:16px">
+    <div data-hero="360" data-title="34"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" data-promos="tab"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px" data-bens></div>
+  </div>
+  <div style="padding:48px 32px 0"><div class="sh2"><h2 style="font-size:26px">Популярные категории</h2><a>Все →</a></div><div data-cats="6" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px"></div></div>
+  <div style="padding:48px 32px 0"><div data-roof="tab"></div></div>
+  <div style="padding:48px 32px 56px"><div class="sh2"><h2 style="font-size:26px">Хиты продаж</h2><a>Все →</a></div><div data-cards="6" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px"></div></div>
+  <div data-ftr="tab" data-pad="32"></div>
+</div>
+</section>
+
+<!-- ================= CATALOG 768 ================= -->
+<section>
+<div class="label">Каталог — Tablet 768</div>
+<div class="page" style="width:768px">
+  <div data-hdr="tab" data-pad="32"></div>
+  <div style="padding:20px 32px 48px;display:grid;gap:16px">
+    <div class="row cap muted" style="gap:6px;font-size:13px">Главная › Кровля › <span style="color:var(--text)">Металлочерепица</span></div>
+    <div class="row" style="gap:12px;align-items:baseline"><h2 style="font:800 34px/42px Manrope">Металлочерепица</h2><span class="muted">1 240 товаров</span></div>
+    <div class="chips"><span class="on">Монтеррей</span><span>Каскад</span><span>Супермонтеррей</span><span>Адаманте</span><span>Модульная</span><span>Комплектующие</span></div>
+    <div class="row" style="gap:10px">
+      <div class="sel" style="height:44px;background:var(--navy);color:#fff;border:0"><svg class="ico" data-i="filter" style="width:18px"></svg>Фильтры<span class="pill gold" style="padding:0 7px">5</span></div>
+      <div class="sel" style="height:44px"><svg class="ico" data-i="sort" style="width:18px"></svg>По популярности</div>
+      <span class="grow"></span>
+      <div class="row" style="background:var(--gray);border-radius:10px;padding:3px;gap:2px"><span class="ib light" style="width:38px;height:38px;background:#fff;color:var(--blue)"><svg class="ico" data-i="grid" style="width:18px"></svg></span><span class="ib light" style="width:38px;height:38px;background:none;color:var(--muted)"><svg class="ico" data-i="menu2" style="width:18px"></svg></span></div>
+    </div>
+    <div class="row" style="gap:8px;flex-wrap:wrap" data-applied></div>
+    <div class="banner"><div class="sq gold"><svg class="ico" data-i="calc" style="stroke-width:2"></svg></div><div class="grow"><b style="font-weight:500">Не знаете, сколько листов нужно?</b><div class="cap muted">Калькулятор посчитает листы, доборы и саморезы</div></div><span class="link">Рассчитать →</span></div>
+    <div data-cards="9" data-set="cat" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px"></div>
+    <button class="btn out" style="justify-self:center">Показать ещё 24</button>
+  </div>
+  <div data-ftr="tab" data-pad="32"></div>
+</div>
+</section>
+
+</div>
+<script>
+const IC={check:'<path d="m5 12 5 5 9-10"/>',menu2:'<path d="M4 6h16M4 12h16M4 18h16"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',insta:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',drop:'<path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12Z"/>',brick:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 12h18M9 5v7M15 12v7"/>',layers:'<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/>',screw:'<path d="M8 4h8l-1 4H9Z"/><path d="M12 8v13M9 11l6-1.5M9 14.5l6-1.5M9 18l6-1.5"/>',tool:'<path d="M14.7 6.3a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.7-7.7a4 4 0 0 0-2-2Z"/><path d="m3 21 4-4"/>',tag:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9Z"/><circle cx="7.5" cy="7.5" r="1.3"/>',ruler:'<path d="M3 17 17 3l4 4L7 21Z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',sort:'<path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/>',chat:'<path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6A8 8 0 1 1 21 12Z"/>',apple:'<path d="M16.4 12.6c0-2.4 2-3.5 2-3.6a4.3 4.3 0 0 0-3.4-1.8c-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8A4.5 4.5 0 0 0 4.7 9.5c-1.6 2.8-.4 6.9 1.1 9.2.8 1.1 1.7 2.3 2.8 2.3s1.6-.7 3-.7 1.8.7 3 .7 2-1.1 2.7-2.2a9 9 0 0 0 1.2-2.5 3.9 3.9 0 0 1-2.1-3.7ZM14.2 5.6a3.9 3.9 0 0 0 .9-2.9 4 4 0 0 0-2.6 1.4 3.7 3.7 0 0 0-.9 2.8 3.3 3.3 0 0 0 2.6-1.3Z"/>',chart:'<path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 3.1V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',cart:'<circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 3h2.6l2.4 11.2a2 2 0 0 0 2 1.6h8.1a2 2 0 0 0 1.9-1.5L21.5 7H6"/>',heart:'<path d="M19.5 12.6 12 20l-7.5-7.4A4.8 4.8 0 0 1 12 6.3a4.8 4.8 0 0 1 7.5 6.3Z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',phone:'<path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L7.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2Z"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',chevD:'<path d="m6 9 6 6 6-6"/>',chevR:'<path d="m9 6 6 6-6 6"/>',chevL:'<path d="m15 6-6 6 6 6"/>',calc:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h8"/>',pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',truck:'<path d="M14 17V5H2v12h2"/><path d="M14 9h4l4 4v4h-2"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/><path d="M9 17h6"/>',warehouse:'<path d="M3 21V8l9-5 9 5v13"/><path d="M7 21v-8h10v8"/><path d="M7 17h10"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',box:'<path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/>',file:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',doc:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',star:'<path d="m12 2.8 2.9 5.9 6.4.9-4.6 4.5 1.1 6.4L12 17.5l-5.8 3 1.1-6.4L2.7 9.6l6.4-.9Z"/>',send:'<path d="M22 3 2 11l7 2.5L19 6l-8 9v6l3.5-4.5L19 20Z"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>'};
+document.querySelectorAll('svg[data-i]').forEach(s=>{s.setAttribute('viewBox','0 0 24 24');s.innerHTML=IC[s.dataset.i];});
+const sh=(h,a)=>{h=h.replace('#','');let r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);const t=a<0?0:255,p=Math.abs(a);r=Math.round(r+(t-r)*p);g=Math.round(g+(t-g)*p);b=Math.round(b+(t-b)*p);return '#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('');};
+const xl=y=>30+(160-y)*25/130, xr=y=>190+(160-y)*25/130;
+const sheet=c=>`<path d="M30 160H190L215 30H55Z" fill="${c}"/>`;
+const shadow='<ellipse cx="122" cy="166" rx="100" ry="8" fill="#0F1F4B" opacity=".08"/>';
+const ILL={
+ tile:(c='#7A2630')=>{let s=shadow+sheet(c);for(let x=40;x<190;x+=20){s+=`<path d="M${x} 160L${x+25} 30" stroke="${sh(c,.25)}" stroke-width="5" opacity=".7"/><path d="M${x+5} 160L${x+30} 30" stroke="${sh(c,-.3)}" stroke-width="2" opacity=".6"/>`;}for(const y of [56,82,108,134]){s+=`<path d="M${xl(y)} ${y}H${xr(y)}" stroke="${sh(c,-.45)}" stroke-width="3"/><path d="M${xl(y+3)} ${y+3}H${xr(y+3)}" stroke="${sh(c,.2)}" stroke-width="1.5"/>`;}return s;},
+ prof:(c='#5D6B7A')=>{let s=shadow+sheet(c);for(let x=36;x<186;x+=24){s+=`<path d="M${x} 160L${x+25} 30H${x+35}L${x+10} 160Z" fill="${sh(c,.22)}"/><path d="M${x+10} 160L${x+35} 30" stroke="${sh(c,-.35)}" stroke-width="2"/>`;}return s;},
+ soft:(c='#7A4E3A')=>{let s=shadow+sheet(sh(c,-.35));let row=0;for(let y=34;y<142;y+=20,row++){const off=row%2?13:0;for(let x=xl(y)+off;x+24<=xr(y+18);x+=26){if(x<xl(y))continue;s+=`<rect x="${x.toFixed(1)}" y="${y}" width="24" height="18" rx="5" fill="${sh(c,((Math.round(x)*7+y)%3)*0.08)}"/>`;}}return s;},
+ gutter:(c='#4A3A33')=>shadow+`<rect x="40" y="34" width="170" height="26" rx="13" fill="${c}"/><rect x="40" y="34" width="170" height="8" rx="4" fill="${sh(c,.3)}"/><rect x="112" y="56" width="26" height="100" rx="4" fill="${sh(c,-.1)}"/><rect x="112" y="56" width="8" height="100" fill="${sh(c,.25)}"/><path d="M112 150h26l14 12h-26Z" fill="${sh(c,-.25)}"/><rect x="104" y="96" width="42" height="8" rx="3" fill="${sh(c,-.35)}"/>`,
+ screw:(c='#B8C0CC')=>{let s=shadow;[[70,40],[120,30],[170,44]].forEach(([x,y])=>{s+=`<path d="M${x-5} ${y+18}h10l-2 92-3 10-3-10Z" fill="${sh(c,-.1)}"/>`;for(let k=0;k<9;k++)s+=`<path d="M${x-6} ${y+28+k*9}l12 -4" stroke="${sh(c,-.4)}" stroke-width="2"/>`;s+=`<rect x="${x-16}" y="${y}" width="32" height="18" rx="5" fill="${c}"/><rect x="${x-16}" y="${y}" width="32" height="6" rx="3" fill="${sh(c,.35)}"/><rect x="${x-13}" y="${y+14}" width="26" height="6" rx="3" fill="#1E3A8A"/>`;});return s;},
+ roll:(c='#C9A250')=>shadow+`<rect x="70" y="40" width="130" height="120" rx="12" fill="${c}"/><rect x="70" y="40" width="130" height="20" rx="10" fill="${sh(c,.3)}"/><circle cx="80" cy="100" r="60" fill="${sh(c,.15)}"/><circle cx="80" cy="100" r="60" fill="none" stroke="${sh(c,-.25)}" stroke-width="2"/><path d="M80 100m-12 0a12 12 0 1 1 24 0a24 24 0 1 1 -48 0a36 36 0 1 1 72 0a48 48 0 1 1 -96 0" fill="none" stroke="${sh(c,-.25)}" stroke-width="3"/>`
+};
+ILL.tile2=()=>ILL.tile('#1F4D3A');
+const ill=k=>`<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">${ILL[k]()}</svg>`;
+document.querySelectorAll('[data-img]').forEach(e=>e.insertAdjacentHTML('afterbegin',ill(e.dataset.img)));
+const MARK=bg=>`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="8" y1="38" x2="40" y2="10" gradientUnits="userSpaceOnUse"><stop stop-color="#B8913F"/><stop offset="1" stop-color="#D9B866"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="${bg}"/><g transform="translate(1.5 0)" fill="url(#lg)"><rect x="9" y="10" width="5" height="28" rx="1"/><path d="M14 24 26 10h3.4L17.4 24Z"/><path d="M18.4 24 30.4 10h3.4L21.8 24Z"/><path d="M22.8 24 34.8 10h3.4L26.2 24Z"/><path d="M14 26.2h5.4L32 38h-5.4Z"/></g></svg>`;
+document.querySelectorAll('[data-logo]').forEach(e=>e.innerHTML=MARK(e.dataset.logo)+'<div><b>КӨРКӨМ ЧАТЫР</b><small>кровля и стройматериалы</small></div>');
+document.querySelectorAll('[data-house]').forEach(s=>{s.setAttribute('viewBox','0 0 520 380');s.innerHTML='<circle cx="410" cy="86" r="52" fill="#D9B866"/><rect x="150" y="205" width="240" height="135" fill="#F3F5F9"/><rect x="330" y="205" width="60" height="135" fill="#DCE2EE"/><path d="M110 215 270 104l160 111Z" fill="#7A2630"/><path d="M104 219 270 101l166 118" fill="none" stroke="#D9B866" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="176" y="240" width="54" height="48" rx="4" fill="#D9B866"/><rect x="246" y="262" width="48" height="78" rx="4" fill="#0F1F4B"/><rect x="316" y="240" width="54" height="48" rx="4" fill="#D9B866"/>';});
+const icon=(n,st='')=>`<svg class="ico" viewBox="0 0 24 24" style="${st}">${IC[n]}</svg>`;
+document.querySelectorAll('[data-minis]').forEach(g=>{g.innerHTML=JSON.parse(g.dataset.minis).map(([k,t,p,u,b])=>`<div class="mini"><div class="img">${ill(k)}${b?`<span class="badge ${b==='Хит'?'gold':''}" style="${b!=='Хит'?'background:#DC2626;color:#fff':''}">${b}</span>`:''}</div><p>${t}</p><span class="price">${p}</span> <span class="cap muted">${u}</span><button class="btn gold">${icon('cart','width:16px;stroke-width:2')}В корзину</button></div>`).join('');});
+document.querySelectorAll('[data-cart]').forEach(g=>{g.innerHTML=JSON.parse(g.dataset.cart).map(([k,t,q,s])=>`<div class="cart-item"><div class="img">${ill(k)}</div><div class="grow" style="min-width:0"><div style="font-size:13px;line-height:18px;font-weight:500">${t}</div><div class="row" style="margin-top:8px;gap:8px"><div class="qty" style="height:36px"><span>${icon('minus','width:14px')}</span><b style="width:auto;padding:0 4px;font-size:13px">${q}</b><span>${icon('plus','width:14px')}</span></div><span class="grow"></span><b style="font:800 15px Manrope">${s} сом</b></div></div></div>`).join('');});
+const TABS=[['home','Главная'],['grid','Каталог'],['cart','Корзина'],['heart','Избранное'],['user','Профиль']];
+IC.menu2='<path d="M4 6h16M4 12h16M4 18h16"/>';
+const I2=(n,st='')=>`<svg class="ico" viewBox="0 0 24 24" style="${st}">${IC[n]}</svg>`;
+const LOGO=(bg='#16295E')=>`<div class="logo">${MARK(bg)}<div><b>КӨРКӨМ ЧАТЫР</b><small>кровля и стройматериалы</small></div></div>`;
+document.querySelectorAll('[data-hdr]').forEach(e=>{const p=e.dataset.pad+'px',v=e.dataset.hdr;
+ if(v==='tab'){e.innerHTML=`<div class="topbar" style="padding:0 ${p}">${I2('pin','width:14px;color:#D9B866')}<b>Бишкек</b><span class="grow"></span>${I2('phone','width:14px;color:#D9B866')}<b>+996 507 444 477</b><b>RU · KGS</b></div>
+ <div class="hdr" style="padding:0 ${p};height:72px">${LOGO()}<span class="grow"></span><div class="hi">${I2('heart')}<i>4</i></div><div class="hi">${I2('user')}</div><div class="hi">${I2('cart')}<i>3</i></div></div>
+ <div style="background:var(--navy);padding:0 ${p} 16px;display:flex;gap:12px"><button class="btn gold" style="height:48px">${I2('grid','stroke-width:2')}Каталог</button><div class="search" style="margin:0;flex:1;height:48px">${I2('search')}Поиск по товарам и артикулу</div></div>`;return;}
+ const nav=['Кровля','Водостоки','Стеновые материалы','Сухие смеси','Изоляция','Пиломатериалы','Крепёж','Инструмент','Сад и участок','Электрика'];
+ e.innerHTML=`<div class="topbar" style="padding:0 ${p}">${I2('pin','width:14px;color:#D9B866')}<b>Бишкек</b><span>Доставка</span><span>Оплата</span><span>Самовывоз</span><span>Оптовикам и B2B</span><span>Монтаж кровли</span><span class="grow"></span>${I2('phone','width:14px;color:#D9B866')}<b>+996 507 444 477</b><b>RU</b><b>KGS</b></div>
+ <div class="hdr" style="padding:0 ${p}">${LOGO()}<button class="btn gold">${I2('grid','stroke-width:2')}Каталог</button><div class="search">${I2('search')}Поиск по товарам, артикулу или бренду<span class="grow"></span><span class="btn navy" style="height:40px;margin-right:-10px">Найти</span></div><div class="row" style="gap:28px"><div class="hi">${I2('calc')}<span>Калькулятор</span></div><div class="hi">${I2('chart')}<span>Сравнение</span></div><div class="hi">${I2('heart')}<i>4</i><span>Избранное</span></div><div class="hi">${I2('user')}<span>Войти</span></div><div class="hi">${I2('cart')}<i>3</i><span>Корзина</span></div></div></div>
+ <div class="navl" style="padding:0 ${p}">${nav.map(n=>`<span>${n}</span>`).join('')}<span class="grow"></span><span style="color:#DC2626">Акции</span><span style="color:#1E3A8A">Кровля под ключ</span></div>`;});
+document.querySelectorAll('[data-hero]').forEach(e=>{const h=+e.dataset.hero,ts=+e.dataset.title,w=h>400?h*1.15:h*0.92;
+ e.style.cssText+=`;height:${h}px;border-radius:24px;background:linear-gradient(135deg,#0F1F4B,#1E3A8A);position:relative;overflow:hidden;color:#fff`;
+ e.innerHTML=`<svg viewBox="0 0 520 380" style="position:absolute;right:0;bottom:0;width:${w}px"><circle cx="410" cy="86" r="52" fill="#D9B866"/><path d="M0 300 90 180l60 60 90-110 100 120 80-60 100 110Z" fill="#24408F" opacity=".55"/><rect y="300" width="520" height="80" fill="#0B183D" opacity=".55"/><rect x="336" y="120" width="28" height="60" fill="#4A1820"/><rect x="150" y="205" width="240" height="135" fill="#F3F5F9"/><rect x="330" y="205" width="60" height="135" fill="#DCE2EE"/><path d="M110 215 270 104l160 111Z" fill="#7A2630"/>${[132,150,168,186,204].map(y=>{const dx=(y-104)*160/111;return `<path d="M${270-dx} ${y}H${270+dx}" stroke="#4A1820" stroke-width="2.5" opacity=".7"/>`}).join('')}<path d="M104 219 270 101l166 118" fill="none" stroke="#D9B866" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="176" y="240" width="54" height="48" rx="4" fill="#D9B866"/><rect x="246" y="262" width="48" height="78" rx="4" fill="#0F1F4B"/><rect x="316" y="240" width="54" height="48" rx="4" fill="#D9B866"/></svg>
+ <div style="position:absolute;left:${h>400?56:36}px;top:${h>400?64:36}px;width:${h>400?ts*11:330}px;display:grid;gap:${h>400?24:16}px;justify-items:start"><span class="pill gold">Сезон кровли 2026 · −20%</span><h2 style="font:800 ${ts}px/${ts*1.2}px Manrope;letter-spacing:-.02em">Металлочерепица от 589 сом за м²</h2><p style="color:#AEB8D3;font-size:${h>400?17:15}px;line-height:1.55">Бесплатный расчёт кровли и доставка длинномером по Бишкеку от 1 дня</p><div class="row" style="gap:12px"><button class="btn gold" style="height:52px;padding:0 28px">Выбрать кровлю</button><button class="btn" style="height:52px;background:none;border:1.5px solid rgba(255,255,255,.5);color:#fff">${I2('calc')}Рассчитать</button></div></div>
+ <div class="row" style="position:absolute;left:${h>400?56:36}px;bottom:28px;gap:6px"><i style="width:28px;height:8px;border-radius:4px;background:linear-gradient(135deg,#B8913F 0%,#D9B866 40%,#EED79C 55%,#C9A250 100%)"></i><i style="width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.3)"></i><i style="width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.3)"></i><i style="width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.3)"></i></div>`;});
+document.querySelectorAll('[data-promos]').forEach(e=>{const tab=e.dataset.promos==='tab';e.innerHTML=[['var(--gold50)','Калькулятор','Рассчитайте кровлю за 2 минуты','Листы, доборы, крепёж и водосток — сразу в корзину или смету','calc','Открыть калькулятор'],['var(--blue50)','Для прорабов','Цены «Профи» до −12%','Сметы на объекты, повтор заказов и бонусы за объём','file','Получить статус']].map(([bg,o,t,s,ic,c])=>`<div style="background:${bg};border-radius:24px;padding:${tab?24:32}px;display:flex;flex-direction:column;gap:10px"><div class="sq" style="background:#fff;color:#1E3A8A;width:48px;height:48px">${I2(ic)}</div><span class="label" style="margin:6px 0 0">${o}</span><h3 style="font:700 ${tab?20:26}px/1.3 Manrope">${t}</h3><p class="muted">${s}</p><span style="margin-top:auto;padding-top:8px;font-weight:600;color:var(--navy)">${c} →</span></div>`).join('');});
+document.querySelectorAll('[data-bens]').forEach(e=>{e.innerHTML=[['warehouse','24 склада в 7 странах','Наличие видно на карточке'],['truck','Доставка от 1 дня','Длинномер и манипулятор'],['shield','Гарантия до 50 лет','Сертификаты на каждый товар'],['clock','Самовывоз за 2 часа','Соберём заказ к приезду']].map(([i,t,s])=>`<div class="ben"><div class="sq">${I2(i)}</div><div><b style="font-weight:500">${t}</b><div class="cap muted">${s}</div></div></div>`).join('');});
+IC.shield='<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>';IC.clock='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
+document.querySelectorAll('.ben svg').forEach((s,i)=>{const k=['warehouse','truck','shield','clock'][i%4];s.innerHTML=IC[k];});
+const CATS=[['Металлочерепица','1 240','tile'],['Профнастил','860','prof'],['Мягкая кровля','530','soft'],['Водостоки','410','gutter'],['Утеплители','390','roll'],['Крепёж','2 100','screw'],['Металлочерепица матовая','320','tile2'],['Доборные элементы','640','prof']];
+document.querySelectorAll('[data-cats]').forEach(e=>{const n=+e.dataset.cats;e.innerHTML=CATS.slice(0,n).map(([t,c,k])=>`<div class="ctile" style="height:${n>6?260:230}px"><b>${t}</b><span class="cap muted">${c} товаров</span>${ill(k)}</div>`).join('');});
+document.querySelectorAll('[data-roof]').forEach(e=>{const tab=e.dataset.roof==='tab';const steps=[['01','Замер','Выезд специалиста бесплатно','ruler'],['02','Смета','Расчёт и 3D-визуализация за 1 день','file'],['03','Доставка','Длинномер, манипулятор, разгрузка','truck'],['04','Монтаж','Бригада, гарантия 5 лет','shield']];
+ e.innerHTML=`<div style="background:var(--navy);border-radius:28px;padding:${tab?32:56}px;color:#fff;display:${tab?'grid':'flex'};gap:${tab?28:56}px;align-items:center"><div style="flex:1;display:grid;gap:18px;justify-items:start"><span class="pill" style="background:rgba(184,145,63,.2);color:#D9B866">Услуга</span><h2 style="font:800 ${tab?32:48}px/1.15 Manrope">Кровля под ключ: от замера до монтажа</h2><p style="color:#AEB8D3;font-size:16px;line-height:26px;max-width:560px">Приедем на объект, рассчитаем материалы, привезём и смонтируем. Гарантия на работы — 5 лет.</p><div class="row" style="gap:12px"><button class="btn gold" style="height:52px">Заказать замер</button><button class="btn" style="height:52px;background:none;border:1.5px solid rgba(255,255,255,.5);color:#fff">Загрузить чертёж</button></div></div><div style="display:grid;grid-template-columns:repeat(${tab?2:4},${tab?'1fr':'200px'});gap:12px">${steps.map(([n,t,s,i])=>`<div style="background:var(--navy7);border-radius:20px;padding:22px;display:grid;gap:8px"><div class="row" style="color:#D9B866">${I2(i,'width:24px;height:24px')}<span class="grow"></span><b style="font:700 16px Manrope;color:#AEB8D3">${n}</b></div><b style="font:700 18px/26px Manrope">${t}</b><span class="cap" style="color:#AEB8D3;line-height:18px">${s}</span></div>`).join('')}</div></div>`;});
+const PRODS={hit:[['tile','Металлочерепица Монтеррей 0,5 мм, RAL 3005 винно-красный','689 сом','/ м²','790',['Хит','gold'],'126 отзывов'],['prof','Профнастил С-21 оцинкованный, 0,45 мм, лист 2 м','455 сом','/ м²','',['Новинка','#1E3A8A'],'34 отзыва'],['soft','Гибкая черепица «Джайв», коричневая, упаковка 3 м²','820 сом','/ м²','965',['−15%','#DC2626'],'89 отзывов'],['gutter','Водосточная система 125/90 мм, RAL 8017 шоколад','1 150 сом','/ пог. м','',null,'57 отзывов'],['tile2','Металлочерепица Адаманте 0,5 мм, Velur, RAL 6005','890 сом','/ м²','',['Профи −12%','#0F1F4B'],'18 отзывов'],['roll','Гидроветрозащита «Изоспан AM», рулон 70 м²','2 450 сом','/ рулон','',null,'54 отзыва']],
+ cat:[['tile','Металлочерепица Монтеррей 0,5 мм, RAL 3005 винно-красный','689 сом','/ м²','790',['Хит','gold'],'126 отзывов'],['tile2','Металлочерепица Монтеррей 0,45 мм, RAL 6005 зелёный мох','612 сом','/ м²','',null,'64 отзыва'],['tile','Металлочерепица Каскад 0,5 мм, матовый, RAL 8017','745 сом','/ м²','',['Новинка','#1E3A8A'],'12 отзывов'],['tile','Супермонтеррей 0,5 мм, RAL 3011','702 сом','/ м²','780',['−10%','#DC2626'],'41 отзыв'],['tile','Металлочерепица Монтеррей 0,45 мм, Grand Line','589 сом','/ м²','',null,'210 отзывов'],['tile2','Металлочерепица Адаманте 0,5 мм, Velur, RAL 6005','890 сом','/ м²','',['Профи −12%','#0F1F4B'],'18 отзывов'],['prof','Конёк круглый R110 для металлочерепицы, RAL 3005','540 сом','/ шт','',null,'75 отзывов'],['screw','Саморез кровельный 4,8×35 RAL 3005, 250 шт','1 090 сом','/ уп','',null,'302 отзыва'],['roll','Гидроветрозащита «Изоспан AM», рулон 70 м²','2 450 сом','/ рулон','',null,'54 отзыва']]};
+document.querySelectorAll('[data-cards]').forEach(e=>{const n=+e.dataset.cards,set=PRODS[e.dataset.set||'hit'];e.innerHTML=set.slice(0,n).map(([k,t,p,u,o,b,r])=>`<div class="pcard"><div class="img">${ill(k)}${b?`<span class="badge ${b[1]==='gold'?'gold':''}" style="left:10px;top:10px;${b[1]!=='gold'?`background:${b[1]};color:${b[1]==='#0F1F4B'?'#D9B866':'#fff'}`:''}">${b[0]}</span>`:''}<span class="fav">${I2('heart','width:18px')}</span></div><div class="cap" style="padding:0 4px"><span style="color:#D9B866">★</span> 4,8 <span class="muted">· ${r}</span></div><div class="t">${t}</div><div class="cap" style="color:#16A34A;padding:0 4px">● В наличии · 3 склада</div><div style="padding:0 4px"><span class="price">${p}</span> <span class="cap muted">${u}</span> ${o?`<s class="cap muted">${o}</s>`:''}</div><button class="btn gold" style="height:44px">${I2('cart','width:18px;stroke-width:2')}В корзину</button></div>`).join('');});
+document.querySelectorAll('[data-brands]').forEach(e=>{e.innerHTML=['Grand Line','Металл Профиль','ТехноНИКОЛЬ','Döcke','Ruukki','Knauf','Изоспан','Shinglas'].map(b=>`<div style="height:88px;border:1px solid var(--line);border-radius:16px;display:grid;place-items:center;font:700 17px Manrope;color:var(--muted)">${b}</div>`).join('');});
+document.querySelectorAll('[data-applied]').forEach(e=>{e.innerHTML=['RAL 3005','RAL 8017','0,45 мм','0,50 мм','Полиэстер'].map(t=>`<span class="row cap" style="gap:4px;height:32px;padding:0 8px 0 12px;border-radius:8px;background:var(--blue50);color:var(--blue)">${t}${I2('x','width:14px')}</span>`).join('')+`<span class="cap link" style="align-self:center;margin-left:4px">Сбросить</span>`;});
+document.querySelectorAll('[data-ftr]').forEach(e=>{const p=e.dataset.pad+'px',tab=e.dataset.ftr==='tab';const cols=[['Покупателям',['Доставка','Оплата','Самовывоз','Возврат и обмен','Гарантия']],['Каталог',['Кровля','Водостоки','Изоляция','Сухие смеси','Крепёж']],['Компания',['О компании','Наши объекты','Блог и советы','Контакты и склады']],['Профи и B2B',['Цены «Профи»','Оплата по счёту','Сметы на объекты','API для партнёров']]];
+ e.innerHTML=`<div class="ftr" style="padding:${tab?48:72}px ${p} 32px"><div class="cols" style="grid-template-columns:${tab?'1fr 1fr':'360px repeat(4,1fr)'}"><div style="display:grid;gap:18px;align-content:start;${tab?'grid-column:span 2':''}">${LOGO()}<span>«Көркөм чатыр — көркөм келечек»</span><div><b style="font:700 26px/34px Manrope">+996 507 444 477</b><div class="cap" style="color:#AEB8D3">Ежедневно 8:00–20:00</div></div><div class="row" style="gap:10px">${['insta','send','chat','phone'].map(i=>`<span class="ib" style="width:44px;height:44px;color:#D9B866">${I2(i)}</span>`).join('')}</div></div>${cols.slice(0,tab?2:4).map(([h,l])=>`<div><h5>${h}</h5>${l.map(x=>`<span>${x}</span>`).join('')}</div>`).join('')}</div><div class="row cap" style="border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:24px;gap:10px;color:#AEB8D3;flex-wrap:wrap"><span class="grow">© 2026 Көркөм Чатыр · 7 стран</span>${['Элкарт','MBank','Visa','Mastercard','О!Деньги'].map(x=>`<span style="border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:4px 10px;color:#fff">${x}</span>`).join('')}</div></div>`;});
+IC.insta='<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>';
+document.querySelectorAll('.ftr .ib svg').forEach((s,i)=>{s.innerHTML=IC[['insta','send','chat','phone'][i%4]];});
+document.querySelectorAll('[data-mark]').forEach(e=>e.innerHTML=MARK('#0F1F4B'));
+const ROOFS=[['Односкатная','<path d="M8 40V24L56 10v30Z"/><path d="M4 40h56"/>'],['Двускатная','<path d="M10 40V24L32 8l22 16v16Z"/><path d="M4 40h56M26 40V30h12v10"/>'],['Вальмовая','<path d="M6 40 18 14h28l12 26Z"/><path d="M18 14l8 26M46 14l-8 26M2 40h60"/>'],['Шатровая','<path d="M6 40 32 8l26 32Z"/><path d="M32 8l-8 32M32 8l8 32M2 40h60"/>']];
+document.querySelectorAll('[data-roofs]').forEach(g=>{g.innerHTML=ROOFS.map(([n,p],i)=>{const on=i===1;return `<div style="border-radius:14px;padding:12px 8px;text-align:center;border:${on?'2px solid #1E3A8A':'1px solid #E3E7EF'};background:${on?'#EEF2FB':'#fff'}"><svg viewBox="0 0 64 48" style="width:56px;height:42px"><g fill="${on?'#DCE5F7':'#F3F5F9'}" stroke="${on?'#1E3A8A':'#6B7280'}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">${p}</g></svg><div style="font:500 13px/18px Inter;color:${on?'#1E3A8A':'#111827'}">${n}</div></div>`}).join('');});
+document.querySelectorAll('[data-chart]').forEach(s=>{const a=[38,42,40,51,47,55,60,58,63,61,70,74,69,78,82],b=[30,33,35,34,38,40,39,44,42,45,47,46,50,52,51];const X=i=>30+i*(580/14),Y=v=>200-v*2;const line=d=>d.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v)).join('');let g='';for(let k=0;k<=4;k++){const y=200-k*40;g+=`<path d="M30 ${y}H610" stroke="#E3E7EF"/><text x="0" y="${y+4}" font-size="11" fill="#6B7280" font-family="Inter">${k*20}k</text>`;}for(let i=0;i<15;i+=2)g+=`<text x="${X(i)-6}" y="224" font-size="11" fill="#6B7280" font-family="Inter">${i+1}</text>`;s.innerHTML=`<defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1E3A8A" stop-opacity=".18"/><stop offset="1" stop-color="#1E3A8A" stop-opacity="0"/></linearGradient></defs>${g}<path d="${line(a)}L${X(14)} 200L30 200Z" fill="url(#ar)"/><path d="${line(b)}" fill="none" stroke="#C9D3EA" stroke-width="2.5"/><path d="${line(a)}" fill="none" stroke="#1E3A8A" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(14)}" cy="${Y(82)}" r="5" fill="#D9B866" stroke="#fff" stroke-width="2"/>`;});
+document.querySelectorAll('[data-bars]').forEach(g=>{const d=[['Кыргызстан',168],['Казахстан',112],['Узбекистан',64],['Россия',38],['Таджикистан',17],['Монголия',9],['Китай',4]];g.innerHTML=d.map(([n,v],i)=>`<div><div class="row cap" style="margin-bottom:5px"><span class="grow">${n}</span><b style="font-weight:600">$ ${v} k</b></div><div style="height:8px;border-radius:4px;background:#F3F5F9"><div style="height:8px;border-radius:4px;width:${v/168*100}%;background:${i===0?'linear-gradient(135deg,#B8913F 0%,#D9B866 40%,#EED79C 55%,#C9A250 100%)':'#1E3A8A'}"></div></div></div>`).join('');});
+document.querySelectorAll('[data-tab]').forEach(t=>{const a=+t.dataset.tab;t.innerHTML=TABS.map(([i,l],k)=>`<div class="${k===a?'on':''}">${icon(i,k===a?'stroke-width:2.1':'')}${l}</div>`).join('');});
+</script>
+</body>
+</html>

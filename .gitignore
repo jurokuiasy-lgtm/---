@@ -1,0 +1,12 @@
+# local tooling
+.claude/
+
+# personal media, not part of the site
+*.mp4
+*.mov
+
+# env files
+.env*
+
+node_modules/
+.next/
