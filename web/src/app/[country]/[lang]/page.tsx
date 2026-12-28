@@ -13,7 +13,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 
 const QUICK: [IconName, string, string, string][] = [
   ["tool", "Инструмент", "Отвёртки, рулетки, шпатели", "/catalog/instrument"],
-  ["bolt", "Электрика", "Розетки, вилки, выключатели", "/catalog/elektrika"],
+  ["bolt", "Электрика", "Светильники, розетки, выключатели", "/catalog/elektrika"],
   ["ruler", "Кровля под ключ", "Замер, доставка, монтаж", "#turnkey"],
 ];
 
@@ -37,7 +37,7 @@ const STEPS: [string, string, IconName][] = [
   ["Монтаж", "Бригада, гарантия 5 лет", "shield"],
 ];
 
-const HOME_CATEGORIES = ["otvertki", "ruletki", "shpateli", "silovye-rozetki", "domashnyaya-elektrika", "krepezh", "izolyaciya", "vodostoki", "profnastil", "myagkaya-krovlya", "dobornye", "metallocherepica"];
+const HOME_CATEGORIES = ["otvertki", "ruletki", "shpateli", "svetilniki", "domashnyaya-elektrika", "silovye-rozetki", "krepezh", "izolyaciya", "vodostoki", "profnastil", "myagkaya-krovlya", "metallocherepica"];
 
 const pick = (slugs: string[]) => slugs.map((s) => getProduct(s)!).filter(Boolean);
 
@@ -50,7 +50,7 @@ export default async function HomePage({ params }: { params: Promise<{ country: 
 
   const tabs = [
     { id: "tools", label: "Инструмент", products: pick(["0024", "0051", "0017", "0041", "0035", "0304"]) },
-    { id: "electric", label: "Электрика", products: pick(["0058", "0291", "0302", "0055", "0295", "0293"]) },
+    { id: "electric", label: "Электрика", products: pick(["0258", "0302", "0254", "0243", "0240", "0058"]) },
     { id: "roof", label: "Кровля", products: pick(["monterrey-05-ral3005", "profnastil-c21", "shinglas-jive", "vodostok-125-90-ral8017", "adamante-05-velur-6005", "izospan-am"]) },
   ];
 

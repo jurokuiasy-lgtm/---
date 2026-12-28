@@ -92,7 +92,8 @@ export const CATEGORIES: Category[] = [
   { slug: "otvertki", title: "Отвёртки", art: "screw", image: "/products/0001.webp", parent: "instrument" },
   { slug: "ruletki", title: "Рулетки", art: "screw", image: "/products/0018.webp", parent: "instrument" },
   { slug: "shpateli", title: "Шпатели и кельмы", art: "screw", image: "/products/0041.webp", parent: "instrument" },
-  { slug: "elektrika", title: "Электрика", art: "screw", image: "/products/0058.webp", children: ["silovye-rozetki", "domashnyaya-elektrika"] },
+  { slug: "elektrika", title: "Электрика", art: "screw", image: "/products/0058.webp", children: ["svetilniki", "domashnyaya-elektrika", "silovye-rozetki"] },
+  { slug: "svetilniki", title: "Светильники и лампы", art: "screw", image: "/products/0258.webp", parent: "elektrika" },
   { slug: "silovye-rozetki", title: "Силовые розетки и вилки", art: "screw", image: "/products/0058.webp", parent: "elektrika" },
   { slug: "domashnyaya-elektrika", title: "Домашняя электрика", art: "screw", image: "/products/0302.webp", parent: "elektrika" },
 ];
@@ -126,8 +127,9 @@ export const MEGA_MENU: Record<string, { title: string; slug?: string; links: st
     { title: "Шпатели и кельмы", slug: "shpateli", links: ["Шпатели", "Кельмы и мастерки", "Гладилки", "Тёрки", "Ковши"] },
   ],
   elektrika: [
+    { title: "Светильники и лампы", slug: "svetilniki", links: ["Точечные", "LED-панели", "LED-лампы", "Накладные и линейные"] },
     { title: "Силовые розетки и вилки", slug: "silovye-rozetki", links: ["Розетки 16, 32 и 63 А", "Вилки 32 и 63 А"] },
-    { title: "Домашняя электрика", slug: "domashnyaya-elektrika", links: ["Выключатели"] },
+    { title: "Домашняя электрика", slug: "domashnyaya-elektrika", links: ["Выключатели", "Розетки ТВ, интернет, телефон", "Рамки"] },
   ],
 };
 

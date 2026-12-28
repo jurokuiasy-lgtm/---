@@ -10,7 +10,7 @@ import type { Product } from "../mock/catalog";
 type Row = {
   code: string;
   title: string;
-  category: "otvertki" | "ruletki" | "shpateli" | "silovye-rozetki" | "domashnyaya-elektrika";
+  category: "otvertki" | "ruletki" | "shpateli" | "silovye-rozetki" | "domashnyaya-elektrika" | "svetilniki";
   kind: string;
   size?: string;
   brand?: string;
@@ -107,8 +107,33 @@ const ROWS: Row[] = [
   { code: "0293", title: "Вилка кабельная KEMASI KMS-033, 63 А, 220–380 В", category: "silovye-rozetki", kind: "Вилка", size: "63 А", brand: "KEMASI", specs: [["Напряжение", "220–380 В"], ["Фиксация", "Накидная гайка"]] },
   { code: "0055", title: "Вилка кабельная KEMASI KMS-035, 63 А, 220–380 В", category: "silovye-rozetki", kind: "Вилка", size: "63 А", brand: "KEMASI", specs: [["Напряжение", "220–380 В"], ["Сеть", "Трёхфазная"], ["Фиксация", "Накидная гайка"]] },
 
+  // Светильники и лампы
+  { code: "0258", title: "Точечный светильник Lumin'arte хрустальный, золотой край", category: "svetilniki", kind: "Точечный", brand: "Lumin'arte", specs: [["Лампа", "GU5.3 / MR16"], ["Мощность лампы", "до 50 Вт"], ["Диаметр", "98 мм"]] },
+  { code: "0254", title: "Точечный светильник Lumin'arte «Цветок» с янтарными камнями", category: "svetilniki", kind: "Точечный", brand: "Lumin'arte", specs: [["Лампа", "GU5.3 / MR16"], ["Мощность лампы", "до 50 Вт"], ["Диаметр", "98 мм"]] },
+  { code: "0256", title: "Точечный светильник Lumin'arte «Цветок», янтарный", category: "svetilniki", kind: "Точечный", brand: "Lumin'arte", specs: [["Лампа", "GU5.3 / MR16"], ["Мощность лампы", "до 50 Вт"], ["Диаметр", "98 мм"]] },
+  { code: "0255", title: "Точечный светильник Lumin'arte золотой, с LED-подсветкой", category: "svetilniki", kind: "Точечный", brand: "Lumin'arte", specs: [["Лампа", "GU5.3 / MR16"], ["Мощность лампы", "до 50 Вт"], ["Диаметр", "98 мм"], ["Подсветка", "LED по контуру, 3 Вт"]] },
+  { code: "0257", title: "Точечный светильник Lumin'arte «Розы», розовый, с LED-подсветкой", category: "svetilniki", kind: "Точечный", brand: "Lumin'arte", specs: [["Лампа", "GU5.3 / MR16"], ["Мощность лампы", "до 50 Вт"], ["Диаметр", "98 мм"], ["Подсветка", "LED по контуру, 3 Вт"]] },
+  { code: "0244", title: "Светильник поворотный Lumin'arte, хром", category: "svetilniki", kind: "Точечный", brand: "Lumin'arte", specs: [["Лампа", "GU5.3 / MR16"], ["Мощность лампы", "до 50 Вт"], ["Диаметр", "92 мм"], ["Поворотный", "Да"]] },
+  { code: "0243", title: "Светильник накладной YAKI Electric, модель 1041", category: "svetilniki", kind: "Накладной", brand: "YAKI Electric", specs: [["Цоколь", "E27"], ["Монтаж", "Потолок или стена"]] },
+  { code: "0253", title: "Светильник линейный BM LED накладной, 10 Вт", category: "svetilniki", kind: "Линейный", size: "10 Вт", brand: "BM", specs: [["Монтаж", "Накладной"], ["Напряжение", "110–220 В"]] },
+  { code: "0242", title: "LED-панель YAKI Electric 3 Вт, круглая, Ø 8 см", category: "svetilniki", kind: "LED-панель", size: "3 Вт", brand: "YAKI Electric", specs: [["Монтаж", "Встраиваемый"], ["Диаметр", "8 см"], ["Врезка", "6 см"], ["Напряжение", "85–265 В"]] },
+  { code: "0251", title: "LED-панель BM LED 6 Вт, квадратная, 11×11 см", category: "svetilniki", kind: "LED-панель", size: "6 Вт", brand: "BM", specs: [["Размер", "11×11 см"], ["Напряжение", "85–268 В"], ["Экономия энергии", "До 80%"]] },
+  { code: "0247", title: "LED-панель YAKI Electric 9 Вт, круглая, Ø 12 см", category: "svetilniki", kind: "LED-панель", size: "9 Вт", brand: "YAKI Electric", specs: [["Монтаж", "Встраиваемый"], ["Диаметр", "12 см"], ["Врезка", "10,5 см"], ["Напряжение", "85–265 В"]] },
+  { code: "0241", title: "LED-панель YAKI Electric 15 Вт, круглая, Ø 19 см", category: "svetilniki", kind: "LED-панель", size: "15 Вт", brand: "YAKI Electric", specs: [["Монтаж", "Встраиваемый"], ["Диаметр", "19 см"], ["Врезка", "17 см"], ["Напряжение", "85–265 В"]] },
+  { code: "0248", title: "LED-панель BM LED 15 Вт, круглая, Ø 19 см", category: "svetilniki", kind: "LED-панель", size: "15 Вт", brand: "BM", specs: [["Монтаж", "Встраиваемый"], ["Диаметр", "19 см"], ["Врезка", "16,5 см"], ["Напряжение", "85–268 В"]] },
+  { code: "0240", title: "LED-панель YAKI Electric 24 Вт, круглая, Ø 29,5 см", category: "svetilniki", kind: "LED-панель", size: "24 Вт", brand: "YAKI Electric", specs: [["Монтаж", "Встраиваемый"], ["Диаметр", "29,5 см"], ["Врезка", "27 см"], ["Напряжение", "85–265 В"]] },
+  { code: "0246", title: "LED-лампа T8, 10 Вт, 600 мм", category: "svetilniki", kind: "LED-лампа", size: "10 Вт", specs: [["Длина", "600 мм"], ["Напряжение", "165–265 В"]] },
+  { code: "0249", title: "LED-лампа T8, 18 Вт, 900 мм", category: "svetilniki", kind: "LED-лампа", size: "18 Вт", specs: [["Длина", "900 мм"], ["Напряжение", "165–265 В"]] },
+  { code: "0252", title: "LED-лампа BM LED 60 Вт, E27, холодный свет", category: "svetilniki", kind: "LED-лампа", size: "60 Вт", brand: "BM", specs: [["Цоколь", "E27"], ["Свет", "Холодный"], ["Экономия энергии", "80%"]] },
+
   // Домашняя электрика
   { code: "0302", title: "Выключатель трёхклавишный BM", category: "domashnyaya-elektrika", kind: "Выключатель", brand: "BM", specs: [["Монтаж", "Скрытый"], ["Материал", "Глянцевый пластик"]] },
+  { code: "0301", title: "Розетка компьютерная BM Premium, RJ-45", category: "domashnyaya-elektrika", kind: "Розетка", brand: "BM", specs: [["Разъём", "RJ-45"], ["Монтаж", "Скрытый"]] },
+  { code: "0318", title: "Розетка ТВ + интернет BM Premium", category: "domashnyaya-elektrika", kind: "Розетка", brand: "BM", specs: [["Разъёмы", "ТВ и интернет"], ["Монтаж", "Скрытый"]] },
+  { code: "0317", title: "Розетка телевизионная Right Hausen", category: "domashnyaya-elektrika", kind: "Розетка", brand: "Right Hausen", specs: [["Разъём", "ТВ"], ["Монтаж", "Скрытый"]] },
+  { code: "0289", title: "Розетка телефонная Right Hausen, RJ-11", category: "domashnyaya-elektrika", kind: "Розетка", brand: "Right Hausen", specs: [["Разъём", "RJ-11"], ["Монтаж", "Скрытый"]] },
+  { code: "0320", title: "Рамка двойная BM Premium, чёрный глянец", category: "domashnyaya-elektrika", kind: "Рамка", brand: "BM", specs: [["Постов", "2"], ["Цвет", "Чёрный глянец"]] },
+  { code: "0321", title: "Рамка четверная BM Premium, чёрный глянец", category: "domashnyaya-elektrika", kind: "Рамка", brand: "BM", specs: [["Постов", "4"], ["Цвет", "Чёрный глянец"]] },
 ];
 
 const SIZE_LABEL: Record<Row["category"], string> = {
@@ -117,6 +142,7 @@ const SIZE_LABEL: Record<Row["category"], string> = {
   shpateli: "Размер",
   "silovye-rozetki": "Ток",
   "domashnyaya-elektrika": "Размер",
+  svetilniki: "Мощность",
 };
 
 export const TOOLS: Product[] = ROWS.map((r) => ({
