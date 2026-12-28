@@ -88,10 +88,13 @@ export const CATEGORIES: Category[] = [
   { slug: "vodostoki", title: "Водостоки", art: "gutter" },
   { slug: "izolyaciya", title: "Утеплители и изоляция", art: "roll" },
   { slug: "krepezh", title: "Крепёж", art: "screw" },
-  { slug: "instrument", title: "Инструмент", art: "screw", image: "/products/0001.webp", children: ["otvertki", "ruletki", "shpateli"] },
+  { slug: "instrument", title: "Инструмент", art: "screw", image: "/products/0001.webp", children: ["otvertki", "ruletki", "shpateli", "ugolniki"] },
   { slug: "otvertki", title: "Отвёртки", art: "screw", image: "/products/0001.webp", parent: "instrument" },
   { slug: "ruletki", title: "Рулетки", art: "screw", image: "/products/0018.webp", parent: "instrument" },
   { slug: "shpateli", title: "Шпатели и кельмы", art: "screw", image: "/products/0041.webp", parent: "instrument" },
+  { slug: "ugolniki", title: "Угольники", art: "screw", image: "/products/0075.webp", parent: "instrument" },
+  { slug: "santehnika", title: "Сантехника", art: "screw", image: "/products/0108.webp", children: ["dushevye-leyki"] },
+  { slug: "dushevye-leyki", title: "Душевые лейки", art: "screw", image: "/products/0108.webp", parent: "santehnika" },
   { slug: "elektrika", title: "Электрика", art: "screw", image: "/products/0058.webp", children: ["svetilniki", "domashnyaya-elektrika", "silovye-rozetki"] },
   { slug: "svetilniki", title: "Светильники и лампы", art: "screw", image: "/products/0258.webp", parent: "elektrika" },
   { slug: "silovye-rozetki", title: "Силовые розетки и вилки", art: "screw", image: "/products/0058.webp", parent: "elektrika" },
@@ -99,7 +102,7 @@ export const CATEGORIES: Category[] = [
 ];
 
 /** Order of the shop everywhere: building goods first, roofing last. */
-export const NAV_CATEGORIES = ["instrument", "elektrika", "krepezh", "izolyaciya", "vodostoki", "krovlya"];
+export const NAV_CATEGORIES = ["instrument", "elektrika", "santehnika", "krepezh", "izolyaciya", "vodostoki", "krovlya"];
 
 export const MEGA_MENU: Record<string, { title: string; slug?: string; links: string[] }[]> = {
   krovlya: [
@@ -125,7 +128,9 @@ export const MEGA_MENU: Record<string, { title: string; slug?: string; links: st
     { title: "Отвёртки", slug: "otvertki", links: ["Двусторонние", "Крестовые", "Шлицевые", "Т-образные"] },
     { title: "Рулетки", slug: "ruletki", links: ["Строительные 3–10 м", "Геодезические 30–100 м"] },
     { title: "Шпатели и кельмы", slug: "shpateli", links: ["Шпатели", "Кельмы и мастерки", "Гладилки", "Тёрки", "Ковши"] },
+    { title: "Угольники", slug: "ugolniki", links: ["С уровнем", "Слесарно-столярные", "Магнитные для сварки"] },
   ],
+  santehnika: [{ title: "Душевые лейки", slug: "dushevye-leyki", links: ["Ручные", "Верхний душ"] }],
   elektrika: [
     { title: "Светильники и лампы", slug: "svetilniki", links: ["Точечные", "LED-панели", "LED-лампы", "Накладные и линейные"] },
     { title: "Силовые розетки и вилки", slug: "silovye-rozetki", links: ["Розетки 16, 32 и 63 А", "Вилки 32 и 63 А"] },

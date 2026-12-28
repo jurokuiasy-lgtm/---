@@ -10,7 +10,7 @@ export default async function CatalogPage({ params }: { params: Promise<{ countr
   const base = `/${country}/${lang}`;
   const top = NAV_CATEGORIES.map((slug) => getCategory(slug)!);
   const group = (slug: string) => ({ title: getCategory(slug)!.title, items: CATEGORIES.filter((x) => x.parent === slug) });
-  const groups = [group("instrument"), group("elektrika"), { title: "Крепёж, изоляция, водостоки", items: top.filter((c) => !c.children) }, group("krovlya")];
+  const groups = [group("instrument"), group("elektrika"), group("santehnika"), { title: "Крепёж, изоляция, водостоки", items: top.filter((c) => !c.children) }, group("krovlya")];
   return (
     <div className="container-page pt-5 pb-10 md:pt-6 md:pb-16">
       <Breadcrumbs items={[{ label: "Главная", href: base }, { label: "Каталог" }]} />

@@ -12,7 +12,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
 
 const QUICK: [IconName, string, string, string][] = [
-  ["tool", "Инструмент", "Отвёртки, рулетки, шпатели", "/catalog/instrument"],
+  ["tool", "Инструмент", "Отвёртки, рулетки, угольники", "/catalog/instrument"],
   ["bolt", "Электрика", "Светильники, розетки, выключатели", "/catalog/elektrika"],
   ["ruler", "Кровля под ключ", "Замер, доставка, монтаж", "#turnkey"],
 ];
@@ -37,7 +37,7 @@ const STEPS: [string, string, IconName][] = [
   ["Монтаж", "Бригада, гарантия 5 лет", "shield"],
 ];
 
-const HOME_CATEGORIES = ["otvertki", "ruletki", "shpateli", "svetilniki", "domashnyaya-elektrika", "silovye-rozetki", "krepezh", "izolyaciya", "vodostoki", "profnastil", "myagkaya-krovlya", "metallocherepica"];
+const HOME_CATEGORIES = ["otvertki", "ruletki", "shpateli", "ugolniki", "svetilniki", "domashnyaya-elektrika", "silovye-rozetki", "dushevye-leyki", "krepezh", "izolyaciya", "vodostoki", "metallocherepica"];
 
 const pick = (slugs: string[]) => slugs.map((s) => getProduct(s)!).filter(Boolean);
 

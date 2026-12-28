@@ -10,7 +10,7 @@ import type { Product } from "../mock/catalog";
 type Row = {
   code: string;
   title: string;
-  category: "otvertki" | "ruletki" | "shpateli" | "silovye-rozetki" | "domashnyaya-elektrika" | "svetilniki";
+  category: "otvertki" | "ruletki" | "shpateli" | "silovye-rozetki" | "domashnyaya-elektrika" | "svetilniki" | "ugolniki" | "dushevye-leyki";
   kind: string;
   size?: string;
   brand?: string;
@@ -107,6 +107,26 @@ const ROWS: Row[] = [
   { code: "0293", title: "Вилка кабельная KEMASI KMS-033, 63 А, 220–380 В", category: "silovye-rozetki", kind: "Вилка", size: "63 А", brand: "KEMASI", specs: [["Напряжение", "220–380 В"], ["Фиксация", "Накидная гайка"]] },
   { code: "0055", title: "Вилка кабельная KEMASI KMS-035, 63 А, 220–380 В", category: "silovye-rozetki", kind: "Вилка", size: "63 А", brand: "KEMASI", specs: [["Напряжение", "220–380 В"], ["Сеть", "Трёхфазная"], ["Фиксация", "Накидная гайка"]] },
 
+  // Угольники
+  { code: "0273", title: "Угольник строительный с уровнем, 25 см", category: "ugolniki", kind: "С уровнем", size: "25 см", specs: [["Материал", "Алюминий"], ["Шкала", "Сантиметры и дюймы"], ["Угол", "90°"]] },
+  { code: "0075", title: "Угольник строительный с уровнем, 30 см", category: "ugolniki", kind: "С уровнем", size: "30 см", specs: [["Материал", "Алюминий"], ["Шкала", "Сантиметры и дюймы"], ["Угол", "90°"]] },
+  { code: "0076", title: "Угольник строительный с уровнем, 40 см", category: "ugolniki", kind: "С уровнем", size: "40 см", specs: [["Материал", "Алюминий"], ["Шкала", "Сантиметры и дюймы"], ["Угол", "90°"]] },
+  { code: "0077", title: "Угольник строительный с уровнем, 50 см", category: "ugolniki", kind: "С уровнем", size: "50 см", specs: [["Материал", "Алюминий"], ["Шкала", "Сантиметры и дюймы"], ["Угол", "90°"]] },
+  { code: "0072", title: "Угольник слесарно-столярный, 25 см", category: "ugolniki", kind: "Слесарно-столярный", size: "25 см", specs: [["Материал", "Закалённая сталь"], ["Шкала", "Двусторонняя"], ["Угол", "90°"]] },
+  { code: "0073", title: "Угольник слесарно-столярный, 40 см", category: "ugolniki", kind: "Слесарно-столярный", size: "40 см", specs: [["Материал", "Закалённая сталь"], ["Шкала", "Двусторонняя"], ["Угол", "90°"]] },
+  { code: "0074", title: "Угольник слесарно-столярный, 50 см", category: "ugolniki", kind: "Слесарно-столярный", size: "50 см", specs: [["Материал", "Закалённая сталь"], ["Шкала", "Двусторонняя"], ["Угол", "90°"]] },
+  { code: "0068", title: "Угольник магнитный для сварки, до 12 кг", category: "ugolniki", kind: "Магнитный", specs: [["Удержание", "До 12 кг"], ["Углы", "45°, 90°, 135°, 180°"]] },
+  { code: "0069", title: "Угольник магнитный для сварки, до 22 кг", category: "ugolniki", kind: "Магнитный", specs: [["Удержание", "До 22 кг"], ["Углы", "45°, 90°, 135°, 180°"]] },
+  { code: "0070", title: "Угольник магнитный для сварки, до 33 кг", category: "ugolniki", kind: "Магнитный", specs: [["Удержание", "До 33 кг"], ["Углы", "45°, 90°, 135°, 180°"]] },
+  { code: "0071", title: "Угольник магнитный для сварки JINSHUAI-F75, до 33 кг", category: "ugolniki", kind: "Магнитный", brand: "JINSHUAI", specs: [["Удержание", "До 33 кг"], ["Углы", "45°, 90°, 135°"]] },
+
+  // Душевые лейки
+  { code: "0108", title: "Лейка душевая, 5 режимов, Ø 15 см, хром", category: "dushevye-leyki", kind: "Ручная", size: "Ø 15 см", specs: [["Режимы", "5"], ["Покрытие", "Хром"], ["Форсунки", "Силиконовые"]] },
+  { code: "0111", title: "Верхний душ, Ø 20 см, чёрный матовый", category: "dushevye-leyki", kind: "Верхний душ", size: "Ø 20 см", specs: [["Цвет", "Чёрный матовый"], ["Форсунки", "Силиконовые"]] },
+  { code: "0103", title: "Лейка душевая квадратная, хром", category: "dushevye-leyki", kind: "Ручная", specs: [["Форма", "Квадратная"], ["Покрытие", "Зеркальный хром"]] },
+  { code: "0088", title: "Лейка душевая ZUBIN, Ø 85 мм, оранжевая", category: "dushevye-leyki", kind: "Ручная", size: "Ø 85 мм", brand: "ZUBIN", specs: [["Режимы", "Несколько"], ["Покрытие", "Хром"]] },
+  { code: "0097", title: "Лейка душевая DISHI, 3 режима, салатовая", category: "dushevye-leyki", kind: "Ручная", brand: "DISHI", specs: [["Режимы", "3"], ["Покрытие", "Хром"]] },
+
   // Светильники и лампы
   { code: "0258", title: "Точечный светильник Lumin'arte хрустальный, золотой край", category: "svetilniki", kind: "Точечный", brand: "Lumin'arte", specs: [["Лампа", "GU5.3 / MR16"], ["Мощность лампы", "до 50 Вт"], ["Диаметр", "98 мм"]] },
   { code: "0254", title: "Точечный светильник Lumin'arte «Цветок» с янтарными камнями", category: "svetilniki", kind: "Точечный", brand: "Lumin'arte", specs: [["Лампа", "GU5.3 / MR16"], ["Мощность лампы", "до 50 Вт"], ["Диаметр", "98 мм"]] },
@@ -143,6 +163,8 @@ const SIZE_LABEL: Record<Row["category"], string> = {
   "silovye-rozetki": "Ток",
   "domashnyaya-elektrika": "Размер",
   svetilniki: "Мощность",
+  ugolniki: "Длина",
+  "dushevye-leyki": "Размер",
 };
 
 export const TOOLS: Product[] = ROWS.map((r) => ({

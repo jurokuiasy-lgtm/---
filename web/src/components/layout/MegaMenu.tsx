@@ -11,6 +11,7 @@ const CAT_ICONS: Record<string, IconName> = {
   vodostoki: "chevronDown",
   instrument: "tool",
   elektrika: "bolt",
+  santehnika: "drop",
   izolyaciya: "shield",
   krepezh: "ruler",
 };
