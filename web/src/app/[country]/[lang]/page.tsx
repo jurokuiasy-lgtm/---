@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { BRANDS, CATEGORIES, PRODUCTS, getProduct, productCount } from "@/lib/mock/catalog";
-import { formatPrice, getCountry } from "@/lib/regions";
+import { BRANDS, CATEGORIES, getProduct } from "@/lib/mock/catalog";
 import { whatsappLink } from "@/lib/whatsapp";
 import { CategoryTile } from "@/components/catalog/CategoryTile";
-import { HeroSlider } from "@/components/home/HeroSlider";
+import { Hero3D } from "@/components/hero/Hero3D";
+import { Header } from "@/components/layout/Header";
 import { HitsTabs } from "@/components/home/HitsTabs";
 import { CountUp } from "@/components/home/CountUp";
 import { SectionTitle } from "@/components/home/SectionTitle";
@@ -39,14 +39,21 @@ const STEPS: [string, string, IconName][] = [
 
 const HOME_CATEGORIES = ["otvertki", "ruletki", "shpateli", "ugolniki", "svetilniki", "domashnyaya-elektrika", "silovye-rozetki", "dushevye-leyki", "krepezh", "izolyaciya", "vodostoki", "metallocherepica"];
 
+/** Goods of the first screen: the scene in components/hero knows how each of them works. */
+const SHOWN = [
+  ["0001", "Отвёртка двусторонняя"],
+  ["0254", "Точечный светильник Lumin'arte"],
+  ["0038", "Рулетка TOTAL, 5 м"],
+  ["0304", "Мастерок угловой Matrix"],
+  ["0051", "Гладилка зубчатая TOTAL"],
+];
+
 const pick = (slugs: string[]) => slugs.map((s) => getProduct(s)!).filter(Boolean);
 
 export default async function HomePage({ params }: { params: Promise<{ country: string; lang: string }> }) {
   const { country, lang } = await params;
   const base = `/${country}/${lang}`;
   const cats = HOME_CATEGORIES.map((s) => CATEGORIES.find((c) => c.slug === s)!);
-  const tiles = PRODUCTS.filter((p) => p.category === "metallocherepica");
-  const fromPrice = formatPrice(Math.min(...tiles.map((p) => p.priceUsd ?? Infinity)), getCountry(country)!);
 
   const tabs = [
     { id: "tools", label: "Инструмент", products: pick(["0024", "0051", "0017", "0041", "0035", "0304"]) },
@@ -56,12 +63,11 @@ export default async function HomePage({ params }: { params: Promise<{ country: 
 
   return (
     <>
-      {/* HERO */}
-      <div className="container-page pt-4 md:pt-6">
-        <h1 className="sr-only">Көркөм Чатыр — стройматериалы и кровля с доставкой</h1>
-        <HeroSlider fromPrice={fromPrice} toolCount={productCount("instrument")} />
+      <Hero3D base={base} goods={SHOWN.map(([id, name]) => ({ id, name, href: `${base}/product/${id}` }))} />
+      <Header onHome />
 
-        <div className="mt-3 grid gap-3 md:mt-4 md:grid-cols-3 md:gap-4">
+      <div className="container-page pt-5 md:pt-8">
+        <div className="grid gap-3 md:grid-cols-3 md:gap-4">
           {QUICK.map(([icon, title, text, to], i) => (
             <Reveal key={title} delay={i * 80}>
               <Link href={`${base}${to}`} className="group flex items-center gap-4 rounded-[20px] border border-line p-4 transition hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-card md:p-5">

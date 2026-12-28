@@ -4,6 +4,7 @@
 # personal media, not part of the site
 *.mp4
 *.mov
+video/
 
 # env files
 .env*

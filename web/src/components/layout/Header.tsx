@@ -30,8 +30,9 @@ function HeaderIcon({ icon, label, href, count, showLabel = true }: { icon: Icon
   );
 }
 
-export function Header() {
-  const { href, country, lang } = useRegion();
+/** The home page opens with a full first screen and puts the header under it (onHome). */
+export function Header({ onHome = false }: { onHome?: boolean }) {
+  const { href, base, country, lang } = useRegion();
   const { count } = useCart();
   const { slugs: favorites } = useFavorites();
   const pathname = usePathname();
@@ -39,6 +40,8 @@ export function Header() {
   const [regionOpen, setRegionOpen] = useState(false);
 
   useEffect(() => setMegaOpen(false), [pathname]);
+
+  if (!onHome && pathname === base) return null;
 
   const regionLabel = `${lang.toUpperCase()} · ${country.currency}`;
 

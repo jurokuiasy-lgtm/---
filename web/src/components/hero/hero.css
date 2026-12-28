@@ -1,0 +1,355 @@
+/* first screen: a film on a canvas, text and buttons over it */
+.hero3d {
+  position: relative;
+  height: calc(100svh - var(--hero-top, 0px));
+  min-height: 620px;
+  overflow: hidden;
+  color: #fff;
+  background: #02040b;
+}
+/* the same villa as a plain picture, seen when 3D is not available */
+.hero3d-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(2 5 16 / 0.7), transparent 60%), url("/hero/garden-wide.webp") center / cover;
+  opacity: 0;
+}
+.is-live .hero3d-bg {
+  opacity: 1;
+}
+.hero3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.is-live .hero3d-canvas {
+  opacity: 1;
+}
+
+.hero3d-intro {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 22px;
+  pointer-events: none;
+}
+.is-live .hero3d-intro {
+  animation: h3-out 0.16s ease-out forwards;
+}
+@keyframes h3-out {
+  to {
+    opacity: 0;
+    filter: blur(8px);
+    visibility: hidden;
+  }
+}
+.hero3d-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: min(7.5vw, 39px);
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  background: linear-gradient(100deg, #b8913f, #f6e4b4 45%, #d9b866 70%, #b8913f);
+  background-clip: text;
+  color: transparent;
+  animation: h3-name 0.7s 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.hero3d-slogan {
+  margin-top: -12px;
+  font-size: min(2.8vw, 14.5px);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e9dcb8;
+  animation: h3-rise 0.6s 1.15s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes h3-name {
+  from {
+    opacity: 0;
+    letter-spacing: 0.4em;
+    filter: blur(6px);
+  }
+}
+
+.hero3d-copy {
+  position: absolute;
+  bottom: 11%;
+  left: max(24px, 5vw);
+  width: max-content;
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+  opacity: 0;
+  --go: 1.9s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: left var(--go), bottom var(--go), translate var(--go);
+}
+.hero3d-copy > * {
+  position: relative;
+  left: 0;
+  transition: font-size var(--go), left var(--go), translate var(--go), scale var(--go);
+}
+/* the show is over: the mark, the slogan and the button meet in the left half, the house stays in view */
+.is-over .hero3d-copy {
+  left: 28%;
+  bottom: 27%;
+  translate: -50% 0;
+}
+.is-over .hero3d-copy > a {
+  left: 50%;
+  translate: -50% 0;
+  scale: 1.12;
+}
+.is-over .hero3d-copy > p {
+  font-size: 3.6vw;
+}
+.is-live.is-told .hero3d-copy {
+  opacity: 1;
+}
+.is-live.is-told .hero3d-copy > * {
+  animation: h3-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+.is-live.is-told .hero3d-copy > :nth-child(2) {
+  animation-delay: 0.1s;
+}
+.is-live.is-told .hero3d-copy > :nth-child(3) {
+  animation-delay: 0.25s;
+}
+@keyframes h3-meet {
+  0%,
+  45% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+@keyframes h3-rise {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+}
+.hero3d-copy p {
+  font-size: 2.9vw;
+  line-height: 1.35;
+  white-space: nowrap; /* always one line */
+  color: transparent;
+  background: linear-gradient(100deg, #fffaf0 10%, #f7e3ae 55%, #fff6df 90%);
+  background-clip: text;
+  filter: drop-shadow(0 2px 10px rgb(0 0 0 / 0.6));
+}
+/* name of the product that is close to the viewer */
+.hero3d-goods {
+  position: absolute;
+  z-index: 3;
+  left: 64%;
+  bottom: 7%;
+}
+.hero3d-goods a {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 7px 7px 20px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 600;
+  background: rgb(6 11 28 / 0.72);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), 0 18px 40px rgb(0 0 0 / 0.45);
+  opacity: 0;
+  transform: translate(-50%, 18px);
+  visibility: hidden;
+  transition: opacity 0.35s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.35s;
+}
+.hero3d-goods a.is-near {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  visibility: visible;
+}
+.hero3d-goods b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #0f1f4b;
+  background: linear-gradient(100deg, #d2a550, #f3dc9f 50%, #d9b866);
+}
+.hero3d-pause {
+  position: absolute;
+  z-index: 3;
+  right: 96px; /* the WhatsApp button stands in the corner */
+  bottom: 30px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: #fff;
+  background: rgb(6 14 36 / 0.55);
+}
+.hero3d-bar {
+  position: absolute;
+  z-index: 3;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  gap: 8px;
+}
+.hero3d-bar a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgb(6 14 36 / 0.55);
+  transition: background 0.2s, color 0.2s;
+}
+.hero3d-bar a:hover {
+  color: #f3dc9f;
+  background: rgb(6 14 36 / 0.85);
+}
+.hero3d-bar em {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font: 600 11px/18px var(--font-inter), sans-serif;
+  text-align: center;
+  color: #0f1f4b;
+  background: linear-gradient(100deg, #d2a550, #f3dc9f 50%, #d9b866);
+}
+
+/* animated mark */
+.kc-logo {
+  overflow: visible;
+  filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.45));
+}
+.kc-k {
+  animation: kc-k 0.6s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+.kc-slope {
+  animation: kc-slope 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.kc-sheen {
+  opacity: 0.85;
+  transform: skewX(-20deg);
+  animation: kc-sheen 0.95s 1.05s ease-in-out both;
+}
+.kc-sheen-loop {
+  animation: kc-sheen-loop 7s 2s ease-in-out infinite;
+}
+@keyframes kc-k {
+  from {
+    opacity: 0;
+    transform: translate(-56px, 88px);
+  }
+}
+@keyframes kc-slope {
+  from {
+    opacity: 0;
+    transform: translate(-74px, -121px);
+  }
+}
+@keyframes kc-sheen {
+  to {
+    transform: translateX(560px) skewX(-20deg);
+  }
+}
+@keyframes kc-sheen-loop {
+  0% {
+    transform: skewX(-20deg);
+  }
+  16%,
+  100% {
+    transform: translateX(560px) skewX(-20deg);
+  }
+}
+
+@media (max-width: 767px), (max-aspect-ratio: 95/100) {
+  .hero3d {
+    min-height: 560px;
+  }
+  .hero3d-bg {
+    background-image: linear-gradient(transparent 55%, rgb(2 5 16 / 0.8)), url("/hero/garden-tall.webp");
+  }
+  .hero3d-copy {
+    top: auto;
+    bottom: 26px;
+    left: 16px;
+    right: auto;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    gap: 14px;
+  }
+  .is-over .hero3d-copy {
+    left: 50%;
+    bottom: 15%;
+    gap: 20px;
+    animation: h3-meet 1.9s ease-in-out;
+  }
+  .is-over .hero3d-copy > p {
+    font-size: 10.6vw;
+    line-height: 1.22;
+    text-align: center;
+  }
+  .is-over .hero3d-copy > p > span {
+    display: block;
+  }
+  /* two lines do not fit where one was, so the words melt away and come back large */
+  .hero3d-copy,
+  .hero3d-copy > * {
+    transition: none;
+  }
+  .hero3d-copy p {
+    font-size: 6.7vw;
+  }
+  .hero3d-goods {
+    left: 50%;
+    bottom: 204px;
+  }
+  .hero3d-goods a {
+    gap: 12px;
+    padding-left: 18px;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    white-space: normal;
+    line-height: 1.25;
+    font-size: 15px;
+  }
+  .hero3d-bar {
+    top: 14px;
+    right: 62px;
+  }
+  .hero3d-bar a {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .hero3d-pause {
+    top: 14px;
+    right: 14px;
+    bottom: auto;
+  }
+}
+/* the bottom bar of the shop is on phones only and already has the catalogue and the cart */
+@media (max-width: 767px) {
+  .hero3d {
+    --hero-top: calc(64px + env(safe-area-inset-bottom));
+  }
+  .hero3d-bar a.is-wide {
+    display: none;
+  }
+}
