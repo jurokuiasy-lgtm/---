@@ -15,7 +15,7 @@ import { GOODS } from "./goods";
 import { loadItem } from "./item3d";
 import { makeVilla } from "./villa";
 
-export type HeroScene = { play: () => void; seek: (s: number) => void; setPaused: (p: boolean) => void; dispose: () => void };
+export type HeroScene = { play: () => void; start: () => void; state: () => string; seek: (s: number) => void; setPaused: (p: boolean) => void; dispose: () => void };
 
 type Layout = { logo: number; last: [x: number, y: number, size: number]; start: [number, number, number]; focus: [number, number, number]; macro: [from: [number, number, number], to: [number, number, number]]; focusSize: [w: number, h: number]; doorSize: number };
 
@@ -77,7 +77,7 @@ const inOut = (t: number) => {
 
 /** Rays that a crystal lamp throws on a ceiling. */
 function raysTexture() {
-  const S = 512;
+  const S = 256;
   const c = document.createElement("canvas");
   c.width = c.height = S;
   const ctx = c.getContext("2d")!;
@@ -91,7 +91,11 @@ function raysTexture() {
       const ray = Math.pow(0.5 + 0.5 * Math.sin(a * 22 + Math.sin(a * 5) * 1.4), 3) * (0.55 + 0.45 * Math.sin(a * 7 + 1));
       const fall = Math.max(0, 1 - r);
       const v = Math.min(1, fall * fall * (0.75 + 1.5 * ray * Math.min(1, r * 2)));
-      px.data.set([255, 150 + 60 * v, 52 + 90 * v, 255 * v], (y * S + x) * 4);
+      const i = (y * S + x) * 4;
+      px.data[i] = 255;
+      px.data[i + 1] = 150 + 60 * v;
+      px.data[i + 2] = 52 + 90 * v;
+      px.data[i + 3] = 255 * v;
     }
   ctx.putImageData(px, 0, 0);
   const t = new THREE.CanvasTexture(c);
@@ -134,12 +138,12 @@ export async function createHero(canvas: HTMLCanvasElement, opts: { font: string
   renderer.toneMappingExposure = 1.05;
 
   const loader = new THREE.TextureLoader();
-  const [villa, ...photos] = await Promise.all([makeVilla(loader, tall), ...SHOW.map((id) => loadItem(id, loader))]);
+  // the film starts with the villa and the first product, the others come while it is running
+  const [villa, first] = await Promise.all([makeVilla(loader, tall), loadItem(SHOW[0], loader)]);
 
   const scene = new THREE.Scene();
   const env = studio(renderer);
   scene.add(villa.mesh);
-  void villa.loadRooms(SHOW.filter((id) => GOODS[id].scene), (t) => renderer.initTexture(t)); // not needed for the start
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 80);
   const key = new THREE.DirectionalLight("#fff7ec", 1.6);
   key.position.set(5, 7, 10);
@@ -160,12 +164,18 @@ export async function createHero(canvas: HTMLCanvasElement, opts: { font: string
   });
 
   /* the products: only the one whose turn it is can be seen */
-  const items = photos.map(({ mesh: obj, light }, i) => {
+  const make = ({ mesh: obj, light }: Awaited<ReturnType<typeof loadItem>>, i: number) => {
     const box = new THREE.Box3().setFromObject(obj).getSize(new THREE.Vector3());
     obj.visible = false;
     scene.add(obj);
     const blade = GOODS[SHOW[i]].blade ? makeBlade(small) : null;
     if (blade) obj.add(blade.group);
+    obj.traverse((o) => {
+      const m = (o as THREE.Mesh).material;
+      if (!(m instanceof THREE.MeshStandardMaterial) || m.metalness === 1) return;
+      m.envMap = env;
+      m.envMapIntensity = 0.2;
+    });
     return {
       blade,
       id: SHOW[i],
@@ -181,7 +191,9 @@ export async function createHero(canvas: HTMLCanvasElement, opts: { font: string
       placeTurn: new THREE.Quaternion(),
       photo: (obj.material as THREE.MeshPhysicalMaterial).map,
     };
-  });
+  };
+  const items = [make(first, 0)];
+  const ready = SHOW.map(() => "wait" as "wait" | "yes" | "no");
 
   /* a ribbon of golden light flies around the product, behind it and in front of it */
   const ribbon = new THREE.Mesh(
@@ -226,6 +238,12 @@ export async function createHero(canvas: HTMLCanvasElement, opts: { font: string
   });
 
   let raf = 0;
+  let still = opts.reduced;
+  let gone = false;
+  let sharp = 1; // less than 1 on devices that cannot draw the full size in time
+  let pace = 16; // usual time between two frames
+  let counted = 0;
+  let late = 0; // how many of them came too late
   let paused = false;
   let started: number | null = null;
   let time = 0;
@@ -247,7 +265,7 @@ export async function createHero(canvas: HTMLCanvasElement, opts: { font: string
   const turning = new THREE.Quaternion();
 
   /** Where one product is at a moment of its show. */
-  const pose = (it: (typeof items)[number], obj: THREE.Object3D, t: number) => {
+  const pose = (it: ReturnType<typeof make>, obj: THREE.Object3D, t: number) => {
     const fly = clamp01(t / HIT);
     const near = clamp01((t - HIT) / 2.6);
     const pull = inOut((t - BACK) / (LAND - BACK));
@@ -284,7 +302,7 @@ export async function createHero(canvas: HTMLCanvasElement, opts: { font: string
     return out.multiplyScalar((z - camera.position.z) / out.z).add(camera.position);
   };
   /** Finds the place of a product in the room and moves the light. */
-  const work = (it: (typeof items)[number], t: number) => {
+  const work = (it: ReturnType<typeof make>, t: number) => {
     const spot = tall ? it.act.tall : it.act.wide;
     const [W, H] = tall ? [864, 1536] : [1536, 864];
     const e = smooth(WORK[0], WORK[1], t);
@@ -444,7 +462,7 @@ export async function createHero(canvas: HTMLCanvasElement, opts: { font: string
       opts.onFocus(name);
     }
 
-    if (!told && s > LEAVE + 0.9 && (opts.reduced || started !== null)) {
+    if (!told && s > LEAVE + 0.9 && (still || started !== null)) {
       told = true;
       opts.onTold(); // now the words may appear
     }
@@ -461,14 +479,32 @@ export async function createHero(canvas: HTMLCanvasElement, opts: { font: string
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop);
     if (now - last < 10 && now >= last) return; // 120 and 144 Hz screens get every second frame: the eye sees no difference, the graphics chip rests
-    time += Math.min(0.05, Math.max(0, (now - last) / 1000)); // a frame may be stamped before `last`
+    const took = Math.min(250, Math.max(0, now - last)); // a frame may be stamped before `last`
     last = now;
+    pace += (took - pace) * 0.08;
+    // a single late frame must not make the picture jump, a slow device must not turn the film into slow motion
+    time += Math.min(pace > 40 ? 250 : 50, took) / 1000;
+    if (took > 40) late++;
+    if (++counted === 30) {
+      // most of the frames, not a few stops while something loads
+      if (late > 20 && sharp > 0.35) {
+        sharp *= 0.72;
+        resize();
+      }
+      counted = late = 0;
+    }
+    if (started !== null) {
+      // the next product is still on its way: the open door waits for it; one that cannot come is left out
+      const i = Math.floor((time - started - SHOW_FROM) / SHOW_STEP);
+      if (i >= 0 && ready[i] === "wait") started = time - SHOW_FROM - i * SHOW_STEP;
+      if (ready[i] === "no") started -= SHOW_STEP;
+    }
     frame(started === null ? 0 : time - started);
   };
   let onScreen = true;
   const sync = () => {
     cancelAnimationFrame(raf);
-    if (opts.reduced || paused || !onScreen || document.hidden) return;
+    if (still || paused || !onScreen || document.hidden) return;
     last = performance.now();
     raf = requestAnimationFrame(loop);
   };
@@ -476,7 +512,7 @@ export async function createHero(canvas: HTMLCanvasElement, opts: { font: string
   const resize = () => {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
-    const px = Math.min(window.devicePixelRatio, small ? 2 : 1.75);
+    const px = Math.min(window.devicePixelRatio, small ? 2 : 1.75) * sharp;
     renderer.setPixelRatio(px);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
@@ -487,7 +523,7 @@ export async function createHero(canvas: HTMLCanvasElement, opts: { font: string
     halfW = (visH * camera.aspect) / 2;
     corner.set(-halfW + halfW * (tall ? 0.09 : 0.1) + 2 * L.logo, visH / 2 - (tall ? 0.32 : 0.5) - L.logo);
     villa.resize(camera.aspect);
-    if (opts.reduced || paused) frame(opts.reduced ? REST : started === null ? 0 : time - started);
+    if (still || paused) frame(still ? REST : started === null ? 0 : time - started);
   };
   const move = (e: PointerEvent) => {
     mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
@@ -503,16 +539,43 @@ export async function createHero(canvas: HTMLCanvasElement, opts: { font: string
   window.addEventListener("pointermove", move, { passive: true });
   document.addEventListener("visibilitychange", sync);
   resize();
-  await renderer.compileAsync(scene, camera);
-  // every product is drawn once, so that its texture is ready before the show starts
-  if (!opts.reduced) SHOW.forEach((_, i) => frame(SHOW_FROM + (i + 0.5) * SHOW_STEP));
-  frame(opts.reduced ? REST : 0);
+  const enough = () => new Promise((r) => setTimeout(r, 4000)); // some phones never report that a shader is ready
+  await Promise.race([renderer.compileAsync(scene, camera), enough()]);
+  // the product is drawn once, so that its texture is ready before the show starts
+  if (!still) frame(SHOW_FROM + 0.5 * SHOW_STEP);
+  frame(still ? REST : 0);
   sync();
+  void (async () => {
+    for (let i = 0; i < SHOW.length && !gone; i++) {
+      const room = villa.loadRoom(SHOW[i], (t) => gone || renderer.initTexture(t));
+      try {
+        if (i) {
+          const it = make(await loadItem(SHOW[i], loader), i);
+          if (gone) return;
+          if (it.photo) renderer.initTexture(it.photo);
+          await Promise.race([renderer.compileAsync(it.obj, camera, scene), enough()]);
+          items.push(it);
+        }
+        await room;
+        ready[i] = "yes";
+      } catch (e) {
+        console.error("no product", SHOW[i], e);
+        ready[i] = "no";
+      }
+    }
+  })();
 
   return {
     play: () => {
       started = time;
     },
+    // someone who asked for less motion wants to see the film after all
+    start: () => {
+      still = false;
+      started = time;
+      sync();
+    },
+    state: () => `${Math.round(1000 / pace)} fps, x${renderer.getPixelRatio().toFixed(2)}, ${started === null ? "-" : (time - started).toFixed(1)} s, ${ready.join(" ")}`,
     // shows one moment of the film and stops there, for checks
     seek: (s) => {
       paused = true;
@@ -531,6 +594,7 @@ export async function createHero(canvas: HTMLCanvasElement, opts: { font: string
       sync();
     },
     dispose: () => {
+      gone = true;
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();

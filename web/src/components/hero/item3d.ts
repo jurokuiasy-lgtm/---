@@ -1,5 +1,6 @@
 /** A real product as a solid object: its cut-out photo is laid over a surface built from a thickness map. */
 import * as THREE from "three";
+import { again } from "./draw";
 import { GOODS } from "./goods";
 
 const UNIT = 1 / 300; // photo pixels to scene units
@@ -8,9 +9,7 @@ const UNIT = 1 / 300; // photo pixels to scene units
 export type Light = { glow: { value: number }; gleam: { value: number }; dark: { value: number }; lit: { value: number } };
 
 async function readDepth(id: string) {
-  const img = new Image();
-  img.src = `/hero/depth-${id}.png`;
-  await img.decode();
+  const img = await again(() => new THREE.ImageLoader().loadAsync(`/hero/depth-${id}.png`));
   const c = document.createElement("canvas");
   c.width = img.naturalWidth;
   c.height = img.naturalHeight;
@@ -20,7 +19,7 @@ async function readDepth(id: string) {
 }
 
 export async function loadItem(id: string, loader: THREE.TextureLoader): Promise<{ mesh: THREE.Mesh; light: Light }> {
-  const [photo, d] = await Promise.all([loader.loadAsync(`/hero/item-${id}.webp`), readDepth(id)]);
+  const [photo, d] = await Promise.all([again(() => loader.loadAsync(`/hero/item-${id}.webp`)), readDepth(id)]);
   photo.colorSpace = THREE.SRGBColorSpace;
   photo.anisotropy = 8;
   const g = GOODS[id];

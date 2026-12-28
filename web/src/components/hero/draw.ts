@@ -19,3 +19,15 @@ export function seeded(seed: number) {
     return s / 2147483647;
   };
 }
+
+/** Mobile networks lose a file now and then: asks for it up to three times. */
+export async function again<T>(load: () => Promise<T>): Promise<T> {
+  for (let i = 0; ; i++) {
+    try {
+      return await load();
+    } catch (e) {
+      if (i === 2) throw e;
+      await new Promise((r) => setTimeout(r, 600 * (i + 1)));
+    }
+  }
+}

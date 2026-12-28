@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { productCount, type Category } from "@/lib/mock/catalog";
 import { GOODS, plural } from "@/lib/plural";
 import { ProductArt } from "@/components/product/ProductArt";
+import { NearPhoto } from "@/components/ui/NearPhoto";
 
 export function CategoryTile({ category: c, base }: { category: Category; base: string }) {
   const count = productCount(c.slug);
@@ -13,12 +13,10 @@ export function CategoryTile({ category: c, base }: { category: Category; base: 
         {count} {plural(count, GOODS)}
       </span>
       {c.image ? (
-        <Image
+        <NearPhoto
           src={c.image.replace("/products/", "/products/small/")}
-          alt=""
           width={640}
           height={853}
-          unoptimized
           className="absolute right-3 -bottom-6 w-[38%] rounded-xl shadow-card transition duration-500 group-hover:-translate-y-2 md:-bottom-10 md:w-[44%]"
         />
       ) : (

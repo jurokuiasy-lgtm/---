@@ -20,7 +20,7 @@ export function HeroBar() {
   return (
     <nav className="hero3d-bar" aria-label="Быстрые ссылки">
       {items.map((i) => (
-        <Link key={i.to} href={href(i.to)} aria-label={i.label} title={i.label} className={i.wide ? "is-wide" : ""}>
+        <Link key={i.to} prefetch={false} href={href(i.to)} aria-label={i.label} title={i.label} className={i.wide ? "is-wide" : ""}>
           <Icon name={i.icon} size={20} />
           {i.count ? <em>{i.count}</em> : null}
         </Link>

@@ -63,6 +63,11 @@ export default async function HomePage({ params }: { params: Promise<{ country: 
 
   return (
     <>
+      {/* the villa and the first product start to load together with the page */}
+      <link rel="preload" as="image" href="/hero/garden-tall.webp" crossOrigin="anonymous" media="(max-width: 767px), (max-aspect-ratio: 95/100)" />
+      <link rel="preload" as="image" href="/hero/garden-wide.webp" crossOrigin="anonymous" media="(min-width: 768px) and (min-aspect-ratio: 95/100)" />
+      <link rel="preload" as="image" href="/hero/item-0001.webp" crossOrigin="anonymous" />
+      <link rel="preload" as="image" href="/hero/depth-0001.png" crossOrigin="anonymous" />
       <Hero3D base={base} goods={SHOWN.map(([id, name]) => ({ id, name, href: `${base}/product/${id}` }))} />
       <Header onHome />
 

@@ -1,10 +1,11 @@
 /** The villa with a garden under the mountains: the sun rises over it, mist drifts in the valley, the front door opens and lets the goods out. */
 import * as THREE from "three";
+import { again } from "./draw";
 
-export type Villa = { mesh: THREE.Mesh; set: (time: number, dark: number, lights: number, dim: number, mx: number, my: number, zoom: number, open: number, wave: number) => void; fx: (x: number, y: number, studio: number, shock: number, beam: number) => void; room: (id: string, amount: number) => void; calm: (last: number) => void; light: (from: [number, number], way: "around" | "right" | "down", front: number) => void; spot: (x: number, y: number, out: THREE.Vector3) => THREE.Vector3; loadRooms: (ids: string[], ready: (t: THREE.Texture) => void) => void; door: (out: THREE.Vector3) => THREE.Vector3; resize: (aspect: number) => void };
+export type Villa = { mesh: THREE.Mesh; set: (time: number, dark: number, lights: number, dim: number, mx: number, my: number, zoom: number, open: number, wave: number) => void; fx: (x: number, y: number, studio: number, shock: number, beam: number) => void; room: (id: string, amount: number) => void; calm: (last: number) => void; light: (from: [number, number], way: "around" | "right" | "down", front: number) => void; spot: (x: number, y: number, out: THREE.Vector3) => THREE.Vector3; loadRoom: (id: string, ready: (t: THREE.Texture) => void) => Promise<void>; door: (out: THREE.Vector3) => THREE.Vector3; resize: (aspect: number) => void };
 
 export async function makeVilla(loader: THREE.TextureLoader, tall: boolean): Promise<Villa> {
-  const map = await loader.loadAsync(`/hero/garden-${tall ? "tall" : "wide"}.webp`);
+  const map = await again(() => loader.loadAsync(`/hero/garden-${tall ? "tall" : "wide"}.webp`));
   const ratio = tall ? 9 / 16 : 16 / 9;
   // left, top, right and bottom of the front door as parts of the picture
   const door = tall ? new THREE.Vector4(0.456, 0.4199, 0.5451, 0.5059) : new THREE.Vector4(0.7923, 0.3657, 0.8665, 0.5694);
@@ -177,15 +178,13 @@ export async function makeVilla(loader: THREE.TextureLoader, tall: boolean): Pro
       const at = (q: number, mouse: number, fit: number) => ((q - 0.5 + mouse * 0.006) * (1.1 - 0.05 * u.uRoom.value) * 2) / fit;
       return out.set(at(x, u.uMouse.value.x, u.uFit.value.x), at(1 - y, u.uMouse.value.y, u.uFit.value.y), 0.5);
     },
-    loadRooms: async (ids, ready) => {
-      for (const id of ids) {
-        try {
-          const t = await loader.loadAsync(`/hero/scene-${id}-${tall ? "tall" : "wide"}.webp`);
-          ready(t);
-          rooms[id] = t;
-        } catch {
-          // without the picture the background simply stays dark
-        }
+    loadRoom: async (id, ready) => {
+      try {
+        const t = await again(() => loader.loadAsync(`/hero/scene-${id}-${tall ? "tall" : "wide"}.webp`));
+        ready(t);
+        rooms[id] = t;
+      } catch {
+        // without the picture the background simply stays dark
       }
     },
     // middle of the doorway on the screen, from -1 to 1

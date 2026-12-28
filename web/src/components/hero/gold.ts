@@ -76,7 +76,13 @@ function drawName(c: CanvasRenderingContext2D) {
   const O = () => {
     c.lineWidth = T;
     c.beginPath();
-    c.roundRect(11.5, 11.5, 54, 77, 23);
+    // the same as roundRect, which older phones do not know
+    c.moveTo(38.5, 11.5);
+    c.arcTo(65.5, 11.5, 65.5, 88.5, 23);
+    c.arcTo(65.5, 88.5, 11.5, 88.5, 23);
+    c.arcTo(11.5, 88.5, 11.5, 11.5, 23);
+    c.arcTo(11.5, 11.5, 65.5, 11.5, 23);
+    c.closePath();
     c.stroke();
     line(16, 12, 50, 65, 50);
   };

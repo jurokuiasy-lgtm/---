@@ -12,10 +12,13 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(90deg, rgb(2 5 16 / 0.7), transparent 60%), url("/hero/garden-wide.webp") center / cover;
-  opacity: 0;
+  display: none; /* not downloaded in vain */
 }
-.is-live .hero3d-bg {
-  opacity: 1;
+.is-flat .hero3d-bg {
+  display: block;
+}
+.is-flat .hero3d-canvas {
+  display: none;
 }
 .hero3d-canvas {
   position: absolute;
@@ -196,6 +199,40 @@
   border-radius: 12px;
   color: #fff;
   background: rgb(6 14 36 / 0.55);
+}
+.hero3d-pause[hidden] {
+  display: none;
+}
+.hero3d-play {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 26px 16px 20px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f1f4b;
+  background: linear-gradient(100deg, #d2a550, #f3dc9f 50%, #d9b866);
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.5);
+}
+.hero3d-report {
+  position: absolute;
+  z-index: 4;
+  top: 130px;
+  left: 12px;
+  right: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  background: rgb(0 0 0 / 0.75);
 }
 .hero3d-bar {
   position: absolute;
