@@ -93,8 +93,9 @@ export const CATEGORIES: Category[] = [
   { slug: "ruletki", title: "Рулетки", art: "screw", image: "/products/0018.webp", parent: "instrument" },
   { slug: "shpateli", title: "Шпатели и кельмы", art: "screw", image: "/products/0041.webp", parent: "instrument" },
   { slug: "ugolniki", title: "Угольники", art: "screw", image: "/products/0075.webp", parent: "instrument" },
-  { slug: "santehnika", title: "Сантехника", art: "screw", image: "/products/0108.webp", children: ["dushevye-leyki"] },
+  { slug: "santehnika", title: "Сантехника", art: "screw", image: "/products/0108.webp", children: ["dushevye-leyki", "fitingi"] },
   { slug: "dushevye-leyki", title: "Душевые лейки", art: "screw", image: "/products/0108.webp", parent: "santehnika" },
+  { slug: "fitingi", title: "Фитинги PP-R", art: "screw", image: "/products/0222.webp", parent: "santehnika" },
   { slug: "elektrika", title: "Электрика", art: "screw", image: "/products/0058.webp", children: ["svetilniki", "domashnyaya-elektrika", "silovye-rozetki"] },
   { slug: "svetilniki", title: "Светильники и лампы", art: "screw", image: "/products/0258.webp", parent: "elektrika" },
   { slug: "silovye-rozetki", title: "Силовые розетки и вилки", art: "screw", image: "/products/0058.webp", parent: "elektrika" },
@@ -130,7 +131,10 @@ export const MEGA_MENU: Record<string, { title: string; slug?: string; links: st
     { title: "Шпатели и кельмы", slug: "shpateli", links: ["Шпатели", "Кельмы и мастерки", "Гладилки", "Тёрки", "Ковши"] },
     { title: "Угольники", slug: "ugolniki", links: ["С уровнем", "Слесарно-столярные", "Магнитные для сварки"] },
   ],
-  santehnika: [{ title: "Душевые лейки", slug: "dushevye-leyki", links: ["Ручные", "Верхний душ"] }],
+  santehnika: [
+    { title: "Душевые лейки", slug: "dushevye-leyki", links: ["Ручные", "Верхний душ", "Гигиенический душ"] },
+    { title: "Фитинги PP-R", slug: "fitingi", links: ["Тройники", "Угольники", "Муфты", "Краны и вентили", "Планки под смеситель"] },
+  ],
   elektrika: [
     { title: "Светильники и лампы", slug: "svetilniki", links: ["Точечные", "LED-панели", "LED-лампы", "Накладные и линейные"] },
     { title: "Силовые розетки и вилки", slug: "silovye-rozetki", links: ["Розетки 16, 32 и 63 А", "Вилки 32 и 63 А"] },

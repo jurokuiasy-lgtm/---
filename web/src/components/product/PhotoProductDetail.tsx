@@ -83,6 +83,8 @@ export function PhotoProductDetail({ product }: { product: Product }) {
           </a>
         </div>
 
+        {product.description && <p className="text-base leading-7">{product.description}</p>}
+
         <section>
           <h2 className="h3 mb-3">Характеристики</h2>
           <dl>

@@ -37,7 +37,7 @@ const STEPS: [string, string, IconName][] = [
   ["Монтаж", "Бригада, гарантия 5 лет", "shield"],
 ];
 
-const HOME_CATEGORIES = ["otvertki", "ruletki", "shpateli", "ugolniki", "svetilniki", "domashnyaya-elektrika", "silovye-rozetki", "dushevye-leyki", "krepezh", "izolyaciya", "vodostoki", "metallocherepica"];
+const HOME_CATEGORIES = ["otvertki", "ruletki", "shpateli", "ugolniki", "svetilniki", "domashnyaya-elektrika", "silovye-rozetki", "dushevye-leyki", "fitingi", "krepezh", "izolyaciya", "metallocherepica"];
 
 /** Goods of the first screen: the scene in components/hero knows how each of them works. */
 const SHOWN = [
