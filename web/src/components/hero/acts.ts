@@ -9,6 +9,7 @@ type Spot = {
   to?: Point; // the end of its stroke
   size: number; // of its longer side
   blade?: number; // how much of the tape measure comes out
+  roll?: number; // follows the perspective of the picture
 };
 export type Act = {
   hold: Point; // the part of the product that touches the place, from -0.5 to 0.5, y up
@@ -25,8 +26,8 @@ export const ACTS: Record<string, Act> = {
   "0001": { hold: [0, 0.49], turn: [0.12, 0.1, 0.62], spin: 3, light: "around", wide: { at: [823, 236], size: 430 }, tall: { at: [428, 440], size: 500 } },
   // the lamp goes into the ceiling and is switched on
   "0254": { hold: [0, 0], turn: [1.22, 0, 0], light: "around", wide: { at: [900, 108], size: 180 }, tall: { at: [500, 322], size: 215 } },
-  // the tape measures the place of the cot
-  "0038": { hold: [0.449, -0.443], turn: [0, 0, 0], light: "right", wide: { at: [345, 560], size: 175, blade: 0.72 }, tall: { at: [232, 1035], size: 145, blade: 0.72 } },
+  // the tape measures the front of the cot: from the outer edge of the left post (477) to that of the right one (940)
+  "0038": { hold: [0.449, -0.443], turn: [0, 0, 0], light: "right", wide: { at: [477, 546], size: 160, blade: 0.612, roll: 0.06 }, tall: { at: [232, 1035], size: 145, blade: 0.72 } },
   // one stroke over the wall
   "0051": { hold: [0, 0], turn: [0.1, -0.12, 0.05], light: "right", wide: { at: [270, 385], to: [850, 270], size: 400 }, tall: { at: [190, 600], to: [560, 570], size: 380 } },
   // the fold of the blade sits on the edge, one wing on each wall, the handle leads the stroke down

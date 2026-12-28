@@ -310,13 +310,16 @@ export async function createHero(canvas: HTMLCanvasElement, opts: { font: string
     const x = spot.at[0] + (to[0] - spot.at[0]) * e;
     const y = spot.at[1] + (to[1] - spot.at[1]) * e;
     under(villa.spot(x / W, y / H, it.place), PLACE_Z);
-    under(villa.spot((x + 100) / W, y / H, tmp), PLACE_Z);
-    it.placeScale = ((tmp.x - it.place.x) * spot.size) / 100 / Math.max(it.width, it.height);
+    // it stands parallel to the screen like the picture, so its far end stays in place when the mouse moves the camera
+    camera.getWorldDirection(way);
+    villa.spot((x + 100) / W, y / H, tmp).unproject(camera).sub(camera.position);
+    tmp.multiplyScalar(at.subVectors(it.place, camera.position).dot(way) / tmp.dot(way)).add(camera.position);
+    it.placeScale = (tmp.distanceTo(it.place) * spot.size) / 100 / Math.max(it.width, it.height);
     const [pitch, yaw, roll] = it.act.turn;
     // presses on for a moment when it touches the place
     const press = Math.exp(-(((t - PLACE[1] - 0.08) / 0.12) ** 2));
     it.placeScale *= 1 - 0.05 * press;
-    it.placeTurn.setFromEuler(eul.set(pitch + (it.act.tilt ?? 0) * e, yaw, roll, "XYZ"));
+    it.placeTurn.setFromEuler(eul.set(pitch + (it.act.tilt ?? 0) * e, yaw, roll + (spot.roll ?? 0), "XYZ")).premultiply(camera.quaternion);
     tmp.set(it.act.hold[0] * it.width, it.act.hold[1] * it.height, 0).applyQuaternion(it.placeTurn).multiplyScalar(it.placeScale);
     it.place.sub(tmp);
     if (it.act.spin) it.placeTurn.multiply(turning.setFromAxisAngle(UP, TURN * it.act.spin * smooth(PLACE[1] - 0.1, WORK[1] - 0.2, t)));
