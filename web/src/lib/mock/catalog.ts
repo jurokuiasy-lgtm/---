@@ -237,7 +237,7 @@ export const RAL_COLORS: { code: string; hex: string; name: string }[] = [
   { code: "1015", hex: "#E6D2B5", name: "слоновая кость" },
 ];
 
-export const BRANDS = ["TOTAL", "KEMASI", "KAIDA", "Ракета", "Wynn's", "XITELI", "ЭЛИТА", "TOYO SEIKO", "matrix", "SCRAPER"];
+export const BRANDS = ["TOTAL", "KEMASI", "KAIDA", "Ракета", "Wynn's", "XITELI", "ЭЛИТА", "TOYO SEIKO", "Matrix", "SCRAPER", "ROSTURPLAST", "VALFEX", "Lumin'arte", "DIONIS"];
 
 export function getCategory(slug: string) {
   return CATEGORIES.find((c) => c.slug === slug) ?? null;

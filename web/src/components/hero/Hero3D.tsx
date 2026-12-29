@@ -1,6 +1,6 @@
 "use client";
 
-import { Playfair_Display } from "next/font/google";
+import { phrase } from "@/lib/fonts";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
@@ -11,7 +11,6 @@ import { SLOGAN } from "./brand";
 import type { HeroScene } from "./stage";
 import "./hero.css";
 
-const phrase = Playfair_Display({ subsets: ["latin", "cyrillic"], weight: "600", display: "swap", preload: false });
 
 const LOGO_TIME = 1900; // the drawn mark builds up, then the gold one takes over
 

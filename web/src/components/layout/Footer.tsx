@@ -52,7 +52,7 @@ export function Footer({ base }: { base: string }) {
         ))}
       </div>
       <div className="container-page mt-12 flex flex-col gap-2 border-t border-white/10 py-6 text-xs text-on-dark-muted md:flex-row md:items-center">
-        <span className="flex-1">© 2026 Көркөм Чатыр · 7 стран</span>
+        <span className="flex-1">© 2026 Көркөм Чатыр</span>
         <span className="flex items-center gap-1.5">
           <Icon name="whatsapp" size={14} /> Заказ и оплата — через WhatsApp, чек присылайте в чат
         </span>
