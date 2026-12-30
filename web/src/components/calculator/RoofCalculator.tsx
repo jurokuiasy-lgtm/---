@@ -21,7 +21,6 @@ const ROOFS: { id: RoofType; title: string; path: string; slopes: number; factor
 
 const EXTRAS = [
   { id: "dobor", label: "Доборные элементы" },
-  { id: "screws", label: "Саморезы" },
   { id: "membrane", label: "Гидроизоляция" },
   { id: "gutter", label: "Водосточная система" },
 ] as const;
@@ -54,7 +53,7 @@ export function RoofCalculator() {
   const [b, setB] = useState("6,2");
   const [angle, setAngle] = useState("35");
   const [material, setMaterial] = useState("monterrey-05-ral3005");
-  const [extras, setExtras] = useState<string[]>(["dobor", "screws", "membrane", "gutter"]);
+  const [extras, setExtras] = useState<string[]>(["dobor", "membrane", "gutter"]);
 
   const r = ROOFS.find((x) => x.id === roof)!;
   const calc = useMemo(() => {
@@ -64,7 +63,6 @@ export function RoofCalculator() {
     if (area > 0) {
       lines.push({ slug: mat.slug, title: mat.title.split(",")[0], qty: Math.ceil(area * WASTE), unit: mat.unit });
       if (extras.includes("dobor")) lines.push({ slug: "konek-r110-ral3005", title: "Конёк круглый R110", qty: Math.max(1, Math.ceil((num(a) * (r.slopes > 1 ? 1 : 0.5)) / 2)), unit: "шт" });
-      if (extras.includes("screws")) lines.push({ slug: "samorez-48x35-ral3005", title: "Саморезы 4,8×35, 250 шт", qty: Math.ceil((area * 8) / 250), unit: "уп" });
       if (extras.includes("membrane")) lines.push({ slug: "izospan-am", title: "Гидроветрозащита Изоспан AM", qty: Math.ceil((area * 1.15) / 70), unit: "рулон" });
       if (extras.includes("gutter")) lines.push({ slug: "vodostok-125-90-ral8017", title: "Водосточная система 125/90", qty: Math.ceil(num(a) * Math.min(r.slopes, 2) + 4), unit: "пог. м" });
     }

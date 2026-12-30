@@ -127,7 +127,6 @@ export const MEGA_MENU: Record<string, { title: string; slug?: string; links: st
   ],
   krepezh: [
     { title: "Скобы для степлера", links: ["6 мм", "8 мм", "10 мм"] },
-    { title: "Саморезы", links: ["Кровельные", "По металлу", "По дереву"] },
     { title: "Анкеры и дюбели", links: ["Анкерные болты", "Дюбель-гвозди"] },
   ],
   instrument: [
@@ -211,13 +210,6 @@ const ROOFING: Product[] = [
     description: "Круглый коньковый элемент закрывает верхний стык скатов.",
   },
   {
-    slug: "samorez-48x35-ral3005", sku: "330-021", title: "Саморез кровельный 4,8×35 RAL 3005, 250 шт",
-    category: "krepezh", brand: "Daxmer", priceUsd: kgs(1090), unit: "уп",
-    rating: 4.9, reviews: 302, art: "screw", artColor: "#B8C0CC",
-    stock: BISHKEK_STOCK, specs: [["Размер", "4,8 × 35 мм"], ["Шайба", "ЭПДМ"], ["В упаковке", "250 шт"]],
-    description: "Кровельные саморезы с уплотнительной шайбой в цвет кровли.",
-  },
-  {
     slug: "izospan-am", sku: "402-007", title: "Гидроветрозащита «Изоспан AM», рулон 70 м²",
     category: "izolyaciya", brand: "Изоспан", priceUsd: kgs(2450), unit: "рулон",
     rating: 4.6, reviews: 54, art: "roll", artColor: "#C9A250",
@@ -274,6 +266,6 @@ export function relatedProducts(product: Product, limit = 4): Product[] {
     const other = PRODUCTS.filter((p) => p.image && p.category !== product.category);
     return [...near.filter((p) => p.kind === product.kind), ...near.filter((p) => p.kind !== product.kind), ...other].slice(0, limit);
   }
-  const wanted = ["samorez-48x35-ral3005", "konek-r110-ral3005", "izospan-am", "vodostok-125-90-ral8017"];
+  const wanted = ["konek-r110-ral3005", "izospan-am", "vodostok-125-90-ral8017"];
   return wanted.filter((s) => s !== product.slug).map((s) => getProduct(s)!).slice(0, limit);
 }

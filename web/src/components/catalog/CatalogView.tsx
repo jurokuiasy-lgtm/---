@@ -194,7 +194,7 @@ export function CatalogView({ products }: { products: Product[] }) {
         </span>
         <span className="flex-1">
           <span className="block font-medium">Не знаете, сколько листов нужно?</span>
-          <span className="block text-xs text-muted">Калькулятор посчитает листы, доборные элементы и саморезы под размеры вашей крыши</span>
+          <span className="block text-xs text-muted">Калькулятор посчитает листы и доборные элементы под размеры вашей крыши</span>
         </span>
         <span className="hidden items-center gap-1.5 font-semibold text-primary md:flex">
           Рассчитать кровлю <Icon name="chevronRight" size={18} strokeWidth={2} />

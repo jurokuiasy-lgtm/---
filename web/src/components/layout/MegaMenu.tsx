@@ -67,7 +67,7 @@ export function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
               <Icon name="calc" strokeWidth={2} />
             </span>
             <span className="h4">Посчитать кровлю</span>
-            <span className="mt-1.5 mb-3.5 text-[13px] leading-5 text-on-dark-muted">Листы, доборы и крепёж под размеры вашей крыши</span>
+            <span className="mt-1.5 mb-3.5 text-[13px] leading-5 text-on-dark-muted">Листы и доборы под размеры вашей крыши</span>
             <span className="mt-auto font-medium text-gold-light">Открыть калькулятор →</span>
           </Link>
           {activeCat && (

@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { getProduct } from "@/lib/mock/catalog";
 
 /** `option` is the chosen colour, tip… The same product with another option is another line. */
 export type CartLine = { slug: string; qty: number; option?: string };
@@ -33,7 +34,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     let initial: CartLine[] = [];
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) initial = JSON.parse(raw) as CartLine[];
+      // goods taken off the site leave old carts too
+      if (raw) initial = (JSON.parse(raw) as CartLine[]).filter((l) => getProduct(l.slug));
     } catch {
       /* storage unavailable — start with an empty cart */
     }
