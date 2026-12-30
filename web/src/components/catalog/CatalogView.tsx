@@ -169,7 +169,8 @@ export function CatalogView({ products }: { products: Product[] }) {
     if (sort === "cheap") sorted.sort((a, b) => (a.priceUsd ?? Infinity) - (b.priceUsd ?? Infinity) || 0);
     if (sort === "expensive") sorted.sort((a, b) => (b.priceUsd ?? -1) - (a.priceUsd ?? -1));
     if (sort === "rating") sorted.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
-    if (sort === "popular") sorted.sort((a, b) => (b.reviews ?? 0) - (a.reviews ?? 0));
+    // goods with real photos go before the drawn mock ones
+    if (sort === "popular") sorted.sort((a, b) => Number(!!b.image) - Number(!!a.image) || (b.reviews ?? 0) - (a.reviews ?? 0));
     return sorted;
   }, [products, f, sort, local]);
 

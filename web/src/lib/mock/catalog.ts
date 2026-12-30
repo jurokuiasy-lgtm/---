@@ -87,12 +87,16 @@ export const CATEGORIES: Category[] = [
   { slug: "dobornye", title: "Доборные элементы", art: "prof", artColor: "#7A2630", parent: "krovlya" },
   { slug: "vodostoki", title: "Водостоки", art: "gutter" },
   { slug: "izolyaciya", title: "Утеплители и изоляция", art: "roll" },
-  { slug: "krepezh", title: "Крепёж", art: "screw" },
-  { slug: "instrument", title: "Инструмент", art: "screw", image: "/products/0001.webp", children: ["otvertki", "ruletki", "shpateli", "ugolniki"] },
+  { slug: "krepezh", title: "Крепёж", art: "screw", image: "/products/0156.webp" },
+  { slug: "instrument", title: "Инструмент", art: "screw", image: "/products/0001.webp", children: ["otvertki", "ruletki", "shpateli", "ugolniki", "diski", "shchetki", "bity", "koronki"] },
   { slug: "otvertki", title: "Отвёртки", art: "screw", image: "/products/0001.webp", parent: "instrument" },
   { slug: "ruletki", title: "Рулетки", art: "screw", image: "/products/0018.webp", parent: "instrument" },
   { slug: "shpateli", title: "Шпатели и кельмы", art: "screw", image: "/products/0041.webp", parent: "instrument" },
   { slug: "ugolniki", title: "Угольники", art: "screw", image: "/products/0075.webp", parent: "instrument" },
+  { slug: "diski", title: "Диски и круги", art: "screw", image: "/products/0129.webp", parent: "instrument" },
+  { slug: "shchetki", title: "Щётки по металлу", art: "screw", image: "/products/0066.webp", parent: "instrument" },
+  { slug: "bity", title: "Биты и фрезы", art: "screw", image: "/products/0079.webp", parent: "instrument" },
+  { slug: "koronki", title: "Коронки", art: "screw", image: "/products/0140.webp", parent: "instrument" },
   { slug: "santehnika", title: "Сантехника", art: "screw", image: "/products/0108.webp", children: ["dushevye-leyki", "fitingi"] },
   { slug: "dushevye-leyki", title: "Душевые лейки", art: "screw", image: "/products/0108.webp", parent: "santehnika" },
   { slug: "fitingi", title: "Фитинги PP-R", art: "screw", image: "/products/0222.webp", parent: "santehnika" },
@@ -122,6 +126,7 @@ export const MEGA_MENU: Record<string, { title: string; slug?: string; links: st
     { title: "Плёнки", links: ["Гидроветрозащита", "Пароизоляция", "Ленты и скотчи"] },
   ],
   krepezh: [
+    { title: "Скобы для степлера", links: ["6 мм", "8 мм", "10 мм"] },
     { title: "Саморезы", links: ["Кровельные", "По металлу", "По дереву"] },
     { title: "Анкеры и дюбели", links: ["Анкерные болты", "Дюбель-гвозди"] },
   ],
@@ -130,6 +135,10 @@ export const MEGA_MENU: Record<string, { title: string; slug?: string; links: st
     { title: "Рулетки", slug: "ruletki", links: ["Строительные 3–10 м", "Геодезические 30–100 м"] },
     { title: "Шпатели и кельмы", slug: "shpateli", links: ["Шпатели", "Кельмы и мастерки", "Гладилки", "Тёрки", "Ковши"] },
     { title: "Угольники", slug: "ugolniki", links: ["С уровнем", "Слесарно-столярные", "Магнитные для сварки"] },
+    { title: "Диски и круги", slug: "diski", links: ["Алмазные", "Пильные по дереву", "Отрезные по металлу", "Обдирочные"] },
+    { title: "Щётки по металлу", slug: "shchetki", links: ["Ручные", "Для болгарки", "Для дрели"] },
+    { title: "Биты и фрезы", slug: "bity", links: ["Биты PH2", "Фрезы по дереву"] },
+    { title: "Коронки", slug: "koronki", links: ["По металлу HSS", "Твердосплавные"] },
   ],
   santehnika: [
     { title: "Душевые лейки", slug: "dushevye-leyki", links: ["Ручные", "Верхний душ", "Гигиенический душ"] },
@@ -237,7 +246,7 @@ export const RAL_COLORS: { code: string; hex: string; name: string }[] = [
   { code: "1015", hex: "#E6D2B5", name: "слоновая кость" },
 ];
 
-export const BRANDS = ["TOTAL", "KEMASI", "KAIDA", "Ракета", "Wynn's", "XITELI", "ЭЛИТА", "TOYO SEIKO", "Matrix", "SCRAPER", "ROSTURPLAST", "VALFEX", "Lumin'arte", "DIONIS"];
+export const BRANDS = ["TOTAL", "BOSCH", "LIT", "KEMASI", "KAIDA", "Ракета", "Wynn's", "XITELI", "ЭЛИТА", "TOYO SEIKO", "Matrix", "SCRAPER", "ROSTURPLAST", "VALFEX", "Lumin'arte", "DIONIS"];
 
 export function getCategory(slug: string) {
   return CATEGORIES.find((c) => c.slug === slug) ?? null;

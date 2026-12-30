@@ -20,7 +20,7 @@ const HOW: [string, string][] = [
 const TURNKEY = ["Замер", "Смета", "Доставка", "Монтаж"];
 
 /** Each has a photo in /public/categories; the first one is shown large. */
-const HOME_CATEGORIES = ["svetilniki", "otvertki", "ruletki", "shpateli", "ugolniki", "dushevye-leyki", "fitingi", "domashnyaya-elektrika", "silovye-rozetki"];
+const HOME_CATEGORIES = ["svetilniki", "otvertki", "ruletki", "shpateli", "ugolniki", "diski", "bity", "shchetki", "koronki", "dushevye-leyki", "fitingi", "domashnyaya-elektrika", "silovye-rozetki"];
 
 /** Goods of the first screen: the scene in components/hero knows how each of them works. */
 const SHOWN = [
