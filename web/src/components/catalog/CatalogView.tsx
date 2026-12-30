@@ -8,8 +8,8 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { Icon } from "@/components/ui/Icon";
 import { GOODS, plural } from "@/lib/plural";
 
-type Sort = "popular" | "cheap" | "expensive" | "rating";
-const SORTS: Record<Sort, string> = { popular: "По популярности", cheap: "Сначала дешевле", expensive: "Сначала дороже", rating: "По рейтингу" };
+type Sort = "popular" | "cheap" | "expensive";
+const SORTS: Record<Sort, string> = { popular: "По популярности", cheap: "Сначала дешевле", expensive: "Сначала дороже" };
 
 type Filters = { kind: string[]; size: string[]; ral: string[]; thickness: number[]; coating: string[]; brand: string[]; inStock: boolean; max: number | null };
 const EMPTY: Filters = { kind: [], size: [], ral: [], thickness: [], coating: [], brand: [], inStock: false, max: null };
@@ -168,7 +168,6 @@ export function CatalogView({ products }: { products: Product[] }) {
     const sorted = [...list];
     if (sort === "cheap") sorted.sort((a, b) => (a.priceUsd ?? Infinity) - (b.priceUsd ?? Infinity) || 0);
     if (sort === "expensive") sorted.sort((a, b) => (b.priceUsd ?? -1) - (a.priceUsd ?? -1));
-    if (sort === "rating") sorted.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
     // goods with real photos go before the drawn mock ones
     if (sort === "popular") sorted.sort((a, b) => Number(!!b.image) - Number(!!a.image) || (b.reviews ?? 0) - (a.reviews ?? 0));
     return sorted;

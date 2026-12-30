@@ -12,13 +12,6 @@ import { Button } from "@/components/ui/Button";
 import { productQuestion, whatsappLink } from "@/lib/whatsapp";
 import { ProductArt, type ArtKind } from "./ProductArt";
 
-const TIERS = [
-  { from: 1, k: 1, label: "от 1" },
-  { from: 100, k: 0.95, label: "от 100" },
-  { from: 300, k: 0.9, label: "от 300" },
-];
-const PRO_K = 0.88;
-
 export function Stepper({ value, onChange, unit, hint, size = "lg" }: { value: number; onChange: (v: number) => void; unit: string; hint?: string; size?: "md" | "lg" }) {
   const h = size === "lg" ? "h-[52px]" : "h-12";
   return (
@@ -59,12 +52,7 @@ export function ProductDetail({ product }: { product: Product }) {
   const { has, toggle } = useFavorites();
   const fav = has(product.slug);
 
-  const priceUsd = product.priceUsd ?? 0;
-  const unitLocal = local(priceUsd);
-  const tier = [...TIERS].reverse().find((t) => qty >= t.from) ?? TIERS[0];
-  const unitPrice = Math.round(unitLocal * tier.k);
-  const total = unitPrice * qty;
-  const discount = product.oldPriceUsd ? Math.round((1 - priceUsd / product.oldPriceUsd) * 100) : 0;
+  const unitPrice = product.priceUsd == null ? null : local(product.priceUsd);
   const ralInfo = RAL_COLORS.find((c) => c.code === ral);
 
   const shots: { kind: ArtKind; color?: string }[] = [
@@ -80,6 +68,8 @@ export function ProductDetail({ product }: { product: Product }) {
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1800);
   };
+
+  const buttonText = added ? "Добавлено" : unitPrice == null ? "В корзину" : `В корзину · ${money(unitPrice * qty)}`;
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,640px)_1fr] lg:gap-10">
@@ -111,12 +101,6 @@ export function ProductDetail({ product }: { product: Product }) {
       {/* info */}
       <div className="flex flex-col gap-5">
         <div className="flex items-center gap-3 text-sm">
-          <span className="flex items-center gap-1 font-medium">
-            <span className="text-gold-light">★</span> {String(product.rating ?? "").replace(".", ",")}
-          </span>
-          <a href="#reviews" className="text-primary">
-            {product.reviews} отзывов
-          </a>
           <span className="text-muted">Арт. {product.sku}</span>
           <span className="ml-auto flex gap-2">
             <button type="button" aria-pressed={fav} aria-label={fav ? "Убрать из избранного" : "В избранное"} onClick={() => toggle(product.slug)} className={`grid size-10 place-items-center rounded-xl border border-line ${fav ? "text-danger" : ""}`}>
@@ -162,33 +146,23 @@ export function ProductDetail({ product }: { product: Product }) {
 
         {/* price box */}
         <div className="flex flex-col gap-4 rounded-[20px] bg-surface p-4 md:p-6">
-          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-            <span className="price text-[30px] leading-9 md:text-[32px] md:leading-10">{money(unitPrice)}</span>
-            <span className="text-muted">за {product.unit}</span>
-            {product.oldPriceUsd && <s className="text-muted">{money(local(product.oldPriceUsd))}</s>}
-            {discount > 0 && <span className="rounded-md bg-danger px-2 py-0.5 text-xs font-medium text-white">−{discount}%</span>}
-          </div>
-
-          <div className="grid grid-cols-4 gap-2">
-            {TIERS.map((t) => (
-              <div key={t.from} className={`rounded-xl bg-white px-2.5 py-2 md:px-3 ${tier.from === t.from ? "outline-[1.5px] outline-primary" : ""}`}>
-                <div className="text-xs text-muted">
-                  {t.label} {product.unit}
-                </div>
-                <div className="text-[13px] font-medium md:text-sm">{money(Math.round(unitLocal * t.k))}</div>
-              </div>
-            ))}
-            <Link href={href("/account")} className="rounded-xl bg-white px-2.5 py-2 md:px-3">
-              <div className="text-xs text-muted">Профи</div>
-              <div className="text-[13px] font-medium text-primary md:text-sm">{money(Math.round(unitLocal * PRO_K))}</div>
-            </Link>
-          </div>
+          {unitPrice == null ? (
+            <div>
+              <div className="price text-[24px] leading-8">Цена по запросу</div>
+              <div className="text-muted">Менеджер назовёт цену и наличие в WhatsApp</div>
+            </div>
+          ) : (
+            <div className="flex items-baseline gap-2.5">
+              <span className="price text-[30px] leading-9 md:text-[32px] md:leading-10">{money(unitPrice)}</span>
+              <span className="text-muted">за {product.unit}</span>
+            </div>
+          )}
 
           <div className="hidden gap-3 md:flex">
             <Stepper value={qty} onChange={setQty} unit={product.unit} hint={isSheet ? `≈ ${Math.ceil(qty / 4.015)} листов` : undefined} />
             <Button size="lg" className="flex-1" onClick={addToCart}>
               <Icon name={added ? "check" : "cart"} strokeWidth={2} />
-              {added ? "Добавлено в корзину" : `В корзину · ${money(total)}`}
+              {buttonText}
             </Button>
           </div>
           <a
@@ -223,7 +197,7 @@ export function ProductDetail({ product }: { product: Product }) {
 
         <div className="grid gap-3 sm:grid-cols-2">
           {[
-            ["truck", "Доставка длинномером", "Завтра, от 1 500 сом"],
+            ["truck", "Доставка длинномером", "Срок и цену назовёт менеджер"],
             ["shield", "Гарантия 15 лет", "Сертификат ГОСТ, PDF"],
           ].map(([ic, t, s]) => (
             <div key={t} className="flex items-center gap-3 rounded-2xl bg-primary-50 p-4">
@@ -242,7 +216,7 @@ export function ProductDetail({ product }: { product: Product }) {
         <Stepper value={qty} onChange={setQty} unit={product.unit} size="md" />
         <Button className="h-12 flex-1" onClick={addToCart}>
           <Icon name={added ? "check" : "cart"} size={18} strokeWidth={2} />
-          {added ? "Добавлено" : money(total)}
+          {buttonText}
         </Button>
       </div>
     </div>

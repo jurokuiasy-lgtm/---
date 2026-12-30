@@ -11,18 +11,12 @@ const DOCS = [
   "Каталог цветов RAL",
 ];
 
-const REVIEWS = [
-  { name: "Бакыт", date: "2 ноября 2026", rate: 5, text: "Брали на дом 140 м². Привезли длинномером на следующий день, листы ровные, плёнка снимается легко." },
-  { name: "Ольга", date: "18 октября 2026", rate: 5, text: "Цвет точно как на образце, менеджер помог посчитать доборы. Монтажники остались довольны." },
-  { name: "Нурлан, прораб", date: "3 октября 2026", rate: 4, text: "По цене «Профи» выходит выгоднее рынка. Хотелось бы больше складов в Оше." },
-];
-
 export function ProductTabs({ product }: { product: Product }) {
-  const tabs = ["Характеристики", "Описание", "Документы", `Отзывы ${product.reviews}`] as const;
+  const tabs = ["Характеристики", "Описание", "Документы"] as const;
   const [tab, setTab] = useState(0);
 
   return (
-    <section className="mt-10 md:mt-14" id="reviews">
+    <section className="mt-10 md:mt-14">
       <div role="tablist" className="no-scrollbar flex gap-6 overflow-x-auto border-b border-line md:gap-8">
         {tabs.map((t, i) => (
           <button
@@ -56,25 +50,6 @@ export function ProductTabs({ product }: { product: Product }) {
         {tab === 2 && (
           <div className="max-w-xl">
             <DocList product={product} />
-          </div>
-        )}
-        {tab === 3 && (
-          <div className="grid gap-4 md:grid-cols-3">
-            {REVIEWS.map((r) => (
-              <article key={r.name} className="rounded-[20px] border border-line p-5">
-                <div className="flex items-center gap-2">
-                  <span className="grid size-9 place-items-center rounded-xl bg-primary-50 font-display font-bold text-primary">{r.name[0]}</span>
-                  <span className="flex-1">
-                    <span className="block font-medium">{r.name}</span>
-                    <span className="text-xs text-muted">{r.date}</span>
-                  </span>
-                  <span className="text-gold-light" aria-label={`${r.rate} из 5`}>
-                    {"★".repeat(r.rate)}
-                  </span>
-                </div>
-                <p className="mt-3">{r.text}</p>
-              </article>
-            ))}
           </div>
         )}
       </div>
