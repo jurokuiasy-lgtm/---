@@ -1,12 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
 import { PRODUCTS, getProduct } from "@/lib/mock/catalog";
-import { useRegion } from "@/lib/region-context";
-import { useCart } from "@/lib/cart-context";
 import { Icon } from "@/components/ui/Icon";
-import { Button } from "@/components/ui/Button";
 import { plural } from "@/lib/plural";
 import { whatsappLink } from "@/lib/whatsapp";
 
@@ -42,10 +38,8 @@ function NumberField({ label, value, onChange, unit, active }: { label: string; 
 
 const num = (s: string) => Number(s.replace(",", ".")) || 0;
 
+/** Counts quantities only: the roofing prices are still mock data, so the manager names the sum in WhatsApp. */
 export function RoofCalculator() {
-  const { local, money, href } = useRegion();
-  const { add } = useCart();
-  const router = useRouter();
   const tiles = PRODUCTS.filter((p) => p.category === "metallocherepica" || p.category === "profnastil" || p.category === "myagkaya-krovlya");
 
   const [roof, setRoof] = useState<RoofType>("gable");
@@ -61,20 +55,13 @@ export function RoofCalculator() {
     const mat = getProduct(material)!;
     const lines: { slug: string; title: string; qty: number; unit: string }[] = [];
     if (area > 0) {
-      lines.push({ slug: mat.slug, title: mat.title.split(",")[0], qty: Math.ceil(area * WASTE), unit: mat.unit });
+      lines.push({ slug: mat.slug, title: mat.title.split(", ")[0], qty: Math.ceil(area * WASTE), unit: mat.unit });
       if (extras.includes("dobor")) lines.push({ slug: "konek-r110-ral3005", title: "Конёк круглый R110", qty: Math.max(1, Math.ceil((num(a) * (r.slopes > 1 ? 1 : 0.5)) / 2)), unit: "шт" });
       if (extras.includes("membrane")) lines.push({ slug: "izospan-am", title: "Гидроветрозащита Изоспан AM", qty: Math.ceil((area * 1.15) / 70), unit: "рулон" });
       if (extras.includes("gutter")) lines.push({ slug: "vodostok-125-90-ral8017", title: "Водосточная система 125/90", qty: Math.ceil(num(a) * Math.min(r.slopes, 2) + 4), unit: "пог. м" });
     }
-    const priced = lines.map((l) => ({ ...l, sum: local(getProduct(l.slug)?.priceUsd ?? 0) * l.qty }));
-    const total = priced.reduce((s, l) => s + l.sum, 0);
-    return { area, sheets: mat.unit === "м²" ? Math.ceil((area * WASTE) / SHEET_USEFUL_M2) : 0, lines: priced, total };
-  }, [a, b, r, material, extras, local]);
-
-  const addAll = () => {
-    calc.lines.forEach((l) => add(l.slug, l.qty));
-    router.push(href("/cart"));
-  };
+    return { area, sheets: mat.unit === "м²" ? Math.ceil((area * WASTE) / SHEET_USEFUL_M2) : 0, lines };
+  }, [a, b, r, material, extras]);
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 pb-32 md:gap-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:pb-0">
@@ -119,7 +106,7 @@ export function RoofCalculator() {
               </div>
               <p className="flex items-center gap-2 rounded-xl bg-primary-50 p-3 text-xs text-primary">
                 <Icon name="info" size={18} />
-                Не знаете размеры? Закажите бесплатный замер — специалист приедет в течение 2 дней
+                Не знаете размеры? Напишите нам в WhatsApp — поможем посчитать
               </p>
             </div>
           </div>
@@ -175,37 +162,26 @@ export function RoofCalculator() {
                   {l.qty} {l.unit}
                 </span>
               </span>
-              <span className="font-medium">{money(l.sum)}</span>
             </li>
           ))}
         </ul>
-        <div className="mt-3 flex items-baseline gap-2 lg:mt-5">
-          <span className="hidden text-on-dark-muted lg:inline">Итого</span>
-          <span className="price text-[26px] leading-8 lg:ml-auto lg:text-[32px] lg:leading-10">{money(calc.total)}</span>
-          <span className="ml-auto text-xs text-gold-light lg:hidden">Профи: {money(Math.round(calc.total * 0.88))}</span>
-        </div>
-        <p className="mt-1 hidden text-xs text-gold-light lg:block">Цена «Профи» для прорабов: {money(Math.round(calc.total * 0.88))}</p>
-        <div className="mt-3 flex gap-2.5 lg:mt-5 lg:flex-col">
-          <Button size="lg" className="flex-1 lg:w-full" onClick={addAll} disabled={!calc.lines.length}>
-            <Icon name="cart" strokeWidth={2} /> Всё в корзину
-          </Button>
+        <p className="mt-3 text-xs text-on-dark-muted lg:mt-5 lg:text-[13px]">Цену и наличие назовёт менеджер в WhatsApp</p>
+        <div className="mt-3 lg:mt-4">
           <a
             href={whatsappLink(
               [
-                `Здравствуйте! Посчитал кровлю на сайте: ${r.title.toLowerCase()} крыша, ${a} × ${b} м, угол ${angle}°.`,
+                `Здравствуйте! Расчёт кровли с сайта: ${r.title.toLowerCase()} крыша, ${a} × ${b} м, угол ${angle}°.`,
                 "",
-                ...calc.lines.map((l, i) => `${i + 1}. ${l.title} — ${l.qty} ${l.unit} (${money(l.sum)})`),
+                ...calc.lines.map((l, i) => `${i + 1}. ${l.title} — ${l.qty} ${l.unit}`),
                 "",
-                `Итого: ${money(calc.total)}`,
-                "Проверьте, пожалуйста, расчёт и наличие.",
+                "Подскажите, пожалуйста, цену и наличие.",
               ].join("\n"),
             )}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Отправить расчёт в WhatsApp"
-            className="flex h-[52px] shrink-0 items-center justify-center gap-2 rounded-xl bg-whatsapp px-4 font-semibold text-white lg:h-11"
+            className="flex h-[52px] items-center justify-center gap-2 rounded-xl bg-whatsapp px-4 font-semibold text-white"
           >
-            <Icon name="whatsapp" size={22} strokeWidth={2} /> <span className="hidden lg:inline">Проверить расчёт в WhatsApp</span>
+            <Icon name="whatsapp" size={22} strokeWidth={2} /> Узнать цену в WhatsApp
           </a>
         </div>
       </aside>
