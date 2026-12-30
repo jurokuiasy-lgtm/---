@@ -51,16 +51,6 @@ export type Product = {
   description?: string;
 };
 
-const BISHKEK_STOCK: StockRow[] = [
-  { warehouse: "Бишкек, Ала-Арча", amount: "1 840 м²", inStock: true, when: "Самовывоз сегодня" },
-  { warehouse: "Бишкек, Аламедин", amount: "620 м²", inStock: true, when: "Самовывоз сегодня" },
-  { warehouse: "Ош, ул. Курманжан Датка", amount: "Под заказ", inStock: false, when: "Через 3 дня" },
-];
-
-const ORDER_STOCK: StockRow[] = [
-  { warehouse: "Бишкек, Ала-Арча", amount: "Под заказ", inStock: false, when: "Через 2–3 дня" },
-];
-
 const TILE_SPECS = (thickness: string, coating: string, brand: string): [string, string][] => [
   ["Профиль", "Монтеррей"],
   ["Толщина металла", thickness],
@@ -70,7 +60,6 @@ const TILE_SPECS = (thickness: string, coating: string, brand: string): [string,
   ["Высота волны", "39 мм"],
   ["Шаг волны", "350 мм"],
   ["Производитель", brand],
-  ["Гарантия", "15 лет"],
 ];
 
 const TILE_TEXT =
@@ -147,77 +136,77 @@ export const MEGA_MENU: Record<string, { title: string; slug?: string; links: st
   ],
 };
 
-/** Still mock data: gets replaced category by category, metal tile last. Prices, discounts and reviews stay empty until real ones exist. */
+/** Still mock data: gets replaced category by category, metal tile last. Prices, discounts, reviews, stock and guarantees stay empty until real ones exist. */
 const ROOFING: Product[] = [
   {
     slug: "monterrey-05-ral3005", sku: "104-552", title: "Металлочерепица Монтеррей 0,5 мм, RAL 3005 винно-красный",
     category: "metallocherepica", series: "Монтеррей", brand: "Grand Line", priceUsd: null, unit: "м²",
     badge: { label: "Хит", tone: "gold" }, art: "tile", artColor: "#7A2630", ral: "3005", thickness: 0.5, coating: "Полиэстер",
-    stock: BISHKEK_STOCK, specs: TILE_SPECS("0,5 мм", "Полиэстер, 25 мкм", "Grand Line, Россия"), description: TILE_TEXT,
+    stock: [], specs: TILE_SPECS("0,5 мм", "Полиэстер, 25 мкм", "Grand Line, Россия"), description: TILE_TEXT,
   },
   {
     slug: "monterrey-045-ral6005", sku: "104-560", title: "Металлочерепица Монтеррей 0,45 мм, RAL 6005 зелёный мох",
     category: "metallocherepica", series: "Монтеррей", brand: "Металл Профиль", priceUsd: null, unit: "м²",
     art: "tile", artColor: "#1F4D3A", ral: "6005", thickness: 0.45, coating: "Полиэстер",
-    stock: BISHKEK_STOCK, specs: TILE_SPECS("0,45 мм", "Полиэстер, 25 мкм", "Металл Профиль, Россия"), description: TILE_TEXT,
+    stock: [], specs: TILE_SPECS("0,45 мм", "Полиэстер, 25 мкм", "Металл Профиль, Россия"), description: TILE_TEXT,
   },
   {
     slug: "kaskad-05-ral8017", sku: "104-611", title: "Металлочерепица Каскад 0,5 мм, матовый полиэстер, RAL 8017",
     category: "metallocherepica", series: "Каскад", brand: "Grand Line", priceUsd: null, unit: "м²",
     badge: { label: "Новинка", tone: "new" }, art: "tile", artColor: "#4A3530", ral: "8017", thickness: 0.5, coating: "Матовый полиэстер",
-    stock: BISHKEK_STOCK, specs: TILE_SPECS("0,5 мм", "Матовый полиэстер, 30 мкм", "Grand Line, Россия"), description: TILE_TEXT,
+    stock: [], specs: TILE_SPECS("0,5 мм", "Матовый полиэстер, 30 мкм", "Grand Line, Россия"), description: TILE_TEXT,
   },
   {
     slug: "supermonterrey-05-ral3011", sku: "104-574", title: "Металлочерепица Супермонтеррей 0,5 мм, RAL 3011 коричнево-красный",
     category: "metallocherepica", series: "Супермонтеррей", brand: "Металл Профиль", priceUsd: null, unit: "м²",
     art: "tile", artColor: "#8A2A22", ral: "3011", thickness: 0.5, coating: "Полиэстер",
-    stock: BISHKEK_STOCK, specs: TILE_SPECS("0,5 мм", "Полиэстер, 25 мкм", "Металл Профиль, Россия"), description: TILE_TEXT,
+    stock: [], specs: TILE_SPECS("0,5 мм", "Полиэстер, 25 мкм", "Металл Профиль, Россия"), description: TILE_TEXT,
   },
   {
     slug: "monterrey-045-ral3005", sku: "104-551", title: "Металлочерепица Монтеррей 0,45 мм, RAL 3005, Grand Line",
     category: "metallocherepica", series: "Монтеррей", brand: "Grand Line", priceUsd: null, unit: "м²",
     art: "tile", artColor: "#6E2430", ral: "3005", thickness: 0.45, coating: "Полиэстер",
-    stock: BISHKEK_STOCK, specs: TILE_SPECS("0,45 мм", "Полиэстер, 25 мкм", "Grand Line, Россия"), description: TILE_TEXT,
+    stock: [], specs: TILE_SPECS("0,45 мм", "Полиэстер, 25 мкм", "Grand Line, Россия"), description: TILE_TEXT,
   },
   {
     slug: "adamante-05-velur-6005", sku: "104-702", title: "Металлочерепица Адаманте 0,5 мм, Velur, RAL 6005",
     category: "metallocherepica", series: "Адаманте", brand: "Ruukki", priceUsd: null, unit: "м²",
     art: "tile", artColor: "#173F31", ral: "6005", thickness: 0.5, coating: "Velur",
-    stock: BISHKEK_STOCK, specs: TILE_SPECS("0,5 мм", "Velur, 35 мкм", "Ruukki, Финляндия"), description: TILE_TEXT,
+    stock: [], specs: TILE_SPECS("0,5 мм", "Velur, 35 мкм", "Ruukki, Финляндия"), description: TILE_TEXT,
   },
   {
     slug: "profnastil-c21", sku: "201-021", title: "Профнастил С-21 оцинкованный, 0,45 мм, лист 2 м",
     category: "profnastil", brand: "Металл Профиль", priceUsd: null, unit: "м²",
     badge: { label: "Новинка", tone: "new" }, art: "prof", artColor: "#5D6B7A", thickness: 0.45, coating: "Цинк",
-    stock: BISHKEK_STOCK, specs: [["Профиль", "С-21"], ["Толщина", "0,45 мм"], ["Покрытие", "Цинк 140 г/м²"], ["Ширина полезная", "1 000 мм"], ["Длина листа", "2 м"]],
+    stock: [], specs: [["Профиль", "С-21"], ["Толщина", "0,45 мм"], ["Покрытие", "Цинк 140 г/м²"], ["Ширина полезная", "1 000 мм"], ["Длина листа", "2 м"]],
     description: "Универсальный профнастил для кровли, стен и заборов. Высота трапеции 21 мм.",
   },
   {
     slug: "shinglas-jive", sku: "301-118", title: "Гибкая черепица «Джайв», коричневая, упаковка 3 м²",
     category: "myagkaya-krovlya", brand: "ТехноНИКОЛЬ", priceUsd: null, unit: "м²",
     art: "soft", artColor: "#7A4E3A", coating: "Базальтовый гранулят",
-    stock: BISHKEK_STOCK.slice(0, 2), specs: [["Форма нарезки", "Джайв"], ["Площадь в упаковке", "3 м²"], ["Уклон кровли", "от 12°"], ["Гарантия", "30 лет"]],
+    stock: [], specs: [["Форма нарезки", "Джайв"], ["Площадь в упаковке", "3 м²"], ["Уклон кровли", "от 12°"]],
     description: "Многослойная гибкая черепица на стеклохолсте. Бесшумная, не боится града и перепадов температуры.",
   },
   {
     slug: "konek-r110-ral3005", sku: "210-118", title: "Конёк круглый R110 для металлочерепицы, RAL 3005",
     category: "dobornye", brand: "Grand Line", priceUsd: null, unit: "шт",
     art: "prof", artColor: "#7A2630", ral: "3005",
-    stock: BISHKEK_STOCK, specs: [["Радиус", "110 мм"], ["Длина", "2 м"], ["Цвет", "RAL 3005"]],
+    stock: [], specs: [["Радиус", "110 мм"], ["Длина", "2 м"], ["Цвет", "RAL 3005"]],
     description: "Круглый коньковый элемент закрывает верхний стык скатов.",
   },
   {
     slug: "izospan-am", sku: "402-007", title: "Гидроветрозащита «Изоспан AM», рулон 70 м²",
     category: "izolyaciya", brand: "Изоспан", priceUsd: null, unit: "рулон",
     art: "roll", artColor: "#C9A250",
-    stock: ORDER_STOCK, specs: [["Площадь", "70 м²"], ["Паропроницаемость", "> 1 000 г/м²"], ["Назначение", "Кровля, стены"]],
+    stock: [], specs: [["Площадь", "70 м²"], ["Паропроницаемость", "> 1 000 г/м²"], ["Назначение", "Кровля, стены"]],
     description: "Мембрана защищает утеплитель от ветра и влаги и выпускает пар наружу.",
   },
   {
     slug: "vodostok-125-90-ral8017", sku: "501-125", title: "Водосточная система 125/90 мм, RAL 8017 шоколад",
     category: "vodostoki", brand: "Grand Line", priceUsd: null, unit: "пог. м",
     art: "gutter", artColor: "#4A3A33", ral: "8017",
-    stock: ORDER_STOCK, specs: [["Желоб / труба", "125 / 90 мм"], ["Материал", "Сталь с полимерным покрытием"], ["Гарантия", "15 лет"]],
+    stock: [], specs: [["Желоб / труба", "125 / 90 мм"], ["Материал", "Сталь с полимерным покрытием"]],
     description: "Металлическая водосточная система для частных домов.",
   },
 ];

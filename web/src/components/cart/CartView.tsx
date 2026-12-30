@@ -12,7 +12,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { ProductPicture } from "@/components/product/ProductPicture";
 
 const DELIVERY: { id: string; icon: IconName; title: string; note: string }[] = [
-  { id: "pickup", icon: "warehouse", title: "Самовывоз", note: "Склад Ала-Арча, сегодня" },
+  { id: "pickup", icon: "warehouse", title: "Самовывоз", note: "Адрес и время пришлёт менеджер" },
   { id: "delivery", icon: "truck", title: "Доставка", note: "Стоимость скажет менеджер" },
 ];
 

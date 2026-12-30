@@ -137,9 +137,6 @@ export function Header({ onHome = false }: { onHome?: boolean }) {
             </Link>
           ))}
           <span className="flex-1" />
-          <Link href={href("/catalog/krovlya")} className="flex items-center gap-1.5 text-danger">
-            <Icon name="tag" size={16} strokeWidth={2} /> Акции
-          </Link>
           <Link href={href("/calculator")} className="hidden items-center gap-1.5 text-primary xl:flex">
             <Icon name="ruler" size={16} strokeWidth={2} /> Кровля под ключ
           </Link>

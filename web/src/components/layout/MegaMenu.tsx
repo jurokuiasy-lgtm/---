@@ -44,9 +44,6 @@ export function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
               </Link>
             );
           })}
-          <Link href={href("/catalog/krovlya")} onClick={onNavigate} className="flex items-center gap-3 rounded-xl px-3.5 py-3 font-medium text-danger">
-            <Icon name="tag" /> Акции и распродажа
-          </Link>
         </nav>
 
         <div className="grid flex-1 grid-cols-3 gap-x-8 gap-y-7 p-8">

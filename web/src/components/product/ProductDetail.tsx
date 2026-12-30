@@ -180,34 +180,28 @@ export function ProductDetail({ product }: { product: Product }) {
           )}
         </div>
 
-        {/* stock */}
-        <div className="overflow-hidden rounded-[20px] border border-line">
-          <div className="flex items-center gap-2.5 px-5 py-4 font-medium">
-            <Icon name="warehouse" className="text-primary" /> Наличие на складах
+        {product.stock.length > 0 && (
+          <div className="overflow-hidden rounded-[20px] border border-line">
+            <div className="flex items-center gap-2.5 px-5 py-4 font-medium">
+              <Icon name="warehouse" className="text-primary" /> Наличие на складах
+            </div>
+            {product.stock.map((s) => (
+              <div key={s.warehouse} className="flex items-center gap-3 border-t border-line px-5 py-3">
+                <span className={`size-2 rounded-full ${s.inStock ? "bg-success" : "bg-muted"}`} />
+                <span className="flex-1">{s.warehouse}</span>
+                <span className={`font-medium ${s.inStock ? "text-success" : "text-muted"}`}>{s.amount}</span>
+                <span className="hidden w-36 text-right text-xs text-muted sm:block">{s.when}</span>
+              </div>
+            ))}
           </div>
-          {product.stock.map((s) => (
-            <div key={s.warehouse} className="flex items-center gap-3 border-t border-line px-5 py-3">
-              <span className={`size-2 rounded-full ${s.inStock ? "bg-success" : "bg-muted"}`} />
-              <span className="flex-1">{s.warehouse}</span>
-              <span className={`font-medium ${s.inStock ? "text-success" : "text-muted"}`}>{s.amount}</span>
-              <span className="hidden w-36 text-right text-xs text-muted sm:block">{s.when}</span>
-            </div>
-          ))}
-        </div>
+        )}
 
-        <div className="grid gap-3 sm:grid-cols-2">
-          {[
-            ["truck", "Доставка длинномером", "Срок и цену назовёт менеджер"],
-            ["shield", "Гарантия 15 лет", "Сертификат ГОСТ, PDF"],
-          ].map(([ic, t, s]) => (
-            <div key={t} className="flex items-center gap-3 rounded-2xl bg-primary-50 p-4">
-              <Icon name={ic as "truck" | "shield"} size={22} className="text-primary" />
-              <span>
-                <span className="block font-medium">{t}</span>
-                <span className="text-xs text-muted">{s}</span>
-              </span>
-            </div>
-          ))}
+        <div className="flex items-center gap-3 rounded-2xl bg-primary-50 p-4">
+          <Icon name="truck" size={22} className="text-primary" />
+          <span>
+            <span className="block font-medium">Доставка длинномером</span>
+            <span className="text-xs text-muted">Срок и цену назовёт менеджер</span>
+          </span>
         </div>
       </div>
 

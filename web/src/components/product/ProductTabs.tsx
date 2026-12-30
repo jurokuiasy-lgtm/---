@@ -6,7 +6,6 @@ import { whatsappLink } from "@/lib/whatsapp";
 import { Icon } from "@/components/ui/Icon";
 
 const DOCS = [
-  "Сертификат соответствия",
   "Инструкция по монтажу",
   "Каталог цветов RAL",
 ];
